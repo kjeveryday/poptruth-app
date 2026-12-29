@@ -1,0 +1,137 @@
+{
+  "_comment": "PRD live-event-feed.md §8 'Fixtures required': at least 20 real-shaped event titles spanning two-person debates, panels, town halls, and solo speeches, labelled with expected routing. 'expectedRoute' is regex when parseSpeakersFromTitle(title) returns >= 2 names (rule 26, skips the model call) and model otherwise (rule 28, and §5's 'one name is a miss' case). 'expectedNames' is the exact, verified output of parseSpeakersFromTitle() for regex entries — verifying this corpus is acceptance criteria 10 and 11 of the PRD.",
+  "titles": [
+    {
+      "title": "Trump vs Biden Presidential Debate 2024",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Trump", "Biden"]
+    },
+    {
+      "title": "1 Liberal vs 20 Conservatives",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Liberal", "Conservatives"]
+    },
+    {
+      "title": "Dean Withers vs 20 MAGA Women",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Withers", "Women"]
+    },
+    {
+      "title": "Harris vs Trump Full Debate",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Harris", "Trump"]
+    },
+    {
+      "title": "Vance vs Walz VP Debate 2024",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Vance", "Walz"]
+    },
+    {
+      "title": "DeSantis vs Newsom Debate",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["DeSantis", "Newsom"]
+    },
+    {
+      "title": "5 Progressives vs 5 Conservatives Debate",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Progressives", "Conservatives Debate"]
+    },
+    {
+      "title": "Sanders vs Cruz Full Debate | C-SPAN",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Sanders", "Cruz"]
+    },
+    {
+      "title": "Newsom and DeSantis Face Off",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Newsom", "Off"]
+    },
+    {
+      "title": "Obama vs Romney 2012 Debate Highlights",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Obama", "Highlights"]
+    },
+    {
+      "title": "Nikki Haley and Vivek Ramaswamy Clash",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Haley", "Clash"]
+    },
+    {
+      "title": "1 Democrat vs 3 Republicans Debate Economy",
+      "category": "two_person_debate",
+      "expectedRoute": "regex",
+      "expectedNames": ["Democrat", "Republicans Debate"]
+    },
+    {
+      "title": "CNN Republican Primary Debate: Full Panel",
+      "category": "panel",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Second Republican Presidential Primary Debate",
+      "category": "panel",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Fox News GOP Debate Panel Discussion",
+      "category": "panel",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "The Democratic Primary Debate Highlights",
+      "category": "panel",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Five Candidates Face Off in New Hampshire",
+      "category": "panel",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Town Hall with Governor Newsom",
+      "category": "town_hall",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "RFK Jr. Town Hall on Healthcare",
+      "category": "town_hall",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Full Speech: President Biden Addresses the Nation",
+      "category": "solo_speech",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Bernie Sanders Rally Full Speech",
+      "category": "solo_speech",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Elizabeth Warren Campaign Event Live",
+      "category": "solo_speech",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Live: State of the Union Address",
+      "category": "solo_speech",
+      "expectedRoute": "model"
+    },
+    {
+      "title": "Full Vice Presidential Debate 2024",
+      "category": "unlabeled_event",
+      "expectedRoute": "model"
+    }
+  ]
+}

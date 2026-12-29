@@ -1,0 +1,174 @@
+{
+  "dossier_version": 1,
+  "event": {
+    "title": "Riverbend County Executive Debate",
+    "date": "2026-10-20",
+    "type": "debate"
+  },
+  "participants": [
+    {
+      "roster_id": "spk_MODERATOR",
+      "name": "Moderator",
+      "role": "moderator"
+    },
+    {
+      "roster_id": "spk_AVERY",
+      "name": "Avery",
+      "full_name": "Jordan Avery",
+      "role": "participant",
+      "party": "Civic Union",
+      "office_held": "County Commissioner, District 3",
+      "office_sought": "County Executive",
+      "facts": [
+        {
+          "id": "fact_avery_1",
+          "headline": "Voted for the 2023 Riverbend transit levy",
+          "detail": "Avery voted yes on Ordinance 23-14, which placed a 0.2 percent transit sales tax on the November 2023 ballot.",
+          "topics": ["transit", "taxes", "budget"],
+          "date": "2023-08-15",
+          "sources": [
+            {
+              "url": "https://records.riverbend-county.example/commission/2023-08-15/minutes",
+              "publisher": "Riverbend County Commission",
+              "published": "2023-08-29",
+              "title": "Minutes of the August 15, 2023 regular meeting",
+              "quote": "Ordinance 23-14 passed 4-1, Commissioners Avery, Doyle, Mbeki and Santos voting yes.",
+              "bias_rating": "center"
+            }
+          ],
+          "vetted": true,
+          "vetted_by": "Example Owner"
+        },
+        {
+          "id": "fact_avery_2",
+          "headline": "Chaired the county housing task force",
+          "detail": "Avery chaired the Riverbend Housing Task Force from January 2022 to June 2023.",
+          "topics": ["housing", "zoning"],
+          "date": "2022-01",
+          "sources": [
+            {
+              "url": "https://www.riverbend-ledger.example/2022/01/housing-task-force-named",
+              "publisher": "Riverbend Ledger",
+              "published": "2022-01-12",
+              "quote": "Commissioner Jordan Avery will chair the 11-member housing task force.",
+              "title": "County names housing task force"
+            },
+            {
+              "url": "https://records.riverbend-county.example/housing/task-force-final-report",
+              "publisher": "Riverbend County Commission",
+              "published": "2023-06-30",
+              "quote": "Submitted by the task force chair, Commissioner Avery, on June 30, 2023."
+            }
+          ],
+          "vetted": true,
+          "vetted_by": "Example Owner"
+        },
+        {
+          "id": "fact_avery_3",
+          "headline": "Reported $412,000 raised in the third quarter",
+          "detail": "Avery's campaign reported raising $412,000 in the quarter ending September 30, 2026.",
+          "topics": ["campaign-finance", "fundraising"],
+          "date": "2026-09-30",
+          "sources": [
+            {
+              "url": "https://filings.elections.example/riverbend/avery-q3-2026",
+              "publisher": "Riverbend Board of Elections",
+              "published": "2026-10-15",
+              "quote": "Total receipts this period: $412,000.00",
+              "bias_rating": "center"
+            }
+          ],
+          "vetted": true
+        }
+      ],
+      "known_claims": [
+        {
+          "claim": "The transit levy will cut average commute times by 20 percent.",
+          "said_on": "2023-10-04",
+          "said_at": "Riverbend League of Voters forum",
+          "source_url": "https://www.riverbend-ledger.example/2023/10/levy-forum-takeaways",
+          "fact_checks": [
+            {
+              "publisher": "Example Fact Desk",
+              "url": "https://factdesk.example/checks/avery-commute-times",
+              "title": "The county's own study projects a 6 percent cut, not 20",
+              "review_date": "2023-10-11",
+              "rating_text": "Mostly False"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "roster_id": "spk_CHO",
+      "name": "Cho",
+      "full_name": "Riley Cho",
+      "role": "participant",
+      "party": "Harbor Party",
+      "office_held": "Mayor of Millbrook",
+      "office_sought": "County Executive",
+      "facts": [
+        {
+          "id": "fact_cho_1",
+          "headline": "Signed the 2024 Millbrook budget",
+          "detail": "Cho signed the 2024 Millbrook city budget of $88 million on December 12, 2023.",
+          "topics": ["budget", "taxes"],
+          "date": "2023-12-12",
+          "sources": [
+            {
+              "url": "https://www.millbrook.example/council/2023-12-12/budget-ordinance",
+              "publisher": "City of Millbrook",
+              "published": "2023-12-13",
+              "quote": "Approved and signed by the Mayor on December 12, 2023.",
+              "bias_rating": "center"
+            }
+          ],
+          "vetted": true,
+          "vetted_by": "Example Owner"
+        },
+        {
+          "id": "fact_cho_2",
+          "headline": "Vetoed the 2025 short-term rental ordinance",
+          "detail": "Cho vetoed Millbrook Ordinance 25-07, which would have capped short-term rentals, on April 3, 2025.",
+          "topics": ["housing", "zoning", "regulation"],
+          "date": "2025-04-03",
+          "sources": [
+            {
+              "url": "https://www.millbrook-gazette.example/2025/04/mayor-vetoes-rental-cap",
+              "publisher": "Millbrook Gazette",
+              "published": "2025-04-04",
+              "quote": "Mayor Riley Cho vetoed the rental cap on Thursday, citing enforcement costs.",
+              "title": "Mayor vetoes rental cap"
+            }
+          ],
+          "vetted": true,
+          "vetted_by": "Example Owner"
+        },
+        {
+          "id": "fact_cho_3",
+          "headline": "Attended the 2022 regional water summit",
+          "detail": "Cho attended the 2022 Tri-County Water Summit as Millbrook's delegate.",
+          "topics": ["water", "infrastructure"],
+          "date": "2022-05-17",
+          "sources": [
+            {
+              "url": "https://www.tricountywater.example/summit-2022/delegates",
+              "publisher": "Tri-County Water Authority",
+              "published": "2022-05-10",
+              "quote": "Millbrook: Mayor Riley Cho (delegate), Public Works Director Ana Pires."
+            }
+          ],
+          "vetted": true,
+          "vetted_by": "Example Owner"
+        }
+      ],
+      "known_claims": [
+        {
+          "claim": "Millbrook has not raised property taxes since I took office.",
+          "said_on": "2025-09-02",
+          "fact_checks": []
+        }
+      ]
+    }
+  ]
+}

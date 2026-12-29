@@ -1,0 +1,62 @@
+{
+  "_comment": "prds/twitch-channel.md §8 fixture requirement: dense verdicts in a short window, to confirm drop-not-queue behavior (§4.2 rules 5-6, acceptance 3) and preference ordering among simultaneous candidates (§4.2 rule 8, acceptance 4). All four of burst_true_1/burst_misleading_1/burst_false_1/burst_true_2 arrive within a 6-second wall-clock window (verdict_arrives_at_ms 60000-66000ms after session start) with audience_hears_at values within 6s of each other (95000-101000ms after start) — well inside poll_duration_s (25s) of one another, so only one can ever actually open. Intended sequencing (left to the test, not baked in here): offer all four in id order while nothing has fired yet, expect the FALSE candidate (burst_false_1) to end up the sole pending/opened poll and the other three dropped with reason poll_active, per preference order FALSE > MISLEADING > TRUE — even though burst_false_1 arrives last, later preemptions win. burst_true_late is a fifth candidate meant to be offered AFTER burst_false_1's poll has actually opened (its fireAt flushed), to exercise the poll_active drop against a genuinely active poll rather than merely a pending one.",
+  "session_start_wall_ms": 1700000000000,
+  "config": {
+    "broadcast_delay_s": 45,
+    "poll_duration_s": 25,
+    "reveal_gap_s": 3,
+    "min_poll_interval_s": 120,
+    "poll_min_confidence": 0.80
+  },
+  "claims": [
+    {
+      "id": "burst_true_1",
+      "claim_media_ts": 50,
+      "verdict_lag_s": 10,
+      "verdict": "TRUE",
+      "confidence": 0.85,
+      "claim_text": "the highway funding bill passed the senate on a voice vote",
+      "expect": { "verdict_arrives_at_ms": 1700000060000, "audience_hears_at_ms": 1700000095000, "preference_index": 2 }
+    },
+    {
+      "id": "burst_misleading_1",
+      "claim_media_ts": 52,
+      "verdict_lag_s": 10,
+      "verdict": "MISLEADING",
+      "confidence": 0.88,
+      "claim_text": "crime rates in the city have never been higher than they are today",
+      "expect": { "verdict_arrives_at_ms": 1700000062000, "audience_hears_at_ms": 1700000097000, "preference_index": 1 }
+    },
+    {
+      "id": "burst_false_1",
+      "claim_media_ts": 54,
+      "verdict_lag_s": 10,
+      "verdict": "FALSE",
+      "confidence": 0.95,
+      "claim_text": "the plant closed because of the new environmental regulation",
+      "expect": { "verdict_arrives_at_ms": 1700000064000, "audience_hears_at_ms": 1700000099000, "preference_index": 0 }
+    },
+    {
+      "id": "burst_true_2",
+      "claim_media_ts": 56,
+      "verdict_lag_s": 10,
+      "verdict": "TRUE",
+      "confidence": 0.82,
+      "claim_text": "the county reported record voter turnout in the primary",
+      "expect": { "verdict_arrives_at_ms": 1700000066000, "audience_hears_at_ms": 1700000101000, "preference_index": 2 }
+    },
+    {
+      "id": "burst_true_late",
+      "claim_media_ts": 58,
+      "verdict_lag_s": 10,
+      "verdict": "FALSE",
+      "confidence": 0.9,
+      "claim_text": "the senator missed every committee vote this session",
+      "expect": {
+        "verdict_arrives_at_ms": 1700000068000,
+        "audience_hears_at_ms": 1700000103000,
+        "note": "offer after burst_false_1's poll has opened, to test contention against an active poll rather than a pending one"
+      }
+    }
+  ]
+}

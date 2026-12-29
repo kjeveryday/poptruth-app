@@ -1,0 +1,30 @@
+{
+  "$comment": "PRD prds/rhetoric-track.md §4.4 acceptance 2 / §8 'Fixtures required'. A straw_man candidate whose quoted_span is genuinely verbatim, but whose referent_span is a plausible-sounding paraphrase that never actually appears in the cited event. Loaded by spans.test.ts to prove the span-verification gate discards it outright rather than scoring it low.",
+  "transcript": [
+    {
+      "event_id": "evt_01FABRICATEDQUOTE0A",
+      "media_ts": 1102.85,
+      "speaker_roster_id": "spk_alice",
+      "speaker_label": "Alice",
+      "text": "I'd support restrictions on high-capacity magazines above a certain threshold, but I am not proposing anything close to a ban."
+    },
+    {
+      "event_id": "evt_01FABRICATEDQUOTE0B",
+      "media_ts": 1834.22,
+      "speaker_roster_id": "spk_bob",
+      "speaker_label": "Bob",
+      "text": "So you want to ban it outright — that's what my opponent just told this audience."
+    }
+  ],
+  "finding": {
+    "technique": "straw_man",
+    "target_roster_id": "spk_alice",
+    "summary": "Characterised as a total ban on all magazines — what was said was restrictions above a threshold.",
+    "quoted_event_id": "evt_01FABRICATEDQUOTE0B",
+    "quoted_text": "So you want to ban it outright",
+    "referent_event_id": "evt_01FABRICATEDQUOTE0A",
+    "referent_text": "I want a total ban on all magazines, no exceptions",
+    "self_confidence": "HIGH"
+  },
+  "expected_failure": "referent_not_verbatim"
+}

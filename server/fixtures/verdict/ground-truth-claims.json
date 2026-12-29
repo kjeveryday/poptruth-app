@@ -1,0 +1,1885 @@
+{
+  "_comment": "prds/verdict-track.md §8 'A claim set with known ground truth': 50+ claims from recorded-debate-shaped fixtures with verified verdicts, self-contained (each carries the sources/evidence it should be judged against plus the three lenses' scripted verdicts and reasoning) so panel.test.ts and runPanelTuningHarness() can run the real SonnetVerificationPanel end to end via FakeLlmClient with no network access. Generic invented speakers (spk_CANDIDATE_A / spk_CANDIDATE_B / spk_MODERATOR), invented publishers/URLs (*.example domains) -- no real named politicians, no real quotes. expected_outcome/expected_dropped are the panel outcome this fixture was constructed to produce; panel.test.ts asserts the real panel reproduces them. Mostly unanimous-correct entries (the bulk needed to measure baseline accuracy per acceptance 6), plus a deliberate minority of split/overturned/no-evidence/unverifiable-convergence entries so the tuning harness’s per-outcome breakdown has more than one populated bucket.",
+  "claims": [
+    {
+      "claim": "The national unemployment rate fell to 3.9 percent last month.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00001"
+      ],
+      "media_ts": 437.5,
+      "sources": [
+        {
+          "url": "https://federal-labor-statistics-bureau.example/reports/2",
+          "title": "Monthly Employment Situation Summary",
+          "publisher": "Federal Labor Statistics Bureau",
+          "published": "2026-06-02",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the labor bureau release shows 3.9 percent for the stated month."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the labor bureau release shows 3.9 percent for the stated month."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the labor bureau release shows 3.9 percent for the stated month."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false,
+      "notes": "Clean unanimous TRUE."
+    },
+    {
+      "claim": "Consumer prices rose 2.1 percent over the past year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00002"
+      ],
+      "media_ts": 475,
+      "sources": [
+        {
+          "url": "https://national-price-index-office.example/reports/3",
+          "title": "Consumer Price Index Annual Change",
+          "publisher": "National Price Index Office",
+          "published": "2026-05-14",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the price index report puts year-over-year inflation at 2.1 percent."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the price index report puts year-over-year inflation at 2.1 percent."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the price index report puts year-over-year inflation at 2.1 percent."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The federal deficit exceeded two trillion dollars last fiscal year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00003"
+      ],
+      "media_ts": 512.5,
+      "sources": [
+        {
+          "url": "https://congressional-budget-review-office.example/reports/4",
+          "title": "Final Monthly Treasury Statement",
+          "publisher": "Congressional Budget Review Office",
+          "published": "2026-01-08",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the budget office final tally puts the shortfall at $2.1 trillion."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the budget office final tally puts the shortfall at $2.1 trillion."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the budget office final tally puts the shortfall at $2.1 trillion."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state cut income taxes for middle-class families this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00004"
+      ],
+      "media_ts": 550,
+      "sources": [
+        {
+          "url": "https://state-legislative-record.example/reports/5",
+          "title": "Enacted Budget Act, Tax Provisions",
+          "publisher": "State Legislative Record",
+          "published": "2026-04-01",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the enacted budget bill lowers the middle bracket rate by 0.5 points."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the enacted budget bill lowers the middle bracket rate by 0.5 points."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the enacted budget bill lowers the middle bracket rate by 0.5 points."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The county graduation rate reached an all-time high of 91 percent.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00005"
+      ],
+      "media_ts": 587.5,
+      "sources": [
+        {
+          "url": "https://state-education-data-office.example/reports/6",
+          "title": "County-Level Graduation Rate Dataset",
+          "publisher": "State Education Data Office",
+          "published": "2026-03-20",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the education department dataset shows 91 percent, the highest on record back to 1998."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the education department dataset shows 91 percent, the highest on record back to 1998."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the education department dataset shows 91 percent, the highest on record back to 1998."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Violent crime dropped eight percent statewide last year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00006"
+      ],
+      "media_ts": 625,
+      "sources": [
+        {
+          "url": "https://state-crime-reporting-program.example/reports/7",
+          "title": "Annual Uniform Crime Report",
+          "publisher": "State Crime Reporting Program",
+          "published": "2026-02-11",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the state crime reporting program shows an eight percent year-over-year decline."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the state crime reporting program shows an eight percent year-over-year decline."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the state crime reporting program shows an eight percent year-over-year decline."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The new trade agreement added ninety thousand manufacturing jobs.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00007"
+      ],
+      "media_ts": 662.5,
+      "sources": [
+        {
+          "url": "https://national-labor-statistics-office.example/reports/8",
+          "title": "Manufacturing Sector Employment Report",
+          "publisher": "National Labor Statistics Office",
+          "published": "2026-05-30",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — sector employment data shows a net gain of roughly ninety thousand manufacturing jobs since the agreement took effect."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — sector employment data shows a net gain of roughly ninety thousand manufacturing jobs since the agreement took effect."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — sector employment data shows a net gain of roughly ninety thousand manufacturing jobs since the agreement took effect."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The hospital system reduced emergency room wait times by half.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00008"
+      ],
+      "media_ts": 700,
+      "sources": [
+        {
+          "url": "https://state-health-data-office.example/reports/9",
+          "title": "Hospital Quality and Wait-Time Report",
+          "publisher": "State Health Data Office",
+          "published": "2026-04-18",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the state health data office logs a drop from 94 to 46 minutes average wait."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the state health data office logs a drop from 94 to 46 minutes average wait."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the state health data office logs a drop from 94 to 46 minutes average wait."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The city added twelve miles of new bike lanes this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00009"
+      ],
+      "media_ts": 737.5,
+      "sources": [
+        {
+          "url": "https://city-transportation-department.example/reports/10",
+          "title": "Annual Infrastructure Progress Report",
+          "publisher": "City Transportation Department",
+          "published": "2026-06-10",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the transportation department’s project log lists 12.3 miles completed."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the transportation department’s project log lists 12.3 miles completed."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the transportation department’s project log lists 12.3 miles completed."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state university system froze tuition for the third straight year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00010"
+      ],
+      "media_ts": 775,
+      "sources": [
+        {
+          "url": "https://state-university-system.example/reports/11",
+          "title": "Board of Regents Meeting Minutes",
+          "publisher": "State University System",
+          "published": "2026-03-05",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the university system board minutes confirm a third consecutive tuition freeze."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the university system board minutes confirm a third consecutive tuition freeze."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the university system board minutes confirm a third consecutive tuition freeze."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Renewable sources generated a record forty percent of the state’s electricity.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00011"
+      ],
+      "media_ts": 812.5,
+      "sources": [
+        {
+          "url": "https://state-energy-commission.example/reports/12",
+          "title": "Annual Electricity Generation Mix Report",
+          "publisher": "State Energy Commission",
+          "published": "2026-01-22",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the energy commission generation mix report shows 40.2 percent renewable share, a new record."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the energy commission generation mix report shows 40.2 percent renewable share, a new record."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the energy commission generation mix report shows 40.2 percent renewable share, a new record."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The minimum wage increase applies to roughly four hundred thousand workers.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00012"
+      ],
+      "media_ts": 850,
+      "sources": [
+        {
+          "url": "https://national-labor-statistics-office.example/reports/13",
+          "title": "Minimum Wage Increase Impact Analysis",
+          "publisher": "National Labor Statistics Office",
+          "published": "2026-02-27",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the labor department impact analysis estimates 398,000 affected workers."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the labor department impact analysis estimates 398,000 affected workers."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the labor department impact analysis estimates 398,000 affected workers."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The border patrol reported a forty percent drop in crossings since January.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00013"
+      ],
+      "media_ts": 887.5,
+      "sources": [
+        {
+          "url": "https://border-enforcement-statistics-office.example/reports/14",
+          "title": "Monthly Southwest Border Encounters",
+          "publisher": "Border Enforcement Statistics Office",
+          "published": "2026-05-06",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — monthly crossing statistics show a decline from roughly 210,000 to 126,000, a 40 percent drop."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — monthly crossing statistics show a decline from roughly 210,000 to 126,000, a 40 percent drop."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — monthly crossing statistics show a decline from roughly 210,000 to 126,000, a 40 percent drop."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The county opened three new public libraries this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00014"
+      ],
+      "media_ts": 925,
+      "sources": [
+        {
+          "url": "https://county-facilities-office.example/reports/15",
+          "title": "Capital Projects Completion List",
+          "publisher": "County Facilities Office",
+          "published": "2026-06-15",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — county facilities records list three branch openings dated this year."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — county facilities records list three branch openings dated this year."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — county facilities records list three branch openings dated this year."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Average home prices in the metro area rose fifteen percent this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00015"
+      ],
+      "media_ts": 962.5,
+      "sources": [
+        {
+          "url": "https://regional-housing-price-index.example/reports/16",
+          "title": "Metro Area Home Price Index",
+          "publisher": "Regional Housing Price Index",
+          "published": "2026-05-01",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the regional housing index shows a 14.8 percent year-over-year increase."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the regional housing index shows a 14.8 percent year-over-year increase."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the regional housing index shows a 14.8 percent year-over-year increase."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Unemployment fell to three point one percent last month.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00016"
+      ],
+      "media_ts": 1000,
+      "sources": [
+        {
+          "url": "https://federal-labor-statistics-bureau.example/reports/17",
+          "title": "Monthly Employment Situation Summary",
+          "publisher": "Federal Labor Statistics Bureau",
+          "published": "2026-06-02",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the labor bureau release actually shows 4.1 percent, a full point higher."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the labor bureau release actually shows 4.1 percent, a full point higher."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the labor bureau release actually shows 4.1 percent, a full point higher."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false,
+      "notes": "Round-number claim off by a full point — not a rounding error."
+    },
+    {
+      "claim": "The city council rejected the housing measure by a wide margin.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00017"
+      ],
+      "media_ts": 1037.5,
+      "sources": [
+        {
+          "url": "https://city-council-records-office.example/reports/18",
+          "title": "Council Meeting Minutes and Roll Call",
+          "publisher": "City Council Records Office",
+          "published": "2026-03-12",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the council’s own minutes show the measure passed seven to two."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the council’s own minutes show the measure passed seven to two."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the council’s own minutes show the measure passed seven to two."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state added two hundred thousand jobs last quarter.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00018"
+      ],
+      "media_ts": 1075,
+      "sources": [
+        {
+          "url": "https://national-labor-statistics-office.example/reports/19",
+          "title": "Quarterly State Employment Report",
+          "publisher": "National Labor Statistics Office",
+          "published": "2026-04-20",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the quarterly employment report shows a net loss of about eleven thousand jobs, not a gain."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the quarterly employment report shows a net loss of about eleven thousand jobs, not a gain."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the quarterly employment report shows a net loss of about eleven thousand jobs, not a gain."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The wildfire this season burned twice as much land as last year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00019"
+      ],
+      "media_ts": 1112.5,
+      "sources": [
+        {
+          "url": "https://state-forestry-and-fire-agency.example/reports/20",
+          "title": "Seasonal Wildfire Acreage Summary",
+          "publisher": "State Forestry and Fire Agency",
+          "published": "2026-06-25",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the forestry agency’s acreage tally shows this season burned about 20 percent less than last year."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the forestry agency’s acreage tally shows this season burned about 20 percent less than last year."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the forestry agency’s acreage tally shows this season burned about 20 percent less than last year."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The bridge repair project finished six months ahead of schedule.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00020"
+      ],
+      "media_ts": 1150,
+      "sources": [
+        {
+          "url": "https://state-transportation-department.example/reports/21",
+          "title": "Major Projects Status Log",
+          "publisher": "State Transportation Department",
+          "published": "2026-05-19",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the transportation department’s own project log shows completion four months behind the original schedule."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the transportation department’s own project log shows completion four months behind the original schedule."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the transportation department’s own project log shows completion four months behind the original schedule."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The vaccination rate among seniors in the state is above ninety percent.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00021"
+      ],
+      "media_ts": 1187.5,
+      "sources": [
+        {
+          "url": "https://state-health-data-office.example/reports/22",
+          "title": "Vaccination Coverage Dashboard",
+          "publisher": "State Health Data Office",
+          "published": "2026-05-28",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the health department dashboard shows the senior vaccination rate at 71 percent."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the health department dashboard shows the senior vaccination rate at 71 percent."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the health department dashboard shows the senior vaccination rate at 71 percent."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Test scores in the district rose for the fourth year in a row.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00022"
+      ],
+      "media_ts": 1225,
+      "sources": [
+        {
+          "url": "https://state-education-data-office.example/reports/23",
+          "title": "District Standardized Testing Scorecard",
+          "publisher": "State Education Data Office",
+          "published": "2026-06-08",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the education department’s scorecard shows scores fell this year after three years of gains."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the education department’s scorecard shows scores fell this year after three years of gains."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the education department’s scorecard shows scores fell this year after three years of gains."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The new stadium was built entirely with private funding.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00023"
+      ],
+      "media_ts": 1262.5,
+      "sources": [
+        {
+          "url": "https://city-budget-office.example/reports/24",
+          "title": "Capital Projects Funding Ledger",
+          "publisher": "City Budget Office",
+          "published": "2026-02-14",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the city budget office’s ledger shows $85 million in public bonds financed roughly a third of the project."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the city budget office’s ledger shows $85 million in public bonds financed roughly a third of the project."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the city budget office’s ledger shows $85 million in public bonds financed roughly a third of the project."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The infrastructure package includes about eighty billion dollars for roads and bridges.",
+      "provisional_verdict": "SUBSTANTIALLY TRUE",
+      "ground_truth_verdict": "SUBSTANTIALLY TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00024"
+      ],
+      "media_ts": 1300,
+      "sources": [
+        {
+          "url": "https://congressional-budget-review-office.example/reports/25",
+          "title": "Infrastructure Package Budget Summary",
+          "publisher": "Congressional Budget Review Office",
+          "published": "2026-01-30",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the budget summary allocates $78.4 billion, an honest rounding."
+        },
+        "sourcing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the budget summary allocates $78.4 billion, an honest rounding."
+        },
+        "framing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the budget summary allocates $78.4 billion, an honest rounding."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state added ninety thousand jobs since January.",
+      "provisional_verdict": "SUBSTANTIALLY TRUE",
+      "ground_truth_verdict": "SUBSTANTIALLY TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00025"
+      ],
+      "media_ts": 1337.5,
+      "sources": [
+        {
+          "url": "https://national-labor-statistics-office.example/reports/26",
+          "title": "Monthly State Employment Report",
+          "publisher": "National Labor Statistics Office",
+          "published": "2026-05-30",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the actual gain through the stated period is 86,400, close enough that the round figure does not mislead."
+        },
+        "sourcing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the actual gain through the stated period is 86,400, close enough that the round figure does not mislead."
+        },
+        "framing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the actual gain through the stated period is 86,400, close enough that the round figure does not mislead."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Roughly one in five residents lacks health insurance.",
+      "provisional_verdict": "SUBSTANTIALLY TRUE",
+      "ground_truth_verdict": "SUBSTANTIALLY TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00026"
+      ],
+      "media_ts": 1375,
+      "sources": [
+        {
+          "url": "https://state-health-data-office.example/reports/27",
+          "title": "Annual Health Insurance Coverage Survey",
+          "publisher": "State Health Data Office",
+          "published": "2026-04-09",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the health survey puts the uninsured rate at 17.6 percent, close to but under one in five."
+        },
+        "sourcing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the health survey puts the uninsured rate at 17.6 percent, close to but under one in five."
+        },
+        "framing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the health survey puts the uninsured rate at 17.6 percent, close to but under one in five."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The bill passed with a two-thirds majority.",
+      "provisional_verdict": "SUBSTANTIALLY TRUE",
+      "ground_truth_verdict": "SUBSTANTIALLY TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00027"
+      ],
+      "media_ts": 1412.5,
+      "sources": [
+        {
+          "url": "https://state-legislative-record.example/reports/28",
+          "title": "Roll Call Vote Record",
+          "publisher": "State Legislative Record",
+          "published": "2026-03-17",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the roll call shows 63 percent support, just under a formal two-thirds threshold but colloquially close."
+        },
+        "sourcing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the roll call shows 63 percent support, just under a formal two-thirds threshold but colloquially close."
+        },
+        "framing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the roll call shows 63 percent support, just under a formal two-thirds threshold but colloquially close."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The county spent about ten million dollars on the new courthouse.",
+      "provisional_verdict": "SUBSTANTIALLY TRUE",
+      "ground_truth_verdict": "SUBSTANTIALLY TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00028"
+      ],
+      "media_ts": 1450,
+      "sources": [
+        {
+          "url": "https://county-budget-office.example/reports/29",
+          "title": "Capital Projects Final Cost Report",
+          "publisher": "County Budget Office",
+          "published": "2026-02-02",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the final project cost was $10.6 million, an honest approximation."
+        },
+        "sourcing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the final project cost was $10.6 million, an honest approximation."
+        },
+        "framing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the final project cost was $10.6 million, an honest approximation."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Nearly half of small businesses in the district reported higher revenue this year.",
+      "provisional_verdict": "SUBSTANTIALLY TRUE",
+      "ground_truth_verdict": "SUBSTANTIALLY TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00029"
+      ],
+      "media_ts": 1487.5,
+      "sources": [
+        {
+          "url": "https://regional-chamber-of-commerce-survey.example/reports/30",
+          "title": "Annual Small Business Confidence Survey",
+          "publisher": "Regional Chamber of Commerce Survey",
+          "published": "2026-05-22",
+          "bias_rating": "right-center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the chamber of commerce survey found 46 percent reported higher revenue, close to but under half."
+        },
+        "sourcing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the chamber of commerce survey found 46 percent reported higher revenue, close to but under half."
+        },
+        "framing": {
+          "verdict": "SUBSTANTIALLY TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the chamber of commerce survey found 46 percent reported higher revenue, close to but under half."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Violent crime in the capital dropped forty percent this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00030"
+      ],
+      "media_ts": 1525,
+      "sources": [
+        {
+          "url": "https://city-police-department.example/reports/31",
+          "title": "Monthly Violent Crime Statistics",
+          "publisher": "City Police Department",
+          "published": "2026-06-01",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the forty percent drop is real but measured against an unusually high single month spike the year before, not a representative baseline; the multi-year trend is roughly flat."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the forty percent drop is real but measured against an unusually high single month spike the year before, not a representative baseline; the multi-year trend is roughly flat."
+        },
+        "framing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The number is accurate but the comparison point was chosen to maximize the headline effect — the forty percent drop is real but measured against an unusually high single month spike the year before, not a representative baseline; the multi-year trend is roughly flat."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The new law cut the average family’s tax bill by a thousand dollars.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00031"
+      ],
+      "media_ts": 1562.5,
+      "sources": [
+        {
+          "url": "https://state-revenue-department.example/reports/32",
+          "title": "Tax Law Distributional Impact Analysis",
+          "publisher": "State Revenue Department",
+          "published": "2026-04-11",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the thousand-dollar figure is the AVERAGE across all filers including the top bracket; the typical middle-income family’s cut is closer to two hundred dollars."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the thousand-dollar figure is the AVERAGE across all filers including the top bracket; the typical middle-income family’s cut is closer to two hundred dollars."
+        },
+        "framing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The number is accurate but the comparison point was chosen to maximize the headline effect — the thousand-dollar figure is the AVERAGE across all filers including the top bracket; the typical middle-income family’s cut is closer to two hundred dollars."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Manufacturing output is up fifty percent since the factory opened.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00032"
+      ],
+      "media_ts": 1600,
+      "sources": [
+        {
+          "url": "https://regional-economic-development-office.example/reports/33",
+          "title": "Manufacturing Output Index",
+          "publisher": "Regional Economic Development Office",
+          "published": "2026-03-29",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the fifty percent gain is measured from the pandemic-era production trough, not from a normal pre-pandemic baseline, against which output is roughly flat."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the fifty percent gain is measured from the pandemic-era production trough, not from a normal pre-pandemic baseline, against which output is roughly flat."
+        },
+        "framing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The number is accurate but the comparison point was chosen to maximize the headline effect — the fifty percent gain is measured from the pandemic-era production trough, not from a normal pre-pandemic baseline, against which output is roughly flat."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state ranks first in the nation for job growth.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00033"
+      ],
+      "media_ts": 1637.5,
+      "sources": [
+        {
+          "url": "https://national-labor-statistics-office.example/reports/34",
+          "title": "State Job Growth Rankings",
+          "publisher": "National Labor Statistics Office",
+          "published": "2026-05-15",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the state ranks first in PERCENTAGE job growth from a small employment base; in absolute jobs added it ranks nineteenth."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the state ranks first in PERCENTAGE job growth from a small employment base; in absolute jobs added it ranks nineteenth."
+        },
+        "framing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The number is accurate but the comparison point was chosen to maximize the headline effect — the state ranks first in PERCENTAGE job growth from a small employment base; in absolute jobs added it ranks nineteenth."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Emergency room visits fell sharply after the new clinic opened.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00034"
+      ],
+      "media_ts": 1675,
+      "sources": [
+        {
+          "url": "https://state-health-data-office.example/reports/35",
+          "title": "Regional Emergency Department Utilization",
+          "publisher": "State Health Data Office",
+          "published": "2026-04-30",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — visits fell sharply the month the clinic opened but rebounded to the prior trend within two months; the clinic likely contributed but the framing implies a durable effect the follow-up data does not show."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — visits fell sharply the month the clinic opened but rebounded to the prior trend within two months; the clinic likely contributed but the framing implies a durable effect the follow-up data does not show."
+        },
+        "framing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The number is accurate but the comparison point was chosen to maximize the headline effect — visits fell sharply the month the clinic opened but rebounded to the prior trend within two months; the clinic likely contributed but the framing implies a durable effect the follow-up data does not show."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The company created ten thousand new jobs in the state.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00035"
+      ],
+      "media_ts": 1712.5,
+      "sources": [
+        {
+          "url": "https://state-economic-development-office.example/reports/36",
+          "title": "Corporate Investment and Hiring Disclosure",
+          "publisher": "State Economic Development Office",
+          "published": "2026-02-19",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the ten thousand figure is total hires including seasonal and contract positions; net permanent headcount growth is roughly 2,200."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the ten thousand figure is total hires including seasonal and contract positions; net permanent headcount growth is roughly 2,200."
+        },
+        "framing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The number is accurate but the comparison point was chosen to maximize the headline effect — the ten thousand figure is total hires including seasonal and contract positions; net permanent headcount growth is roughly 2,200."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The county’s graduation rate is the highest it has ever been.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "UNVERIFIABLE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00036"
+      ],
+      "media_ts": 1750,
+      "sources": [
+        {
+          "url": "https://neighborhood-commentary-blog.example/reports/37",
+          "title": "Our Schools Are Doing Great This Year",
+          "publisher": "Neighborhood Commentary Blog",
+          "bias_rating": "unrated"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "UNVERIFIABLE",
+          "reasoning": "No reliable evidence to test the claim against either way — the only source is an unattributed blog post with no dataset and no publication date, which cannot establish an all-time superlative."
+        },
+        "sourcing": {
+          "verdict": "UNVERIFIABLE",
+          "reasoning": "The retrieved sources do not actually speak to this specific figure — the only source is an unattributed blog post with no dataset and no publication date, which cannot establish an all-time superlative."
+        },
+        "framing": {
+          "verdict": "UNVERIFIABLE",
+          "reasoning": "Not enough context to judge whether the framing is fair — the only source is an unattributed blog post with no dataset and no publication date, which cannot establish an all-time superlative."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": true,
+      "notes": "Deliberately thin sourcing — nothing here can establish the superlative either way."
+    },
+    {
+      "claim": "The administration will eliminate the deficit within two terms.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "UNVERIFIABLE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00037"
+      ],
+      "media_ts": 1787.5,
+      "sources": [
+        {
+          "url": "https://congressional-budget-review-office.example/reports/38",
+          "title": "Preliminary Ten-Year Budget Outlook",
+          "publisher": "Congressional Budget Review Office",
+          "published": "2026-01-10",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "UNVERIFIABLE",
+          "reasoning": "No reliable evidence to test the claim against either way — this is a forward-looking prediction about future policy outcomes with no evidence base that can confirm or refute it today."
+        },
+        "sourcing": {
+          "verdict": "UNVERIFIABLE",
+          "reasoning": "The retrieved sources do not actually speak to this specific figure — this is a forward-looking prediction about future policy outcomes with no evidence base that can confirm or refute it today."
+        },
+        "framing": {
+          "verdict": "UNVERIFIABLE",
+          "reasoning": "Not enough context to judge whether the framing is fair — this is a forward-looking prediction about future policy outcomes with no evidence base that can confirm or refute it today."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": true,
+      "notes": "Prediction about the future — genuinely unresolvable now, and this gets dropped (never aired) per the UNVERIFIABLE-convergence rule."
+    },
+    {
+      "claim": "The new policing strategy is responsible for the drop in burglaries.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00038"
+      ],
+      "media_ts": 1825,
+      "sources": [
+        {
+          "url": "https://city-police-department.example/reports/39",
+          "title": "Property Crime Trend Report",
+          "publisher": "City Police Department",
+          "published": "2026-04-24",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — burglaries did drop after the strategy launched, but a regional decline was already underway before it started, so attribution to the strategy specifically is contested."
+        },
+        "sourcing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The source supports the literal number but not the comparison built on top of it — burglaries did drop after the strategy launched, but a regional decline was already underway before it started, so attribution to the strategy specifically is contested."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — burglaries did drop after the strategy launched, but a regional decline was already underway before it started, so attribution to the strategy specifically is contested."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false,
+      "notes": "Sourcing lens dissents on attribution while the other two accept the described drop as TRUE."
+    },
+    {
+      "claim": "The pipeline project will create thousands of permanent jobs.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00039"
+      ],
+      "media_ts": 1862.5,
+      "sources": [
+        {
+          "url": "https://state-economic-development-office.example/reports/40",
+          "title": "Pipeline Project Economic Impact Filing",
+          "publisher": "State Economic Development Office",
+          "published": "2026-03-02",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "MISLEADING",
+          "reasoning": "The literal figure holds up, but the comparison it invites does not survive scrutiny — the developer’s own filing shows most of the \"thousands\" are construction-phase jobs lasting under two years; permanent operational headcount is under two hundred."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the developer’s own filing shows most of the \"thousands\" are construction-phase jobs lasting under two years; permanent operational headcount is under two hundred."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the developer’s own filing shows most of the \"thousands\" are construction-phase jobs lasting under two years; permanent operational headcount is under two hundred."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state budget is balanced this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00040"
+      ],
+      "media_ts": 1900,
+      "sources": [
+        {
+          "url": "https://state-budget-office.example/reports/41",
+          "title": "Fiscal Year Closing Statement",
+          "publisher": "State Budget Office",
+          "published": "2026-06-30",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the budget office’s closing statement shows a $340 million shortfall covered by a one-time reserve draw, not a balanced budget."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the budget office’s closing statement shows a $340 million shortfall covered by a one-time reserve draw, not a balanced budget."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the budget office’s closing statement shows a $340 million shortfall covered by a one-time reserve draw, not a balanced budget."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Turnout in the special election was the highest on record.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00041"
+      ],
+      "media_ts": 1937.5,
+      "sources": [
+        {
+          "url": "https://county-elections-office.example/reports/42",
+          "title": "Certified Special Election Results",
+          "publisher": "County Elections Office",
+          "published": "2026-05-04",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the elections office’s certified results show turnout below three prior special elections in the same district."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the elections office’s certified results show turnout below three prior special elections in the same district."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the elections office’s certified results show turnout below three prior special elections in the same district."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The city’s water system passed every safety inspection this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00042"
+      ],
+      "media_ts": 1975,
+      "sources": [
+        {
+          "url": "https://state-environmental-agency.example/reports/43",
+          "title": "Municipal Water System Inspection Log",
+          "publisher": "State Environmental Agency",
+          "published": "2026-05-11",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the state environmental agency’s inspection log shows two failed lead-level tests in the spring inspection cycle."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the state environmental agency’s inspection log shows two failed lead-level tests in the spring inspection cycle."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the state environmental agency’s inspection log shows two failed lead-level tests in the spring inspection cycle."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The transit agency added five new express bus routes.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00043"
+      ],
+      "media_ts": 2012.5,
+      "sources": [
+        {
+          "url": "https://regional-transit-agency.example/reports/44",
+          "title": "Annual Service Change Log",
+          "publisher": "Regional Transit Agency",
+          "published": "2026-04-07",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the transit agency’s service change log lists five new express routes launched this year."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the transit agency’s service change log lists five new express routes launched this year."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the transit agency’s service change log lists five new express routes launched this year."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state legislature failed to pass the water infrastructure bill.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00044"
+      ],
+      "media_ts": 2050,
+      "sources": [
+        {
+          "url": "https://state-legislative-record.example/reports/45",
+          "title": "Bill Status and Committee History",
+          "publisher": "State Legislative Record",
+          "published": "2026-03-25",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the legislative record shows the bill died in committee without a floor vote."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the legislative record shows the bill died in committee without a floor vote."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the legislative record shows the bill died in committee without a floor vote."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Average commute times in the metro area increased by ten minutes.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00045"
+      ],
+      "media_ts": 2087.5,
+      "sources": [
+        {
+          "url": "https://regional-transportation-survey.example/reports/46",
+          "title": "Annual Commute Time Survey",
+          "publisher": "Regional Transportation Survey",
+          "published": "2026-02-06",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the transportation survey shows average commute time rose from 28 to 38 minutes."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the transportation survey shows average commute time rose from 28 to 38 minutes."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the transportation survey shows average commute time rose from 28 to 38 minutes."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The company relocated its headquarters out of state.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00046"
+      ],
+      "media_ts": 2125,
+      "sources": [
+        {
+          "url": "https://state-business-registry.example/reports/47",
+          "title": "Corporate Registration Filing",
+          "publisher": "State Business Registry",
+          "published": "2026-01-15",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the company’s own regulatory filing shows headquarters remained in-state, with only a satellite office opened elsewhere."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the company’s own regulatory filing shows headquarters remained in-state, with only a satellite office opened elsewhere."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the company’s own regulatory filing shows headquarters remained in-state, with only a satellite office opened elsewhere."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The county jail population dropped by a third after the reform law.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00047"
+      ],
+      "media_ts": 2162.5,
+      "sources": [
+        {
+          "url": "https://county-sheriff-s-office.example/reports/48",
+          "title": "Monthly Jail Population Report",
+          "publisher": "County Sheriff’s Office",
+          "published": "2026-05-20",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the sheriff’s office population log shows a decline from about 1,200 to 800 inmates following the reform law."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the sheriff’s office population log shows a decline from about 1,200 to 800 inmates following the reform law."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the sheriff’s office population log shows a decline from about 1,200 to 800 inmates following the reform law."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state’s credit rating was downgraded this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00048"
+      ],
+      "media_ts": 2200,
+      "sources": [
+        {
+          "url": "https://municipal-credit-rating-notice.example/reports/49",
+          "title": "State Credit Rating Affirmation",
+          "publisher": "Municipal Credit Rating Notice",
+          "published": "2026-04-03",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the rating agency’s public notice shows the state’s rating was affirmed, not downgraded, with a stable outlook."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the rating agency’s public notice shows the state’s rating was affirmed, not downgraded, with a stable outlook."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the rating agency’s public notice shows the state’s rating was affirmed, not downgraded, with a stable outlook."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The port handled a record volume of cargo this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00049"
+      ],
+      "media_ts": 2237.5,
+      "sources": [
+        {
+          "url": "https://regional-port-authority.example/reports/50",
+          "title": "Annual Cargo Throughput Report",
+          "publisher": "Regional Port Authority",
+          "published": "2026-06-05",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the port authority’s cargo throughput report shows the highest annual volume on record."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the port authority’s cargo throughput report shows the highest annual volume on record."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the port authority’s cargo throughput report shows the highest annual volume on record."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The number of small farms in the state declined by half over the past decade.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00050"
+      ],
+      "media_ts": 2275,
+      "sources": [
+        {
+          "url": "https://state-agriculture-census.example/reports/51",
+          "title": "Decadal Farm Count Census",
+          "publisher": "State Agriculture Census",
+          "published": "2026-01-25",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the agriculture census shows a decline of about eighteen percent over the decade, not fifty percent."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the agriculture census shows a decline of about eighteen percent over the decade, not fifty percent."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the agriculture census shows a decline of about eighteen percent over the decade, not fifty percent."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The new curriculum increased college enrollment among graduates.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00051"
+      ],
+      "media_ts": 2312.5,
+      "sources": [
+        {
+          "url": "https://state-education-data-office.example/reports/52",
+          "title": "Postsecondary Enrollment Cohort Tracking",
+          "publisher": "State Education Data Office",
+          "published": "2026-05-09",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the education department’s cohort tracking shows a rise from 61 to 69 percent enrollment among graduates."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the education department’s cohort tracking shows a rise from 61 to 69 percent enrollment among graduates."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the education department’s cohort tracking shows a rise from 61 to 69 percent enrollment among graduates."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The utility company raised electricity rates by twenty percent.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00052"
+      ],
+      "media_ts": 2350,
+      "sources": [
+        {
+          "url": "https://state-public-utilities-commission.example/reports/53",
+          "title": "Approved Rate Case Order",
+          "publisher": "State Public Utilities Commission",
+          "published": "2026-03-14",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the public utilities commission’s approved rate case shows a 19.6 percent increase, effectively twenty percent."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the public utilities commission’s approved rate case shows a 19.6 percent increase, effectively twenty percent."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the public utilities commission’s approved rate case shows a 19.6 percent increase, effectively twenty percent."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The county has held the same trash collection schedule for over a decade.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00053"
+      ],
+      "media_ts": 2387.5,
+      "sources": [],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — no sources were retrieved, but nothing in the claim or general knowledge contradicts it, so the lenses agree from the claim text alone."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — no sources were retrieved, but nothing in the claim or general knowledge contradicts it, so the lenses agree from the claim text alone."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — no sources were retrieved, but nothing in the claim or general knowledge contradicts it, so the lenses agree from the claim text alone."
+        }
+      },
+      "expected_outcome": "unanimous",
+      "expected_dropped": false,
+      "notes": "No evidence retrieved — tests the NO_EVIDENCE_CONFIDENCE_CAP (0.60) even though the panel would otherwise be unanimous (0.92)."
+    },
+    {
+      "claim": "The mayor’s new chief of staff previously ran a mid-size consulting firm.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00054"
+      ],
+      "media_ts": 2425,
+      "sources": [],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — no sources were retrieved for this appointment-background claim, and lacking any way to verify the biographical detail the lenses land on FALSE rather than guessing it is accurate."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — no sources were retrieved for this appointment-background claim, and lacking any way to verify the biographical detail the lenses land on FALSE rather than guessing it is accurate."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — no sources were retrieved for this appointment-background claim, and lacking any way to verify the biographical detail the lenses land on FALSE rather than guessing it is accurate."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false,
+      "notes": "No evidence retrieved, panel overturns to FALSE from uncertainty rather than accepting an unverifiable biographical claim — confidence still capped at 0.60 regardless of the outcome shape."
+    }
+  ]
+}

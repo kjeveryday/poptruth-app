@@ -1,0 +1,267 @@
+{
+  "_comment": "Realistic Serper.dev-shaped payloads for FixtureRetriever (server/src/verdict/retrieval.ts). Each entry's `response` is passed verbatim through buildRetrievalResult() — nothing here is pre-filtered. `event_date` is informational (tests supply query.event_date explicitly); it documents what date each fixture was authored to be tested against.",
+  "claims": [
+    {
+      "claim": "inflation peaked at 9.1 percent in 2022",
+      "event_date": "2024-09-10",
+      "response": {
+        "organic": [
+          {
+            "link": "https://www.bls.gov/cpi/",
+            "title": "Consumer Price Index Summary",
+            "snippet": "The Consumer Price Index for All Urban Consumers rose 9.1 percent over the 12 months ending June 2022.",
+            "date": "2022-07-13"
+          },
+          {
+            "link": "https://www.reuters.com/markets/us/us-inflation-peak-2022-2023-01-12/",
+            "title": "US inflation peaked at 9.1% in June 2022, data shows",
+            "snippet": "Annual CPI inflation reached a four-decade high of 9.1% in June 2022 before easing.",
+            "date": "2023-01-12"
+          },
+          {
+            "link": "https://apnews.com/article/inflation-cpi-federal-reserve-2022",
+            "title": "Explaining the 2022 inflation peak",
+            "snippet": "Inflation reached its highest level in 40 years in the summer of 2022.",
+            "date": "2022-08-01"
+          }
+        ],
+        "answerBox": null,
+        "knowledgeGraph": null
+      }
+    },
+    {
+      "claim": "the unemployment rate fell to a 50-year low before the pandemic",
+      "event_date": "2024-09-10",
+      "response": {
+        "organic": [
+          {
+            "link": "https://www.bls.gov/news.release/archives/empsit_02072020.htm",
+            "title": "The Employment Situation — January 2020",
+            "snippet": "The unemployment rate held at 3.6 percent, matching a 50-year low.",
+            "date": "2020-02-07"
+          },
+          {
+            "link": "https://www.breitbart.com/economy/2020/02/unemployment-record-low/",
+            "title": "Unemployment Hits Historic Low",
+            "snippet": "Commentary on the pre-pandemic labor market.",
+            "date": "2020-02-08"
+          },
+          {
+            "link": "https://www.dailykos.com/story/2020/2/economy",
+            "title": "What the unemployment numbers don't show",
+            "snippet": "A critical look at the labor market ahead of the pandemic.",
+            "date": "2020-02-10"
+          },
+          {
+            "link": "https://www.npr.org/2020/02/07/economy-jobs-report",
+            "title": "Jobs Report Shows Steady Labor Market",
+            "snippet": "The January jobs report confirmed unemployment near a half-century low.",
+            "date": "2020-02-07"
+          },
+          {
+            "link": "https://www.usatoday.com/story/money/2020/02/07/jobs-report/",
+            "title": "Unemployment ties 50-year low",
+            "snippet": "Economists said the labor market remained resilient heading into 2020.",
+            "date": "2020-02-07"
+          }
+        ],
+        "answerBox": null,
+        "knowledgeGraph": null
+      }
+    },
+    {
+      "claim": "the stimulus caused runaway inflation according to critics on both sides",
+      "event_date": "2024-09-10",
+      "response": {
+        "organic": [
+          {
+            "link": "https://www.breitbart.com/economy/2021/stimulus-inflation/",
+            "title": "Stimulus Blamed for Inflation Surge",
+            "snippet": "Critics say the spending bill fueled price increases.",
+            "date": "2021-11-01"
+          },
+          {
+            "link": "https://www.dailykos.com/stories/2021/inflation-blame",
+            "title": "Don't Blame the Rescue Plan",
+            "snippet": "A rebuttal to inflation claims.",
+            "date": "2021-11-03"
+          },
+          {
+            "link": "https://www.motherjones.com/politics/2021/inflation-stimulus/",
+            "title": "The Real Story Behind Rising Prices",
+            "snippet": "An analysis of inflation drivers.",
+            "date": "2021-11-05"
+          },
+          {
+            "link": "https://www.newsmax.com/finance/streettalk/stimulus-inflation/2021/11/02/id/1042000/",
+            "title": "Economists Warn of Inflation Spiral",
+            "snippet": "Commentary on the spending bill's effects.",
+            "date": "2021-11-02"
+          }
+        ],
+        "answerBox": null,
+        "knowledgeGraph": null
+      }
+    },
+    {
+      "claim": "what was the US unemployment rate in June 2024",
+      "event_date": "2024-09-10",
+      "response": {
+        "organic": [
+          {
+            "link": "https://www.bls.gov/news.release/empsit.nr0.htm",
+            "title": "The Employment Situation — June 2024",
+            "snippet": "Full release detailing labor force statistics for June 2024.",
+            "date": "2024-07-05"
+          },
+          {
+            "link": "https://www.reuters.com/markets/us/us-unemployment-june-2024-2024-07-05/",
+            "title": "US unemployment rate rises to 4.1% in June",
+            "snippet": "The Labor Department reported a slight uptick in joblessness.",
+            "date": "2024-07-05"
+          }
+        ],
+        "answerBox": {
+          "answer": "4.1%",
+          "title": "United States Unemployment Rate — June 2024",
+          "link": "https://www.bls.gov/news.release/empsit.nr0.htm"
+        },
+        "knowledgeGraph": null
+      }
+    },
+    {
+      "claim": "who is the current Federal Reserve chair",
+      "event_date": "2024-09-10",
+      "response": {
+        "organic": [
+          {
+            "link": "https://www.federalreserve.gov/aboutthefed/bios/board/powell.htm",
+            "title": "Jerome H. Powell — Board of Governors",
+            "snippet": "Official biography of the Chair of the Federal Reserve.",
+            "date": "2023-05-01"
+          }
+        ],
+        "answerBox": null,
+        "knowledgeGraph": {
+          "title": "Jerome Powell",
+          "description": "Jerome Hayden Powell is an American investment banker and lawyer who has served since 2018 as the 16th chair of the Federal Reserve.",
+          "descriptionLink": "https://www.federalreserve.gov/aboutthefed/bios/board/powell.htm",
+          "website": "https://www.federalreserve.gov/"
+        }
+      }
+    },
+    {
+      "claim": "the debt ceiling deal passed in the summer of 2023",
+      "event_date": "2023-06-01",
+      "response": {
+        "organic": [
+          {
+            "link": "https://www.congress.gov/bill/118th-congress/house-bill/3746",
+            "title": "H.R.3746 — Fiscal Responsibility Act of 2023",
+            "snippet": "Text and status of the debt ceiling agreement signed into law June 3, 2023.",
+            "date": "2023-06-03"
+          },
+          {
+            "link": "https://www.reuters.com/world/us/debt-ceiling-signed-2023-06-03/",
+            "title": "Biden signs debt ceiling bill into law",
+            "snippet": "The agreement suspends the debt limit through January 2025.",
+            "date": "2023-06-03"
+          },
+          {
+            "link": "https://www.reuters.com/world/us/debt-ceiling-anniversary-retrospective-2025-06-03/",
+            "title": "Two years later: how the 2023 debt deal played out",
+            "snippet": "A retrospective look published well after the cutoff window.",
+            "date": "2025-06-10"
+          },
+          {
+            "link": "https://apnews.com/article/debt-ceiling-retrospective-2025",
+            "title": "The debt ceiling fight, revisited",
+            "snippet": "A later look-back piece on the 2023 deal.",
+            "date": "2025-08-01"
+          }
+        ],
+        "answerBox": null,
+        "knowledgeGraph": null
+      }
+    },
+    {
+      "claim": "a claim with no usable search results at all",
+      "event_date": "2024-09-10",
+      "response": {
+        "organic": [],
+        "answerBox": null,
+        "knowledgeGraph": null
+      }
+    },
+    {
+      "claim": "GDP growth reached 3 percent in the third quarter",
+      "event_date": "2024-09-10",
+      "response": {
+        "organic": [
+          {
+            "link": "https://www.bea.gov/news/2024/gross-domestic-product-third-quarter-2024",
+            "title": "Gross Domestic Product, Third Quarter 2024",
+            "snippet": "Real GDP increased at an annual rate of 3.0 percent in the third quarter.",
+            "date": "2024-10-30"
+          },
+          {
+            "link": "https://www.reuters.com/markets/us/us-gdp-q3-2024-2024-10-30/",
+            "title": "US economy grew 3% in third quarter",
+            "snippet": "GDP growth topped expectations in the latest estimate.",
+            "date": "2024-10-30"
+          },
+          {
+            "link": "https://apnews.com/article/gdp-third-quarter-2024-growth",
+            "title": "Economy grows at solid pace",
+            "snippet": "The government's third estimate confirmed the growth figure.",
+            "date": "2024-10-30"
+          },
+          {
+            "link": "https://www.wsj.com/economy/central-banking/gdp-q3-2024-growth-rate",
+            "title": "GDP Grew at 3% Rate in Third Quarter",
+            "snippet": "Consumer spending drove the upside surprise.",
+            "date": "2024-10-30"
+          },
+          {
+            "link": "https://www.cbsnews.com/news/gdp-third-quarter-2024-growth/",
+            "title": "US GDP grew faster than expected",
+            "snippet": "The economy showed resilience despite high interest rates.",
+            "date": "2024-10-31"
+          }
+        ],
+        "answerBox": null,
+        "knowledgeGraph": null
+      }
+    },
+    {
+      "claim": "the federal minimum wage has not increased since 2009",
+      "event_date": "2024-09-10",
+      "response": {
+        "organic": [
+          {
+            "link": "https://www.dol.gov/agencies/whd/minimum-wage/history",
+            "title": "History of Federal Minimum Wage Rates",
+            "snippet": "The federal minimum wage was last raised to $7.25 per hour, effective July 24, 2009.",
+            "date": "2023-01-01"
+          },
+          {
+            "link": "https://www.reuters.com/world/us/minimum-wage-stagnant-2009-2024/",
+            "title": "Federal minimum wage unchanged for 15 years",
+            "snippet": "Congress has not raised the federal minimum wage since 2009.",
+            "date": "2024-07-24"
+          }
+        ],
+        "answerBox": {
+          "answer": "$7.25 per hour, unchanged since July 24, 2009",
+          "title": "Federal minimum wage",
+          "link": "https://www.dol.gov/agencies/whd/minimum-wage"
+        },
+        "knowledgeGraph": {
+          "title": "Fair Labor Standards Act",
+          "description": "The Fair Labor Standards Act establishes the federal minimum wage, currently $7.25 per hour since 2009.",
+          "descriptionLink": "https://www.dol.gov/agencies/whd/flsa"
+        }
+      }
+    }
+  ]
+}

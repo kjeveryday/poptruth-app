@@ -1,0 +1,385 @@
+{
+  "session_id": "ses_CORRECTION001",
+  "roster": [
+    {
+      "id": "spk_ALPHA00001",
+      "name": "Alpha",
+      "role": "participant",
+      "bound_diarization_id": 0
+    },
+    {
+      "id": "spk_BETA000001",
+      "name": "Beta",
+      "role": "participant",
+      "bound_diarization_id": null
+    }
+  ],
+  "events": [
+    {
+      "v": 1,
+      "id": "evt_SES0001",
+      "session_id": "ses_CORRECTION001",
+      "type": "session.created",
+      "seq": 1,
+      "emitted_at": "2026-08-01T18:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "title": "Correction scenario fixture",
+        "source_type": "file",
+        "language": "en",
+        "roster": [
+          {
+            "id": "spk_ALPHA00001",
+            "name": "Alpha",
+            "role": "participant",
+            "bound_diarization_id": 0
+          },
+          {
+            "id": "spk_BETA000001",
+            "name": "Beta",
+            "role": "participant",
+            "bound_diarization_id": null
+          }
+        ]
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SES0002",
+      "session_id": "ses_CORRECTION001",
+      "type": "session.started",
+      "seq": 2,
+      "emitted_at": "2026-08-01T18:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "started_at": "2026-08-01T18:00:00.000Z",
+        "source_type": "file"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SPB0001",
+      "session_id": "ses_CORRECTION001",
+      "type": "speaker.bound",
+      "seq": 3,
+      "emitted_at": "2026-08-01T18:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "diarization_id": 0,
+        "roster_id": "spk_ALPHA00001",
+        "method": "auto"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0001",
+      "session_id": "ses_CORRECTION001",
+      "type": "utterance",
+      "seq": 4,
+      "emitted_at": "2026-08-01T18:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "text": "[line 0] diarization-0 statement",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_ALPHA00001",
+          "label": "Alpha",
+          "binding": "auto"
+        },
+        "media_ts_start": 0,
+        "media_ts_end": 5,
+        "asr_confidence": 0.95,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0001",
+      "session_id": "ses_CORRECTION001",
+      "type": "verdict",
+      "seq": 5,
+      "emitted_at": "2026-08-01T18:00:48.000Z",
+      "media_ts": 3,
+      "payload": {
+        "claim": "[line 0] diarization-0 statement",
+        "verdict": "TRUE",
+        "explanation": "Checked: [line 0] diarization-0 statement",
+        "speaker_roster_id": "spk_ALPHA00001",
+        "source_utterance_ids": [
+          "evt_UTT0001"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/s1",
+            "title": "Source 1",
+            "publisher": "AP",
+            "published": "2026-01-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "TRUE",
+            "sourcing": "TRUE",
+            "framing": "TRUE"
+          }
+        },
+        "confidence": 0.92,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0001",
+      "session_id": "ses_CORRECTION001",
+      "type": "decision",
+      "seq": 6,
+      "emitted_at": "2026-08-01T18:00:50.000Z",
+      "media_ts": 5,
+      "payload": {
+        "target_id": "evt_VRD0001",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.9,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 5
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0002",
+      "session_id": "ses_CORRECTION001",
+      "type": "utterance",
+      "seq": 7,
+      "emitted_at": "2026-08-01T18:00:55.000Z",
+      "media_ts": 10,
+      "payload": {
+        "text": "[line 1] diarization-0 statement",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_ALPHA00001",
+          "label": "Alpha",
+          "binding": "auto"
+        },
+        "media_ts_start": 10,
+        "media_ts_end": 15,
+        "asr_confidence": 0.95,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0002",
+      "session_id": "ses_CORRECTION001",
+      "type": "verdict",
+      "seq": 8,
+      "emitted_at": "2026-08-01T18:00:58.000Z",
+      "media_ts": 13,
+      "payload": {
+        "claim": "[line 1] diarization-0 statement",
+        "verdict": "FALSE",
+        "explanation": "Checked: [line 1] diarization-0 statement",
+        "speaker_roster_id": "spk_ALPHA00001",
+        "source_utterance_ids": [
+          "evt_UTT0002"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/s1",
+            "title": "Source 1",
+            "publisher": "AP",
+            "published": "2026-01-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "FALSE",
+            "sourcing": "FALSE",
+            "framing": "FALSE"
+          }
+        },
+        "confidence": 0.88,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0002",
+      "session_id": "ses_CORRECTION001",
+      "type": "decision",
+      "seq": 9,
+      "emitted_at": "2026-08-01T18:01:00.000Z",
+      "media_ts": 15,
+      "payload": {
+        "target_id": "evt_VRD0002",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.9,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 15
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SPR0001",
+      "session_id": "ses_CORRECTION001",
+      "type": "speaker.reassigned",
+      "seq": 10,
+      "emitted_at": "2026-08-01T18:01:05.000Z",
+      "media_ts": 20,
+      "payload": {
+        "diarization_id": 0,
+        "from_roster_id": "spk_ALPHA00001",
+        "to_roster_id": "spk_BETA000001"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0003",
+      "session_id": "ses_CORRECTION001",
+      "type": "utterance",
+      "seq": 11,
+      "emitted_at": "2026-08-01T18:01:15.000Z",
+      "media_ts": 30,
+      "payload": {
+        "text": "[line 2] diarization-0 statement",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_BETA000001",
+          "label": "Beta",
+          "binding": "auto"
+        },
+        "media_ts_start": 30,
+        "media_ts_end": 35,
+        "asr_confidence": 0.95,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0003",
+      "session_id": "ses_CORRECTION001",
+      "type": "verdict",
+      "seq": 12,
+      "emitted_at": "2026-08-01T18:01:18.000Z",
+      "media_ts": 33,
+      "payload": {
+        "claim": "[line 2] diarization-0 statement",
+        "verdict": "SUBSTANTIALLY TRUE",
+        "explanation": "Checked: [line 2] diarization-0 statement",
+        "speaker_roster_id": "spk_BETA000001",
+        "source_utterance_ids": [
+          "evt_UTT0003"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/s1",
+            "title": "Source 1",
+            "publisher": "AP",
+            "published": "2026-01-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "SUBSTANTIALLY TRUE",
+            "sourcing": "SUBSTANTIALLY TRUE",
+            "framing": "SUBSTANTIALLY TRUE"
+          }
+        },
+        "confidence": 0.85,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0003",
+      "session_id": "ses_CORRECTION001",
+      "type": "decision",
+      "seq": 13,
+      "emitted_at": "2026-08-01T18:01:20.000Z",
+      "media_ts": 35,
+      "payload": {
+        "target_id": "evt_VRD0003",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.9,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 35
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SES0003",
+      "session_id": "ses_CORRECTION001",
+      "type": "session.ended",
+      "seq": 14,
+      "emitted_at": "2026-08-01T18:01:25.000Z",
+      "media_ts": 40,
+      "payload": {
+        "reason": "operator_stop",
+        "duration_s": 40,
+        "utterance_count": 3
+      }
+    }
+  ],
+  "ground_truth": {
+    "reassignment_seq": 10,
+    "note": "before_reassignment is the scoreboard/recap computed from events with seq < reassignment_seq (i.e. before the speaker.reassigned correction is appended to the log). after_reassignment is computed from the full event list. Per docs/event-vocabulary.md \"Notes for analysis\" #3, the reassignment applies retroactively: both verdicts recorded before the correction move from spk_ALPHA00001 to spk_BETA000001 once it is replayed, while the raw log (the verdict/utterance events themselves) keeps the original spk_ALPHA00001 attribution.",
+    "before_reassignment": {
+      "tallies": {
+        "spk_ALPHA00001": {
+          "TRUE": 1,
+          "SUBSTANTIALLY TRUE": 0,
+          "FALSE": 1,
+          "MISLEADING": 0,
+          "total": 2
+        },
+        "spk_BETA000001": {
+          "TRUE": 0,
+          "SUBSTANTIALLY TRUE": 0,
+          "FALSE": 0,
+          "MISLEADING": 0,
+          "total": 0
+        }
+      }
+    },
+    "after_reassignment": {
+      "tallies": {
+        "spk_ALPHA00001": {
+          "TRUE": 0,
+          "SUBSTANTIALLY TRUE": 0,
+          "FALSE": 0,
+          "MISLEADING": 0,
+          "total": 0
+        },
+        "spk_BETA000001": {
+          "TRUE": 1,
+          "SUBSTANTIALLY TRUE": 1,
+          "FALSE": 1,
+          "MISLEADING": 0,
+          "total": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,640 @@
+{
+  "version": "0.2.0",
+  "status": "DRAFT",
+  "criteria_doc": "docs/source-allowlist.md",
+  "note": "DRAFT, not approved. 0.2.0 records the owner's decisions that all three tiers count as approved and that cable news is admitted for its news reporting with opinion excluded (the 0.1.0 cable_news_channel class exclusion is withdrawn). Every domain has been checked against its tier's criterion; the evidence, and the pass/fail/unsure result for each, is the verification table in docs/source-allowlist.md. Only the owner moves status to APPROVED. Used only when a session is started with --source-policy allowlist; the default remains the blocklist. While blocklist 1.2.0 is in force its stopgap category 11 still blocks the seven cable domains in either mode.",
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "primary_official",
+      "criterion": "A government statistics office, legislature, court, election authority or agency, publishing its own data, votes, rulings, filings or rules. The record itself, not a report about it. Applies to any government and any administration; a participant's own official page is not a record of anything but what that participant says, and is handled by the independence rule, not this tier.",
+      "excluded_path_segments": []
+    },
+    {
+      "tier": 2,
+      "name": "wire_and_fact_checker",
+      "criterion": "A news wire service whose product is distributed to other newsrooms, or a fact-checking organisation that is a verified signatory of the IFCN Code of Principles (checked against the live signatory list, not from memory). Judged on the organisation's function and its published standards, never on the conclusions it has reached.",
+      "excluded_path_segments": []
+    },
+    {
+      "tier": 3,
+      "name": "news_organisation",
+      "criterion": "An organisation whose primary output is reported news, that publishes a corrections policy and corrects in public, and that separates news reporting from opinion. Admitted for its reporting only: any URL with an opinion, editorial or commentary path segment is off-list, for every outlet alike, and where an outlet's site also carries opinion, hosted-show, video or transcript sections under other names, those path segments are excluded for that domain by the same rule. The rule is identical for every outlet of any political lean, cable channels included.",
+      "excluded_path_segments": [
+        "opinion",
+        "opinions",
+        "editorial",
+        "editorials",
+        "commentary",
+        "commentaries",
+        "column",
+        "columns",
+        "columnist",
+        "columnists",
+        "op-ed",
+        "oped",
+        "perspective",
+        "perspectives",
+        "viewpoint",
+        "viewpoints",
+        "letters"
+      ]
+    }
+  ],
+  "excluded_classes": [],
+  "domains": [
+    {
+      "domain": "bls.gov",
+      "tier": 1
+    },
+    {
+      "domain": "bea.gov",
+      "tier": 1
+    },
+    {
+      "domain": "census.gov",
+      "tier": 1
+    },
+    {
+      "domain": "cbo.gov",
+      "tier": 1
+    },
+    {
+      "domain": "gao.gov",
+      "tier": 1
+    },
+    {
+      "domain": "congress.gov",
+      "tier": 1
+    },
+    {
+      "domain": "govinfo.gov",
+      "tier": 1
+    },
+    {
+      "domain": "federalregister.gov",
+      "tier": 1
+    },
+    {
+      "domain": "regulations.gov",
+      "tier": 1
+    },
+    {
+      "domain": "supremecourt.gov",
+      "tier": 1
+    },
+    {
+      "domain": "uscourts.gov",
+      "tier": 1
+    },
+    {
+      "domain": "fec.gov",
+      "tier": 1
+    },
+    {
+      "domain": "eac.gov",
+      "tier": 1
+    },
+    {
+      "domain": "federalreserve.gov",
+      "tier": 1
+    },
+    {
+      "domain": "treasury.gov",
+      "tier": 1
+    },
+    {
+      "domain": "irs.gov",
+      "tier": 1
+    },
+    {
+      "domain": "cdc.gov",
+      "tier": 1
+    },
+    {
+      "domain": "nih.gov",
+      "tier": 1
+    },
+    {
+      "domain": "ssa.gov",
+      "tier": 1
+    },
+    {
+      "domain": "fbi.gov",
+      "tier": 1
+    },
+    {
+      "domain": "justice.gov",
+      "tier": 1
+    },
+    {
+      "domain": "usda.gov",
+      "tier": 1
+    },
+    {
+      "domain": "energy.gov",
+      "tier": 1
+    },
+    {
+      "domain": "eia.gov",
+      "tier": 1
+    },
+    {
+      "domain": "epa.gov",
+      "tier": 1
+    },
+    {
+      "domain": "hud.gov",
+      "tier": 1
+    },
+    {
+      "domain": "ed.gov",
+      "tier": 1
+    },
+    {
+      "domain": "dol.gov",
+      "tier": 1
+    },
+    {
+      "domain": "hhs.gov",
+      "tier": 1
+    },
+    {
+      "domain": "cms.gov",
+      "tier": 1
+    },
+    {
+      "domain": "va.gov",
+      "tier": 1
+    },
+    {
+      "domain": "clerk.house.gov",
+      "tier": 1
+    },
+    {
+      "domain": "worldbank.org",
+      "tier": 1
+    },
+    {
+      "domain": "imf.org",
+      "tier": 1
+    },
+    {
+      "domain": "oecd.org",
+      "tier": 1
+    },
+    {
+      "domain": "un.org",
+      "tier": 1
+    },
+    {
+      "domain": "apnews.com",
+      "tier": 2
+    },
+    {
+      "domain": "reuters.com",
+      "tier": 2
+    },
+    {
+      "domain": "afp.com",
+      "tier": 2
+    },
+    {
+      "domain": "factcheck.org",
+      "tier": 2
+    },
+    {
+      "domain": "politifact.com",
+      "tier": 2
+    },
+    {
+      "domain": "snopes.com",
+      "tier": 2
+    },
+    {
+      "domain": "fullfact.org",
+      "tier": 2
+    },
+    {
+      "domain": "leadstories.com",
+      "tier": 2
+    },
+    {
+      "domain": "npr.org",
+      "tier": 3
+    },
+    {
+      "domain": "pbs.org",
+      "tier": 3
+    },
+    {
+      "domain": "bbc.com",
+      "tier": 3
+    },
+    {
+      "domain": "bbc.co.uk",
+      "tier": 3
+    },
+    {
+      "domain": "nytimes.com",
+      "tier": 3
+    },
+    {
+      "domain": "washingtonpost.com",
+      "tier": 3
+    },
+    {
+      "domain": "wsj.com",
+      "tier": 3
+    },
+    {
+      "domain": "usatoday.com",
+      "tier": 3
+    },
+    {
+      "domain": "axios.com",
+      "tier": 3
+    },
+    {
+      "domain": "politico.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "magazine"
+      ],
+      "note": "Politico's opinion pieces are filed under /news/magazine/. Excluding the segment also drops the magazine's reported features."
+    },
+    {
+      "domain": "thehill.com",
+      "tier": 3
+    },
+    {
+      "domain": "bloomberg.com",
+      "tier": 3
+    },
+    {
+      "domain": "csmonitor.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "the-home-forum"
+      ],
+      "note": "/The-Home-Forum/ carries the daily religious column 'A Christian Science Perspective', which the tier-wide segments do not catch."
+    },
+    {
+      "domain": "propublica.org",
+      "tier": 3
+    },
+    {
+      "domain": "c-span.org",
+      "tier": 3
+    },
+    {
+      "domain": "rollcall.com",
+      "tier": 3
+    },
+    {
+      "domain": "cbsnews.com",
+      "tier": 3
+    },
+    {
+      "domain": "nbcnews.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "msnbc",
+        "think"
+      ],
+      "note": "Its MSNBC-programming (/msnbc/) and opinion (Think, /think/) sections are out, as each cable channel's show and opinion sections are. Kept from 0.1.0; not re-verified in 0.2.0."
+    },
+    {
+      "domain": "abcnews.go.com",
+      "tier": 3
+    },
+    {
+      "domain": "theguardian.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "commentisfree"
+      ],
+      "note": "Its opinion section is /commentisfree/ (labelled Opinion), which the tier-wide segments do not catch."
+    },
+    {
+      "domain": "foxnews.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "video",
+        "v",
+        "playlist",
+        "shows",
+        "transcript",
+        "transcripts",
+        "podcast",
+        "podcasts",
+        "watch",
+        "fnctv",
+        "media",
+        "outkick",
+        "outkick-sports",
+        "outkick-culture",
+        "outkick-analysis",
+        "outkick-betting",
+        "outkick-shows",
+        "deals"
+      ],
+      "note": "Admitted for reporting only (0.2.0). Out: /opinion/ (tier-wide), video (/video/, video.foxnews.com/v/, /playlist/), /shows/, /transcript/, podcasts, Fox Nation /watch/, /media/ (mostly host and podcast write-ups; also drops media-industry reporting), OutKick, /deals/. Blocked by blocklist 1.2.0 category 11 until that stopgap is removed."
+    },
+    {
+      "domain": "foxbusiness.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "video",
+        "v",
+        "playlist",
+        "shows",
+        "transcript",
+        "transcripts",
+        "podcast",
+        "podcasts",
+        "fox-news-opinion",
+        "media",
+        "fbntv"
+      ],
+      "note": "Admitted for reporting only (0.2.0). Out: /opinion/ (tier-wide), /fox-news-opinion/, video, /shows/, transcripts, podcasts, /media/ (show-segment write-ups). Known leak: 2024 op-eds were filed under /economy/, /markets/, /personal-finance/. Blocked by blocklist 1.2.0 category 11 until that stopgap is removed."
+    },
+    {
+      "domain": "cnn.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "video",
+        "videos",
+        "audio",
+        "podcast",
+        "podcasts",
+        "show",
+        "shows",
+        "transcript",
+        "transcripts",
+        "date",
+        "tv",
+        "watch",
+        "brandstories",
+        "sponsor",
+        "cnn-underscored"
+      ],
+      "note": "Admitted for reporting only (0.2.0). Out: video, audio and podcasts, shows, transcripts (transcripts.cnn.com/show/.../date/...), /tv/, /watch/, sponsored and commerce sections. Known leak: 'Analysis' pieces share news paths. CNN closed its web opinion section in August 2024. Blocked by blocklist 1.2.0 category 11 until that stopgap is removed."
+    },
+    {
+      "domain": "msnbc.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "watch",
+        "full-episode",
+        "transcript",
+        "transcripts",
+        "video-podcast",
+        "msnbc-podcast",
+        "podcast",
+        "podcasts",
+        "maddowblog",
+        "deadline-legal-blog",
+        "news-analysis",
+        "analysis",
+        "letter-to-the-editor",
+        "letters-to-the-editor",
+        "community-live-qa",
+        "community-discussion",
+        "live",
+        "paid-content",
+        "rachel-maddow-show",
+        "morning-joe",
+        "the-last-word",
+        "hardball",
+        "the-ed-show",
+        "the-reidout",
+        "deadline-white-house",
+        "the-cycle",
+        "know-your-value",
+        "knowyourvalue",
+        "melissa-harris-perry",
+        "the-daily-rundown",
+        "now-with-alex-wagner",
+        "now-alex-wagner",
+        "politicsnation",
+        "jansing-co",
+        "andrea-mitchell",
+        "andrea-mitchell-reports",
+        "martin-bashir",
+        "news-nation",
+        "all-in",
+        "thomas-roberts",
+        "up-with-steve-kornacki",
+        "weekends-alex-witt",
+        "weekends-alex",
+        "the-reid-report",
+        "jose-diaz-balart",
+        "steve-kornacki",
+        "afternoon-mojoe",
+        "ronan-farrow-daily",
+        "ali-velshi",
+        "velshi",
+        "velshi-ruhle",
+        "the-briefing-with-jen-psaki",
+        "jen-psaki",
+        "msnbc-live",
+        "msnbc-live-with-ari-melber",
+        "way-too-early",
+        "krystal-clear",
+        "craig-melvin",
+        "your-business",
+        "maddow-bag-man-podcast",
+        "symone",
+        "taking-the-hill",
+        "11th-hour",
+        "the-beat",
+        "the-beat-with-ari",
+        "the-beat-with-ari-melber",
+        "the-tea-spilled-morning-joe",
+        "meet-the-press-daily",
+        "kate-snow",
+        "kasie-dc",
+        "stephanie-ruhle",
+        "the-sunday-show",
+        "the-week-with-joshua-johnson",
+        "the-cross-connection",
+        "the-docket",
+        "the-weeknight",
+        "the-weekend",
+        "on-the-line",
+        "katy-tur-reports",
+        "state-of-play",
+        "money-power-politics",
+        "the-assignment",
+        "ms-now"
+      ],
+      "note": "Admitted for reporting only (0.2.0). msnbc.com 301-redirects to ms.now with the path kept, so both carry the same list. Out: /opinion/ and letters, show blogs (MaddowBlog, Deadline: Legal Blog), /news/news-analysis/, every show slug in the site's show sitemap that carries written posts, clips (/watch/), full episodes, transcripts, podcasts, community and live pages, paid content. Known leaks: a new show adds a new, unexcluded slug; the legacy /msnbc/, /top-stories/ and /all/ archives mix news with some commentary. Blocked by blocklist 1.2.0 category 11 until that stopgap is removed."
+    },
+    {
+      "domain": "ms.now",
+      "tier": 3,
+      "excluded_path_segments": [
+        "watch",
+        "full-episode",
+        "transcript",
+        "transcripts",
+        "video-podcast",
+        "msnbc-podcast",
+        "podcast",
+        "podcasts",
+        "maddowblog",
+        "deadline-legal-blog",
+        "news-analysis",
+        "analysis",
+        "letter-to-the-editor",
+        "letters-to-the-editor",
+        "community-live-qa",
+        "community-discussion",
+        "live",
+        "paid-content",
+        "rachel-maddow-show",
+        "morning-joe",
+        "the-last-word",
+        "hardball",
+        "the-ed-show",
+        "the-reidout",
+        "deadline-white-house",
+        "the-cycle",
+        "know-your-value",
+        "knowyourvalue",
+        "melissa-harris-perry",
+        "the-daily-rundown",
+        "now-with-alex-wagner",
+        "now-alex-wagner",
+        "politicsnation",
+        "jansing-co",
+        "andrea-mitchell",
+        "andrea-mitchell-reports",
+        "martin-bashir",
+        "news-nation",
+        "all-in",
+        "thomas-roberts",
+        "up-with-steve-kornacki",
+        "weekends-alex-witt",
+        "weekends-alex",
+        "the-reid-report",
+        "jose-diaz-balart",
+        "steve-kornacki",
+        "afternoon-mojoe",
+        "ronan-farrow-daily",
+        "ali-velshi",
+        "velshi",
+        "velshi-ruhle",
+        "the-briefing-with-jen-psaki",
+        "jen-psaki",
+        "msnbc-live",
+        "msnbc-live-with-ari-melber",
+        "way-too-early",
+        "krystal-clear",
+        "craig-melvin",
+        "your-business",
+        "maddow-bag-man-podcast",
+        "symone",
+        "taking-the-hill",
+        "11th-hour",
+        "the-beat",
+        "the-beat-with-ari",
+        "the-beat-with-ari-melber",
+        "the-tea-spilled-morning-joe",
+        "meet-the-press-daily",
+        "kate-snow",
+        "kasie-dc",
+        "stephanie-ruhle",
+        "the-sunday-show",
+        "the-week-with-joshua-johnson",
+        "the-cross-connection",
+        "the-docket",
+        "the-weeknight",
+        "the-weekend",
+        "on-the-line",
+        "katy-tur-reports",
+        "state-of-play",
+        "money-power-politics",
+        "the-assignment",
+        "ms-now"
+      ],
+      "note": "Admitted for reporting only (0.2.0). msnbc.com 301-redirects to ms.now with the path kept, so both carry the same list. Out: /opinion/ and letters, show blogs (MaddowBlog, Deadline: Legal Blog), /news/news-analysis/, every show slug in the site's show sitemap that carries written posts, clips (/watch/), full episodes, transcripts, podcasts, community and live pages, paid content. Known leaks: a new show adds a new, unexcluded slug; the legacy /msnbc/, /top-stories/ and /all/ archives mix news with some commentary. Blocked by blocklist 1.2.0 category 11 until that stopgap is removed."
+    },
+    {
+      "domain": "cnbc.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "video",
+        "videos",
+        "tv",
+        "latest-video",
+        "live-tv",
+        "live-audio",
+        "video-ceo-interviews",
+        "podcast",
+        "podcasts",
+        "investingclub",
+        "pro",
+        "select",
+        "mad-money",
+        "squawk-box-us",
+        "squawk-on-the-street",
+        "squawk-box-europe",
+        "closing-bell",
+        "fast-money",
+        "halftime-report",
+        "power-lunch",
+        "the-exchange",
+        "options-action",
+        "techcheck",
+        "the-tech-download",
+        "josh-brown",
+        "mike-santoli-insight",
+        "analyst-calls-of-the-day",
+        "cnbc-pro-chart-investing",
+        "documentaries",
+        "digital-original"
+      ],
+      "note": "Admitted for reporting only (0.2.0). Out: /opinion/ (tier-wide), video and live TV, podcasts, Investing Club and Pro (subscription commentary), Select (affiliate), show and columnist landing sections. Known leak: op-eds and Mad Money recaps are filed at /YYYY/MM/DD/slug.html like news. /media/ is a real news section here and is not excluded. Blocked by blocklist 1.2.0 category 11 until that stopgap is removed."
+    },
+    {
+      "domain": "newsnationnow.com",
+      "tier": 3,
+      "excluded_path_segments": [
+        "cuomo-show",
+        "cuomo",
+        "on-balance-with-leland-vittert",
+        "vitterts-war-notes",
+        "katie-pavlich-tonight",
+        "jesse-weber-live",
+        "vargasreports",
+        "your-morning",
+        "morninginamerica",
+        "weekend-morning-in-america",
+        "prime",
+        "the-hill",
+        "batya",
+        "banfield",
+        "danabramslive",
+        "newsnation-now",
+        "newsnation-live",
+        "newsnation-live-weekend",
+        "newsnation-tonight",
+        "weekend-newsnation-now",
+        "the-donlon-report",
+        "earlymorning",
+        "latest-video",
+        "full-episodes",
+        "podcasts-newsnation",
+        "radio",
+        "audio",
+        "network",
+        "newsnation",
+        "press",
+        "sponsored"
+      ],
+      "note": "Admitted for reporting only (0.2.0). Out: /opinion/ (tier-wide), every show section, video and full episodes, podcasts and radio, programming promos and press, sponsored content. Known leaks: opinion pieces filed under /business/your-money/ and /religion/; show-segment write-ups under /politics/; a new show adds a new slug. Blocked by blocklist 1.2.0 category 11 until that stopgap is removed."
+    }
+  ]
+}

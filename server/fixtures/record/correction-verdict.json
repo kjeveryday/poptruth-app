@@ -1,0 +1,634 @@
+{
+  "session_id": "ses_CORRECTIONVRD1",
+  "roster": [
+    {
+      "id": "spk_ALPHA00001",
+      "name": "Alpha",
+      "role": "participant",
+      "bound_diarization_id": 0
+    },
+    {
+      "id": "spk_BETA000001",
+      "name": "Beta",
+      "role": "participant",
+      "bound_diarization_id": 1
+    }
+  ],
+  "events": [
+    {
+      "v": 1,
+      "id": "evt_SES0001",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "session.created",
+      "seq": 1,
+      "emitted_at": "2026-08-01T19:00:00.000Z",
+      "media_ts": 0,
+      "payload": {
+        "title": "Correction-verdict fixture",
+        "source_type": "file",
+        "language": "en",
+        "roster": [
+          {
+            "id": "spk_ALPHA00001",
+            "name": "Alpha",
+            "role": "participant",
+            "bound_diarization_id": 0
+          },
+          {
+            "id": "spk_BETA000001",
+            "name": "Beta",
+            "role": "participant",
+            "bound_diarization_id": 1
+          }
+        ]
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SES0002",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "session.started",
+      "seq": 2,
+      "emitted_at": "2026-08-01T19:00:00.000Z",
+      "media_ts": 0,
+      "payload": {
+        "started_at": "2026-08-01T19:00:00.000Z",
+        "source_type": "file"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SPB0001",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "speaker.bound",
+      "seq": 3,
+      "emitted_at": "2026-08-01T19:00:00.000Z",
+      "media_ts": 0,
+      "payload": {
+        "diarization_id": 0,
+        "roster_id": "spk_ALPHA00001",
+        "method": "auto"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SPB0002",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "speaker.bound",
+      "seq": 4,
+      "emitted_at": "2026-08-01T19:00:00.000Z",
+      "media_ts": 0,
+      "payload": {
+        "diarization_id": 1,
+        "roster_id": "spk_BETA000001",
+        "method": "auto"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0001",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "utterance",
+      "seq": 5,
+      "emitted_at": "2026-08-01T19:00:03.000Z",
+      "media_ts": 0,
+      "payload": {
+        "text": "Unemployment fell to 3.2 percent last quarter.",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_ALPHA00001",
+          "label": "Alpha",
+          "binding": "auto"
+        },
+        "media_ts_start": 0,
+        "media_ts_end": 5,
+        "asr_confidence": 0.95,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0001",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "verdict",
+      "seq": 6,
+      "emitted_at": "2026-08-01T19:00:06.000Z",
+      "media_ts": 3,
+      "payload": {
+        "claim": "Unemployment fell to 3.2 percent last quarter.",
+        "verdict": "FALSE",
+        "explanation": "The release available at check time showed 3.9 percent.",
+        "speaker_roster_id": "spk_ALPHA00001",
+        "source_utterance_ids": [
+          "evt_UTT0001"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/bls-preliminary",
+            "title": "Preliminary release",
+            "publisher": "BLS",
+            "published": "2026-07-28",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "FALSE",
+            "sourcing": "FALSE",
+            "framing": "FALSE"
+          }
+        },
+        "confidence": 0.88,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0001",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "decision",
+      "seq": 7,
+      "emitted_at": "2026-08-01T19:00:07.000Z",
+      "media_ts": 5,
+      "payload": {
+        "target_id": "evt_VRD0001",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.88,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 5
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_COR0001",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "verdict.corrected",
+      "seq": 8,
+      "emitted_at": "2026-08-01T19:00:52.000Z",
+      "media_ts": 50,
+      "payload": {
+        "target_id": "evt_VRD0001",
+        "from_verdict": "FALSE",
+        "to_verdict": "TRUE",
+        "explanation": "The revised BLS series, published after the original check, confirms 3.2 percent. The original check used a superseded preliminary release.",
+        "sources": [
+          {
+            "url": "https://example.org/bls-revised",
+            "title": "Revised release",
+            "publisher": "BLS",
+            "published": "2026-07-30"
+          }
+        ],
+        "corrected_by": "system",
+        "operator_id": null,
+        "corrected_at_media_ts": 50,
+        "original_media_ts": 5
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0002",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "utterance",
+      "seq": 9,
+      "emitted_at": "2026-08-01T19:01:00.000Z",
+      "media_ts": 60,
+      "payload": {
+        "text": "The bill passed with bipartisan support.",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_BETA000001",
+          "label": "Beta",
+          "binding": "auto"
+        },
+        "media_ts_start": 60,
+        "media_ts_end": 65,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0002",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "verdict",
+      "seq": 10,
+      "emitted_at": "2026-08-01T19:01:03.000Z",
+      "media_ts": 63,
+      "payload": {
+        "claim": "The bill passed with bipartisan support.",
+        "verdict": "FALSE",
+        "explanation": "The roll call on record at check time showed a party-line vote.",
+        "speaker_roster_id": "spk_BETA000001",
+        "source_utterance_ids": [
+          "evt_UTT0002"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/rollcall-draft",
+            "title": "Draft roll call",
+            "publisher": "Congress.gov",
+            "published": "2026-07-29",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "FALSE",
+            "sourcing": "FALSE",
+            "framing": "FALSE"
+          }
+        },
+        "confidence": 0.86,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0002",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "decision",
+      "seq": 11,
+      "emitted_at": "2026-08-01T19:01:04.000Z",
+      "media_ts": 65,
+      "payload": {
+        "target_id": "evt_VRD0002",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.86,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 65
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_COR0002",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "verdict.corrected",
+      "seq": 12,
+      "emitted_at": "2026-08-01T19:01:41.000Z",
+      "media_ts": 100,
+      "payload": {
+        "target_id": "evt_VRD0002",
+        "from_verdict": "FALSE",
+        "to_verdict": "TRUE",
+        "explanation": "The corrected roll call published the next day shows the vote was in fact bipartisan. A producer caught the discrepancy against the final record.",
+        "sources": [
+          {
+            "url": "https://example.org/rollcall-final",
+            "title": "Final roll call",
+            "publisher": "Congress.gov",
+            "published": "2026-07-30"
+          }
+        ],
+        "corrected_by": "producer",
+        "operator_id": "op_JONES01",
+        "corrected_at_media_ts": 100,
+        "original_media_ts": 65
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0003",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "utterance",
+      "seq": 13,
+      "emitted_at": "2026-08-01T19:01:50.000Z",
+      "media_ts": 110,
+      "payload": {
+        "text": "Crime is at a record high this year.",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_ALPHA00001",
+          "label": "Alpha",
+          "binding": "auto"
+        },
+        "media_ts_start": 110,
+        "media_ts_end": 115,
+        "asr_confidence": 0.94,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0003",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "verdict",
+      "seq": 14,
+      "emitted_at": "2026-08-01T19:01:53.000Z",
+      "media_ts": 113,
+      "payload": {
+        "claim": "Crime is at a record high this year.",
+        "verdict": "MISLEADING",
+        "explanation": "Violent crime rose year-over-year but remains below the decade's peak; 'record high' overstates it.",
+        "speaker_roster_id": "spk_ALPHA00001",
+        "source_utterance_ids": [
+          "evt_UTT0003"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/fbi-ucr",
+            "title": "Uniform Crime Report",
+            "publisher": "FBI",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "MISLEADING",
+            "sourcing": "MISLEADING",
+            "framing": "MISLEADING"
+          }
+        },
+        "confidence": 0.81,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0003",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "decision",
+      "seq": 15,
+      "emitted_at": "2026-08-01T19:01:54.000Z",
+      "media_ts": 115,
+      "payload": {
+        "target_id": "evt_VRD0003",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.81,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 115
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_COR0003",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "verdict.corrected",
+      "seq": 16,
+      "emitted_at": "2026-08-01T19:02:31.000Z",
+      "media_ts": 150,
+      "payload": {
+        "target_id": "evt_VRD0003",
+        "from_verdict": "MISLEADING",
+        "to_verdict": "TRUE",
+        "explanation": "A more complete FBI dataset released after the original check shows this year's figure does exceed the prior decade's peak after all.",
+        "sources": [
+          {
+            "url": "https://example.org/fbi-ucr-final",
+            "title": "Uniform Crime Report (final)",
+            "publisher": "FBI",
+            "published": "2026-07-31"
+          }
+        ],
+        "corrected_by": "system",
+        "operator_id": null,
+        "corrected_at_media_ts": 150,
+        "original_media_ts": 115
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VET0001",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "producer.vetoed",
+      "seq": 17,
+      "emitted_at": "2026-08-01T19:02:41.000Z",
+      "media_ts": 160,
+      "payload": {
+        "target_id": "evt_VRD0003",
+        "reason_code": "verdict_wrong",
+        "note": "Pulling pending a re-check; two reversals on the same claim in one segment is not going on screen a third time tonight.",
+        "aired_duration_s": 45,
+        "vetoed_at_media_ts": 160
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0004",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "decision",
+      "seq": 18,
+      "emitted_at": "2026-08-01T19:02:41.000Z",
+      "media_ts": 160,
+      "payload": {
+        "target_id": "evt_VRD0003",
+        "track": "verdict",
+        "outcome": "vetoed",
+        "confidence": 0.81,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": false,
+        "decided_at_media_ts": 160
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0004",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "utterance",
+      "seq": 19,
+      "emitted_at": "2026-08-01T19:02:50.000Z",
+      "media_ts": 170,
+      "payload": {
+        "text": "The treaty covers forty countries.",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_BETA000001",
+          "label": "Beta",
+          "binding": "auto"
+        },
+        "media_ts_start": 170,
+        "media_ts_end": 175,
+        "asr_confidence": 0.9,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0004",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "verdict",
+      "seq": 20,
+      "emitted_at": "2026-08-01T19:02:53.000Z",
+      "media_ts": 173,
+      "payload": {
+        "claim": "The treaty covers forty countries.",
+        "verdict": "FALSE",
+        "explanation": "Best available count at check time was thirty-one signatories.",
+        "speaker_roster_id": "spk_BETA000001",
+        "source_utterance_ids": [
+          "evt_UTT0004"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/treaty-registry-draft",
+            "title": "Treaty registry (draft)",
+            "publisher": "UN Treaty Collection",
+            "published": "2026-07-25",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "split",
+          "lens_verdicts": {
+            "refute": "FALSE",
+            "sourcing": "MISLEADING",
+            "framing": "FALSE"
+          }
+        },
+        "confidence": 0.52,
+        "confidence_label": "LOW"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0005",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "decision",
+      "seq": 21,
+      "emitted_at": "2026-08-01T19:02:55.000Z",
+      "media_ts": 175,
+      "payload": {
+        "target_id": "evt_VRD0004",
+        "track": "verdict",
+        "outcome": "suppressed",
+        "confidence": 0.52,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 175
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_COR0004",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "verdict.corrected",
+      "seq": 22,
+      "emitted_at": "2026-08-01T19:03:21.000Z",
+      "media_ts": 200,
+      "payload": {
+        "target_id": "evt_VRD0004",
+        "from_verdict": "FALSE",
+        "to_verdict": "TRUE",
+        "explanation": "The treaty registry finalized after the segment aired confirms forty signatories. Recorded for completeness even though the original never aired.",
+        "sources": [
+          {
+            "url": "https://example.org/treaty-registry-final",
+            "title": "Treaty registry (final)",
+            "publisher": "UN Treaty Collection",
+            "published": "2026-07-31"
+          }
+        ],
+        "corrected_by": "system",
+        "operator_id": null,
+        "corrected_at_media_ts": 200,
+        "original_media_ts": 175
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SES0003",
+      "session_id": "ses_CORRECTIONVRD1",
+      "type": "session.ended",
+      "seq": 23,
+      "emitted_at": "2026-08-01T19:03:30.000Z",
+      "media_ts": 210,
+      "payload": {
+        "reason": "operator_stop",
+        "duration_s": 210,
+        "utterance_count": 4
+      }
+    }
+  ],
+  "ground_truth": {
+    "note": "before_corrections is the scoreboard computed from the event list with every verdict.corrected event removed (i.e. the log as it would read before any correction was ever appended) \u2014 every verdict still folds through its `decision` events exactly as it does today. after_corrections is computed from the full event list, corrections included. The two speakers isolate the four scenarios required by the correction-verdict PRD task: v1 (Alpha) aired FALSE, corrected to TRUE by the system; v2 (Beta) aired FALSE, corrected to TRUE by a producer (operator_id op_JONES01); v3 (Alpha) aired MISLEADING, corrected to TRUE, then vetoed \u2014 the veto's decision (seq 18) is the *last* decision recorded for evt_VRD0003, so it comes out of the tally entirely regardless of the correction; v4 (Beta) was suppressed and never aired, then corrected \u2014 no tally in either state, but evt_COR0004 is still in the log. Per docs/event-vocabulary.md 'verdict.corrected': the scoreboard and recap follow the corrected value, on the same principle as veto.",
+    "before_corrections": {
+      "tallies": {
+        "spk_ALPHA00001": {
+          "TRUE": 0,
+          "SUBSTANTIALLY TRUE": 0,
+          "FALSE": 1,
+          "MISLEADING": 0,
+          "total": 1
+        },
+        "spk_BETA000001": {
+          "TRUE": 0,
+          "SUBSTANTIALLY TRUE": 0,
+          "FALSE": 1,
+          "MISLEADING": 0,
+          "total": 1
+        }
+      }
+    },
+    "after_corrections": {
+      "tallies": {
+        "spk_ALPHA00001": {
+          "TRUE": 1,
+          "SUBSTANTIALLY TRUE": 0,
+          "FALSE": 0,
+          "MISLEADING": 0,
+          "total": 1
+        },
+        "spk_BETA000001": {
+          "TRUE": 1,
+          "SUBSTANTIALLY TRUE": 0,
+          "FALSE": 0,
+          "MISLEADING": 0,
+          "total": 1
+        }
+      }
+    },
+    "recap": {
+      "included_event_ids": [
+        "evt_VRD0001",
+        "evt_VRD0002"
+      ],
+      "excluded_event_ids": [
+        "evt_VRD0003",
+        "evt_VRD0004"
+      ],
+      "corrections": {
+        "evt_VRD0001": {
+          "verdict": "TRUE",
+          "from_verdict": "FALSE",
+          "corrected_by": "system",
+          "operator_id": null
+        },
+        "evt_VRD0002": {
+          "verdict": "TRUE",
+          "from_verdict": "FALSE",
+          "corrected_by": "producer",
+          "operator_id": "op_JONES01"
+        }
+      }
+    }
+  }
+}

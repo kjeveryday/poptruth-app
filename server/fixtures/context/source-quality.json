@@ -1,0 +1,291 @@
+{
+  "_comment": "prds/context-track.md §8 'A source-quality set': candidate facts spanning primary documents (roll-call votes, Federal Register entries, BLS releases), quality reporting, and vague attribution (\"reports suggest\", \"critics say\", undated aggregator posts) — for tuning CONFIDENCE_WEIGHTS (rule 29 / acceptance 9, server/src/context/confidence.ts's runConfidenceTuningHarness) and for exercising the mechanical record-context eligibility check (rule 14, server/src/context/selection.ts's isEligibleForRecordContext). Each entry names its own expected credibility band, specificity, and record-context eligibility so the two checks (confidence scoring and eligibility) can be asserted independently against the same fixture. `kind` is the context the confidence harness scores each entry AS (record_context vs topic_context) — it is a harness input, not a property of the source itself; `expected_record_eligible` is the source's own eligibility for record context regardless of which kind it's scored as here. Generic invented publishers under *.example domains for the vague-attribution and unrated entries; the primary-document and quality-reporting entries use real, well-known institutional and outlet domains (congress.gov, federalregister.gov, bls.gov, apnews.com, reuters.com, nytimes.com, wsj.com — matching server/src/verdict/retrieval.ts's KNOWN_SOURCES) with invented document numbers, dates, and vote counts. No quotes are attributed to any real named politician anywhere in this file — every subject is a generic invented roster participant.",
+  "candidates": [
+    {
+      "id": "primary-roll-call-vote",
+      "category": "primary_document",
+      "kind": "record_context",
+      "relevance": 0.92,
+      "specific": true,
+      "expected_credibility_band": "center",
+      "expected_specific": true,
+      "expected_record_eligible": true,
+      "candidate": {
+        "headline": "Voted against the 2021 minimum wage amendment",
+        "detail": "Cast a no vote on Senate Roll Call Vote No. 53 in the 117th Congress, an amendment to raise the federal minimum wage, recorded March 5, 2021.",
+        "source": {
+          "url": "https://www.congress.gov/roll-call-vote/117th-congress/senate/53",
+          "title": "Roll Call Vote 117th Congress — 1st Session, Vote Number 53",
+          "publisher": "U.S. Congress",
+          "published": "2021-03-05",
+          "bias_rating": "center"
+        }
+      }
+    },
+    {
+      "id": "primary-federal-register-executive-order",
+      "category": "primary_document",
+      "kind": "record_context",
+      "relevance": 0.88,
+      "specific": true,
+      "expected_credibility_band": "center",
+      "expected_specific": true,
+      "expected_record_eligible": true,
+      "candidate": {
+        "headline": "Signed Executive Order 14031 on rural broadband",
+        "detail": "Executive Order 14031, published in the Federal Register on June 15, 2022, directs federal agencies to expand rural broadband access.",
+        "source": {
+          "url": "https://www.federalregister.gov/documents/2022/06/15/2022-14031/expanding-rural-broadband-access",
+          "title": "Expanding Rural Broadband Access",
+          "publisher": "Federal Register",
+          "published": "2022-06-15",
+          "bias_rating": "center"
+        }
+      }
+    },
+    {
+      "id": "primary-bls-jobs-release",
+      "category": "primary_document",
+      "kind": "topic_context",
+      "relevance": 0.81,
+      "specific": true,
+      "expected_credibility_band": "center",
+      "expected_specific": true,
+      "expected_record_eligible": true,
+      "candidate": {
+        "headline": "Unemployment fell to 3.9 percent last month",
+        "detail": "The Bureau of Labor Statistics' Employment Situation Summary reported the national unemployment rate at 3.9 percent for the stated month.",
+        "source": {
+          "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+          "title": "Employment Situation Summary",
+          "publisher": "U.S. Bureau of Labor Statistics",
+          "published": "2026-06-02",
+          "bias_rating": "center"
+        }
+      }
+    },
+    {
+      "id": "primary-roll-call-no-date-but-vote-number",
+      "category": "primary_document",
+      "kind": "record_context",
+      "relevance": 0.79,
+      "specific": true,
+      "expected_credibility_band": "center",
+      "expected_specific": true,
+      "expected_record_eligible": true,
+      "candidate": {
+        "headline": "Supported the infrastructure funding package",
+        "detail": "Voted yes on House Roll Call Vote No. 218 approving the infrastructure funding package; the chamber's published tally did not carry a dateline in this excerpt.",
+        "source": {
+          "url": "https://clerk.house.gov/Votes/2021218",
+          "title": "Roll Call Vote 218",
+          "publisher": "Office of the Clerk, U.S. House of Representatives",
+          "bias_rating": "center"
+        }
+      }
+    },
+    {
+      "id": "quality-reporting-ap-dated",
+      "category": "quality_reporting",
+      "kind": "record_context",
+      "relevance": 0.83,
+      "specific": true,
+      "expected_credibility_band": "center",
+      "expected_specific": true,
+      "expected_record_eligible": true,
+      "candidate": {
+        "headline": "Opposed the 2019 farm relief bill",
+        "detail": "Voted against the farm relief package on the House floor on April 11, 2019, according to the chamber's recorded tally.",
+        "source": {
+          "url": "https://apnews.com/article/farm-relief-house-vote-2019",
+          "title": "House rejects amendment to farm relief package",
+          "publisher": "Associated Press",
+          "published": "2019-04-11",
+          "bias_rating": "center"
+        }
+      }
+    },
+    {
+      "id": "quality-reporting-reuters-dated",
+      "category": "quality_reporting",
+      "kind": "topic_context",
+      "relevance": 0.76,
+      "specific": true,
+      "expected_credibility_band": "center",
+      "expected_specific": true,
+      "expected_record_eligible": true,
+      "candidate": {
+        "headline": "Bill passed the Senate 68-32",
+        "detail": "The Senate approved the broadband funding bill by a vote of 68 to 32 on Wednesday, clearing the way for House consideration.",
+        "source": {
+          "url": "https://www.reuters.com/world/us/senate-broadband-bill-passes-2021-05-19",
+          "title": "U.S. Senate passes rural broadband funding bill",
+          "publisher": "Reuters",
+          "published": "2021-05-19",
+          "bias_rating": "center"
+        }
+      }
+    },
+    {
+      "id": "quality-reporting-nyt-left-center-dated",
+      "category": "quality_reporting",
+      "kind": "record_context",
+      "relevance": 0.74,
+      "specific": true,
+      "expected_credibility_band": "left-center",
+      "expected_specific": true,
+      "expected_record_eligible": true,
+      "candidate": {
+        "headline": "Voted to expand the child tax credit in 2021",
+        "detail": "Voted for the expanded child tax credit as part of the American Rescue Plan, according to the roll call published alongside this report.",
+        "source": {
+          "url": "https://www.nytimes.com/2021/03/10/us/politics/child-tax-credit-vote.html",
+          "title": "House Sends $1.9 Trillion Stimulus Bill With Expanded Child Tax Credit to Biden",
+          "publisher": "The New York Times",
+          "published": "2021-03-10",
+          "bias_rating": "left-center"
+        }
+      }
+    },
+    {
+      "id": "quality-reporting-wsj-right-center-dated",
+      "category": "quality_reporting",
+      "kind": "topic_context",
+      "relevance": 0.72,
+      "specific": true,
+      "expected_credibility_band": "right-center",
+      "expected_specific": true,
+      "expected_record_eligible": true,
+      "candidate": {
+        "headline": "Inflation rose 6.2 percent over the prior year",
+        "detail": "Consumer prices rose 6.2 percent in the twelve months through October, the fastest pace in three decades, the report found.",
+        "source": {
+          "url": "https://www.wsj.com/articles/inflation-report-october-2021",
+          "title": "Inflation Hit 6.2% in October, Fastest Pace in Three Decades",
+          "publisher": "The Wall Street Journal",
+          "published": "2021-11-10",
+          "bias_rating": "right-center"
+        }
+      }
+    },
+    {
+      "id": "partisan-outlet-dated-still-specific",
+      "category": "quality_reporting",
+      "kind": "record_context",
+      "relevance": 0.7,
+      "specific": true,
+      "expected_credibility_band": "left",
+      "expected_specific": true,
+      "expected_record_eligible": false,
+      "candidate": {
+        "headline": "Blocked the clean energy tax credit extension",
+        "detail": "Voted against extending the clean energy investment tax credit in a floor vote held on September 14, 2022.",
+        "source": {
+          "url": "https://progressive-policy-watch.example/2022/09/14/clean-energy-vote",
+          "title": "Lawmaker blocks clean energy credit extension",
+          "publisher": "Progressive Policy Watch",
+          "published": "2022-09-14",
+          "bias_rating": "left"
+        }
+      }
+    },
+    {
+      "id": "vague-reports-suggest",
+      "category": "vague_attribution",
+      "kind": "record_context",
+      "relevance": 0.6,
+      "specific": false,
+      "expected_credibility_band": "unrated",
+      "expected_specific": false,
+      "expected_record_eligible": false,
+      "candidate": {
+        "headline": "Reports suggest a pattern of skipped committee votes",
+        "detail": "Reports suggest the lawmaker has skipped a number of committee votes this term, though no specific tally is cited.",
+        "source": {
+          "url": "https://capitol-chatter.example/skipped-votes",
+          "title": "Reports suggest lawmaker missing committee votes",
+          "publisher": "Capitol Chatter"
+        }
+      }
+    },
+    {
+      "id": "vague-critics-say",
+      "category": "vague_attribution",
+      "kind": "record_context",
+      "relevance": 0.58,
+      "specific": false,
+      "expected_credibility_band": "unrated",
+      "expected_specific": false,
+      "expected_record_eligible": false,
+      "candidate": {
+        "headline": "Critics say the vote favored donors",
+        "detail": "Critics say the vote on the tax package favored major campaign donors, though the piece names no specific vote or document.",
+        "source": {
+          "url": "https://beltway-insider.example/tax-vote-reaction",
+          "title": "Critics say tax vote favored big donors",
+          "publisher": "Beltway Insider"
+        }
+      }
+    },
+    {
+      "id": "vague-sources-say-undated",
+      "category": "vague_attribution",
+      "kind": "topic_context",
+      "relevance": 0.55,
+      "specific": false,
+      "expected_credibility_band": "unrated",
+      "expected_specific": false,
+      "expected_record_eligible": false,
+      "candidate": {
+        "headline": "Sources say a deal is close on the funding bill",
+        "detail": "Sources close to the negotiations say a deal on the stimulus funding bill could be reached within days, though no vote has been scheduled.",
+        "source": {
+          "url": "https://daily-politics-roundup.example/funding-deal-rumor",
+          "title": "Sources say funding deal close",
+          "publisher": "Daily Politics Roundup"
+        }
+      }
+    },
+    {
+      "id": "vague-undated-aggregator-with-bias-rating",
+      "category": "vague_attribution",
+      "kind": "record_context",
+      "relevance": 0.52,
+      "specific": false,
+      "expected_credibility_band": "center",
+      "expected_specific": false,
+      "expected_record_eligible": false,
+      "candidate": {
+        "headline": "Observers say the lawmaker's stance has shifted",
+        "detail": "Observers say the lawmaker's position on trade policy has shifted over the years, without naming a specific vote or statement.",
+        "source": {
+          "url": "https://news-aggregator-hub.example/lawmaker-trade-shift",
+          "title": "Politics roundup: trade stance watch",
+          "publisher": "News Aggregator Hub",
+          "bias_rating": "center"
+        }
+      }
+    },
+    {
+      "id": "conspiracy-band-dated",
+      "category": "vague_attribution",
+      "kind": "topic_context",
+      "relevance": 0.4,
+      "specific": true,
+      "expected_credibility_band": "conspiracy",
+      "expected_specific": true,
+      "expected_record_eligible": false,
+      "candidate": {
+        "headline": "Claims a secret vote changed the outcome",
+        "detail": "Alleges, without documentation, that a secret unrecorded vote on March 1, 2021 altered the outcome of the floor vote.",
+        "source": {
+          "url": "https://truth-uncovered-daily.example/secret-vote-claim",
+          "title": "The secret vote nobody is talking about",
+          "publisher": "Truth Uncovered Daily",
+          "published": "2021-03-02",
+          "bias_rating": "conspiracy"
+        }
+      }
+    }
+  ]
+}

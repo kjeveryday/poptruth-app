@@ -1,0 +1,161 @@
+{
+  "_note": "Hand-written from the public Fact Check Tools API documentation (claims:search response shape). Fictional people, fictional publishers (.example domains). NOT a recording of the live API. Event date used by the tests: 2026-10-06. The first live run should diff a real payload against this shape.",
+  "responses": [
+    {
+      "query": "Our state has added 200,000 manufacturing jobs since 2022.",
+      "response": {
+        "claims": [
+          {
+            "text": "Whitmore says the state has added 200,000 manufacturing jobs since 2022.",
+            "claimant": "Dana Whitmore",
+            "claimDate": "2026-03-30T00:00:00Z",
+            "claimReview": [
+              {
+                "publisher": { "name": "Example Fact Desk", "site": "factdesk.example" },
+                "url": "https://factdesk.example/checks/whitmore-manufacturing-jobs",
+                "title": "Whitmore's manufacturing jobs figure counts jobs that were already planned",
+                "reviewDate": "2026-04-12T00:00:00Z",
+                "textualRating": "Mostly False",
+                "languageCode": "en"
+              },
+              {
+                "publisher": { "name": "Second Desk", "site": "seconddesk.example" },
+                "url": "https://seconddesk.example/2023/11/whitmore-factory-jobs",
+                "title": "Checking the factory jobs number",
+                "reviewDate": "2023-11-02T00:00:00Z",
+                "textualRating": "False",
+                "languageCode": "en"
+              }
+            ]
+          },
+          {
+            "text": "Whitmore says the state has added 150,000 manufacturing jobs since 2022.",
+            "claimant": "Dana Whitmore",
+            "claimDate": "2025-06-01T00:00:00Z",
+            "claimReview": [
+              {
+                "publisher": { "name": "Example Fact Desk", "site": "factdesk.example" },
+                "url": "https://factdesk.example/checks/whitmore-150k",
+                "title": "Whitmore's 150,000 jobs claim holds up",
+                "reviewDate": "2025-06-10T00:00:00Z",
+                "textualRating": "True",
+                "languageCode": "en"
+              }
+            ]
+          },
+          {
+            "text": "Alvarez says the state has added 200,000 manufacturing jobs since 2022.",
+            "claimant": "Luis Alvarez",
+            "claimDate": "2026-02-14T00:00:00Z",
+            "claimReview": [
+              {
+                "publisher": { "name": "Example Fact Desk", "site": "factdesk.example" },
+                "url": "https://factdesk.example/checks/alvarez-manufacturing-jobs",
+                "title": "Alvarez takes credit for the same jobs number",
+                "reviewDate": "2026-02-20T00:00:00Z",
+                "textualRating": "Half True",
+                "languageCode": "en"
+              }
+            ]
+          },
+          {
+            "text": "The state has not added 200,000 manufacturing jobs since 2022.",
+            "claimReview": [
+              {
+                "publisher": { "name": "Example Fact Desk", "site": "factdesk.example" },
+                "url": "https://factdesk.example/checks/no-200k-jobs",
+                "title": "The opposite claim, checked",
+                "reviewDate": "2026-04-15T00:00:00Z",
+                "textualRating": "Mostly True",
+                "languageCode": "en"
+              }
+            ]
+          },
+          {
+            "text": "Whitmore says the state has added 200,000 manufacturing jobs since 2022.",
+            "claimant": "Dana Whitmore",
+            "claimReview": [
+              {
+                "publisher": { "name": "u/jobsnerd", "site": "reddit.com" },
+                "url": "https://www.reddit.com/r/statepolitics/comments/abc123/whitmore_jobs_claim/",
+                "title": "I looked into this and it's false",
+                "reviewDate": "2026-04-13T00:00:00Z",
+                "textualRating": "False",
+                "languageCode": "en"
+              }
+            ]
+          },
+          {
+            "text": "Whitmore says the state has added 200,000 manufacturing jobs since 2022 because of her tax breaks.",
+            "claimant": "Dana Whitmore",
+            "claimDate": "2026-05-02T00:00:00Z",
+            "claimReview": [
+              {
+                "publisher": { "name": "Example Fact Desk", "site": "factdesk.example" },
+                "url": "https://factdesk.example/checks/whitmore-tax-breaks-jobs",
+                "title": "Did Whitmore's tax breaks create the jobs?",
+                "reviewDate": "2026-05-09T00:00:00Z",
+                "textualRating": "Missing context",
+                "languageCode": "en"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "The unemployment rate in our state is 3.5 percent.",
+      "response": {}
+    },
+    {
+      "query": "Tuition at state universities has doubled since 2015.",
+      "response": {
+        "claims": [
+          {
+            "text": "Tuition at state universities has doubled since 2015.",
+            "claimReview": [
+              {
+                "publisher": { "name": "Example Fact Desk", "site": "factdesk.example" },
+                "url": "https://factdesk.example/checks/tuition-doubled",
+                "title": "Tuition has risen, but not doubled",
+                "reviewDate": "2026-01-20T00:00:00Z",
+                "textualRating": "Half True",
+                "languageCode": "en"
+              }
+            ]
+          },
+          {
+            "text": "Tuition is free at state universities.",
+            "claimReview": [
+              {
+                "publisher": { "name": "Example Fact Desk", "site": "factdesk.example" },
+                "languageCode": "en"
+              }
+            ]
+          },
+          "this entry is not an object"
+        ]
+      }
+    }
+  ],
+  "judgements": [
+    {
+      "claim": "Our state has added 200,000 manufacturing jobs since 2022.",
+      "checked_claim": "Whitmore says the state has added 200,000 manufacturing jobs since 2022.",
+      "classification": "same",
+      "evidence": "Both assert the state added 200,000 manufacturing jobs since 2022."
+    },
+    {
+      "claim": "Our state has added 200,000 manufacturing jobs since 2022.",
+      "checked_claim": "Whitmore says the state has added 200,000 manufacturing jobs since 2022 because of her tax breaks.",
+      "classification": "related_not_same",
+      "evidence": "The fact-checked claim also asserts the jobs were caused by tax breaks, which the debate claim does not."
+    },
+    {
+      "claim": "Tuition at state universities has doubled since 2015.",
+      "checked_claim": "Tuition at state universities has doubled since 2015.",
+      "classification": "same",
+      "evidence": "The wording is identical."
+    }
+  ]
+}

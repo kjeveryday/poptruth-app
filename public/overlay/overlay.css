@@ -1,0 +1,566 @@
+/* ═══ PopTruth broadcast overlay — Direction A "Pop!" (show, don't tell) ════════════════════
+   1920x1080, transparent, an OBS Browser Source (Chromium 103: no :has, no color-mix, no
+   nesting, no container queries). Spec: design/concepts/A-HANDOFF.md, with the owner's layout
+   override of 2026-10-13: the scoreboard is top-right, the logo top-left, and EVERY pop-up
+   lives in one band in the lower-middle of the frame (nothing above y 540, nothing that
+   points at where a person stands). The face of a card carries only what is shown: the
+   speaker, a short claim label, the verdict sticker, a source's own words with its mark,
+   numbers, dates, times, glyphs. Type floor 20px for anything meant to be read.
+   ════════════════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* colour */
+  --ink: #1c1233;   --paper: #fff8e6;  --paper2: #fff1c7;
+  --yellow: #ffd43b; --violet: #5b3df5; --lav: #efeaff; --mut: #4a3d6a;
+  /* verdict hues: green, olive, amber, raspberry, neutral. No blue, no true red. Never for people. */
+  --c-true: #0a7f50; --c-subtrue: #5f7d0a; --c-mislead: #f2a900; --c-false: #be1e68; --c-split: #57506e;
+  /* type: system stacks only, no webfonts, no network */
+  --ff: "Arial Rounded MT Bold", "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Cambria, "Times New Roman", serif;
+  /* shape */
+  --bw: 4px;
+  /* motion */
+  --t-pop: 560ms; --e-pop: cubic-bezier(.25, .9, .35, 1); --e-spring: cubic-bezier(.3, 1.5, .5, 1);
+
+  /* ── the layout, in one place (px on the 1920x1080 canvas) ────────────────────────────── */
+  --safe-l: 96px; --safe-r: 96px; --safe-t: 54px;
+  --band-x: 620px;          /* left edge: clears the 480x270 webcam at x 96..576, y 690..960 */
+  --band-w: 1186px;         /* right edge x 1806: the shadow and the expiry swell still end inside the title-safe edge, x 1824 */
+  --band-bottom: 200px;     /* bottom edge y 880; the nub (22px) clears the ticker below it */
+  --band-h: 330px;          /* top edge y 550: the entrance's 8px overshoot still stays under the midline, y 540 */
+  --slot-w: 582px;
+  --slot-gap: 22px;
+  --ticker-bottom: 116px;   /* bottom edge y 964, inside the title-safe edge (y 970 and the Twitch controls beyond) */
+}
+
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { width: 1920px; height: 1080px; position: relative; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.frame {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden;
+  font-family: var(--ff); color: var(--ink); font-weight: 700; -webkit-font-smoothing: antialiased;
+}
+.frame :where(*) { box-sizing: border-box; }
+.frame :where(p, blockquote, ul, q, figure) { margin: 0; }
+.frame :where(b) { font-weight: 900; }
+
+[data-v="true"]    { --vc: var(--c-true);    --stfg: #fff; }
+[data-v="subtrue"] { --vc: var(--c-subtrue); --stfg: #fff; }
+[data-v="mislead"] { --vc: var(--c-mislead); --stfg: var(--ink); }
+[data-v="false"]   { --vc: var(--c-false);   --stfg: #fff; }
+[data-v="split"]   { --vc: var(--c-split);   --stfg: #fff; }
+
+.ic { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Solid verdict shapes on light surfaces get an ink outline so amber and olive pass 3:1 on
+   cream (set on the container; the sprite reads the custom properties). */
+.pip, .tile, .rc-pip, .sb .ck {
+  --shape-stroke: var(--ink); --shape-sw: 3; --shape-sw2: 12;
+}
+
+/* ── the band: one row, two fixed slots, bottom-anchored ──────────────────────────────── */
+.band {
+  position: absolute; left: var(--band-x); bottom: var(--band-bottom);
+  width: var(--band-w); height: var(--band-h);
+  display: flex; align-items: flex-end; justify-content: flex-start; gap: var(--slot-gap);
+  pointer-events: none;
+}
+.slot { position: relative; width: var(--slot-w); flex: none; align-self: flex-end; }
+.slot > .card.is-leaving { position: absolute; left: 0; bottom: 0; width: 100%; }
+
+/* ── the card ──────────────────────────────────────────────────────────────────────────── */
+.card { position: relative; width: 100%; filter: drop-shadow(7px 7px 0 var(--ink)); transform-origin: 50% 100%; }
+.card .bub {
+  position: relative; background: var(--paper); border: var(--bw) solid var(--ink);
+  border-radius: 28px; padding: 14px 22px 16px;
+}
+/* A neutral nub under the bubble: brand shape only; it points down, at nothing. */
+.card .nub { position: absolute; left: 54px; bottom: -22px; width: 34px; height: 20px; }
+.card .nub::before, .card .nub::after { content: ""; position: absolute; left: 0; right: 0; }
+.card .nub::before { top: 0; bottom: 0; background: var(--ink); clip-path: polygon(0 0, 100% 0, 36% 100%); }
+.card .nub::after { top: 0; bottom: 6px; left: 5px; right: 5px; background: var(--paper); clip-path: polygon(0 0, 100% 0, 30% 100%); }
+.k-rhetoric .nub::after, .k-rate .nub::after { background: var(--lav); }
+.k-bubble .nub { display: none; }
+
+.k-verdict { padding-top: 34px; }
+.k-verdict .bub { padding-top: 26px; padding-bottom: 14px; }
+.k-verdict[data-prov] .bub { border-style: dashed; }
+
+/* header row: who, when, how to get the source */
+.who { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1; min-height: 34px; }
+.who b { font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sp { flex: 1; min-width: 4px; }
+.av {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; flex: none;
+  background: var(--ink); color: var(--paper); font: 800 15px/1 var(--ff); font-style: normal; letter-spacing: .02em;
+}
+/* No confirmed name (the voice is known only by speaking order): a dashed ring around the person
+   glyph and no name. The dashed edge is the same "not settled" mark as a provisional bubble. */
+.av.unnamed { background: var(--paper); color: var(--mut); box-shadow: inset 0 0 0 2.5px var(--paper); outline: 2.5px dashed var(--ink); outline-offset: -2.5px; }
+.av.unnamed .ic { width: 1.45em; height: 1.45em; } /* em: a percentage height does not resolve in the grid */
+.who b:empty, .rl b:empty, .bhd b:empty { display: none; }
+.av.named-now { animation: a-flip 520ms var(--e-pop) both; }
+b.named-now { animation: a-rise 300ms ease-out both; }
+.tm { display: inline-flex; align-items: center; gap: 6px; font: 800 21px/1 var(--ff); color: var(--mut); white-space: nowrap; flex: none; }
+.tm .ic { width: 22px; height: 22px; color: var(--mut); }
+.src {
+  display: inline-flex; align-items: center; gap: 7px; background: var(--yellow); border: 3px solid var(--ink);
+  border-radius: 10px; padding: 4px 9px 4px 6px; white-space: nowrap; flex: none;
+}
+.src .ic { width: 24px; height: 24px; color: var(--ink); --on-v: var(--yellow); }
+.src b { font: 900 20px/1 var(--ff); }
+.ref {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--ink); color: var(--yellow);
+  border-radius: 999px; padding: 4px 10px 4px 8px; font: 900 20px/1 var(--ff); flex: none; white-space: nowrap;
+}
+.ref .ic { width: 22px; height: 22px; color: var(--yellow); }
+.ref .by { display: inline-block; width: 20px; height: 20px; margin-left: 2px; color: var(--paper); }
+.claim {
+  font-size: 30px; line-height: 1.08; font-weight: 900; margin-top: 6px; letter-spacing: -.01em;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+
+/* sticker(s): rest at -3deg for every card (people are never told apart by tilt) */
+.stamps {
+  position: absolute; left: -16px; top: 0; display: flex; align-items: center; gap: 8px; z-index: 2;
+  --sr: -3deg; transform: rotate(-3deg); transform-origin: 0 100%;
+}
+.stamp {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 6px 20px 6px 8px;
+  background: var(--vc); color: var(--stfg); border: 4px solid var(--ink); border-radius: 18px;
+  font-size: 30px; line-height: .98; font-weight: 900; letter-spacing: .015em;
+}
+.stamp .stic { width: 46px; height: 46px; color: var(--stfg); --on-v: var(--vc); flex: none; }
+.stamp[data-v="mislead"] .stic { --on-v: var(--c-mislead); }
+.stamp[data-v="subtrue"] { font-size: 26px; }
+.k-verdict[data-v="subtrue"] .bub { padding-top: 40px; }
+.stamp.prov { border-style: dashed; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.28) 0 8px, transparent 8px 16px); }
+.stamp.old { background: var(--paper); color: var(--ink); border-style: dashed; transform: rotate(-4deg); padding: 5px 7px; }
+.stamp.old .w { display: none; }
+.stamp.old .stic { width: 38px; height: 38px; color: var(--ink); --on-v: var(--paper); }
+.stamp.old::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 6px; background: var(--ink); border-radius: 3px; transform: rotate(-8deg); }
+.redo { width: 34px; height: 34px; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); border-radius: 50%; padding: 5px; flex: none; }
+
+/* variant chips ride the top edge, right of the sticker: no extra row, no extra height */
+.edge { position: absolute; right: 18px; top: 4px; z-index: 2; display: flex; gap: 8px; align-items: center; }
+.prov-tag {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 3px solid var(--ink);
+  border-radius: 12px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 12px, #ffe98f 12px 24px);
+}
+.prov-tag .ic { width: 26px; height: 26px; color: var(--ink); }
+.prov-tag b { font: 900 20px/1 var(--ff); letter-spacing: .08em; }
+.tiles { display: flex; gap: 8px; }
+.tile {
+  display: grid; place-items: center; width: 58px; height: 48px; border: 3px solid var(--ink); border-radius: 14px;
+  background: #fff; color: var(--vc); --on-v: #fff;
+}
+.tile[data-v="mislead"] { --on-v: var(--ink); }
+.tile .ic { width: 34px; height: 34px; }
+
+/* previously fact-checked: their mark + their rating, in their words */
+.prior {
+  position: absolute; right: 24px; bottom: -22px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 10px; padding: 3px 14px 3px 4px; max-width: 70%;
+  border: 3px solid var(--ink); border-radius: 999px; background: var(--lav);
+}
+.prior .pr { font: italic 700 22px/1 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prior.stale { border-style: dashed; background: var(--paper); }
+.prior.stale .pr { opacity: .65; }
+.prior .g-stale { width: 22px; height: 22px; color: var(--mut); flex: none; }
+
+/* publisher marks: the site's own favicon over a monogram (shown until the image loads) */
+.pmark {
+  position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; flex: none;
+  overflow: hidden; background: var(--lav); border: 3px dashed var(--ink); color: var(--ink);
+  font: 900 14px/1 var(--ff); letter-spacing: .02em;
+}
+.pmark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; background: #fff; }
+.pmark.loaded { border: 2px solid var(--ink); background: #fff; }
+.pmark.loaded img { display: block; }
+.pmark.loaded .mono { visibility: hidden; }
+.prior .pmark { width: 30px; height: 30px; }
+
+/* the receipt slip: a source's words, in a different voice (white slip, perforation, serif italic) */
+.slip {
+  position: relative; margin: 8px 0 10px; background: #fff; border: 3px solid var(--ink); border-radius: 8px 8px 4px 4px;
+  color: var(--ink); filter: drop-shadow(0 4px 0 var(--ink));
+}
+.slip::after {
+  content: ""; position: absolute; left: -3px; right: -3px; bottom: -13px; height: 13px;
+  background: linear-gradient(135deg, #fff 6.5px, transparent 0) 0 0 / 18px 13px, linear-gradient(225deg, #fff 6.5px, transparent 0) 0 0 / 18px 13px;
+}
+.slip.bare::after { display: none; }
+.slip-h { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font: 900 20px/1.1 var(--ff); }
+.slip-h b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slip-h time { font: 800 20px/1 var(--ff); color: var(--mut); white-space: nowrap; }
+.slip blockquote {
+  border-top: 3px dashed var(--ink); padding: 8px 14px 0; margin-bottom: 10px; font: italic 600 22px/1.22 var(--serif);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.qm { color: var(--violet); font: 900 34px/0 var(--ff); vertical-align: -7px; }
+/* a headline receipt: the article's title, set as a headline (upright, no quote marks) and tagged */
+.slip.headline blockquote { font-style: normal; font-weight: 700; letter-spacing: -.005em; }
+.hl-tag {
+  flex: none; font: 900 15px/1 var(--ff); letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
+  background: var(--paper2); border: 3px solid var(--ink); border-radius: 6px; padding: 3px 7px 2px;
+}
+.slip mark, .rq mark { color: inherit; font-weight: 800; background: linear-gradient(transparent 50%, var(--yellow) 50% 94%, transparent 94%); }
+
+/* dense: when a card would not fit the band, tighten it in two steps (measured in JS) */
+.card.dense .claim { font-size: 28px; }
+.card.dense .slip blockquote { font-size: 21px; margin-bottom: 8px; }
+.card.dense .bub { padding-top: 22px; padding-bottom: 12px; }
+.card.dense2 .claim { font-size: 26px; }
+.card.dense2 .slip blockquote { font-size: 20px; }
+.card.dense2 .slip { margin-top: 6px; }
+.card.dense2 .slip-h { padding: 4px 12px; }
+
+/* the same two steps for the other card kinds */
+.card.dense .rq q { -webkit-line-clamp: 2; font-size: 23px; }
+.card.dense .rq { padding: 4px 14px 6px; }
+.card.dense .rq + .rq { margin-top: 12px; }
+.k-rate.dense .sqs { display: none; }
+.card.dense2 .rq q { -webkit-line-clamp: 1; }
+.k-bubble.dense .fbig { font-size: 54px; }
+
+/* pin / retract */
+.pin-slot { position: absolute; right: -14px; top: -30px; z-index: 3; }
+.pin-badge {
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--yellow);
+  border: 4px solid var(--ink); transform: rotate(2deg);
+}
+.pin-badge .ic { width: 30px; height: 30px; color: var(--ink); transform: rotate(-20deg); }
+.card.pinned .bub { outline: 6px solid var(--yellow); outline-offset: 3px; }
+.card.pinned .edge { right: 70px; }
+.retract-mark {
+  position: absolute; left: 50%; top: 55%; z-index: 5; transform: translate(-50%, -50%) rotate(-7deg); display: flex;
+  align-items: center; gap: 14px; background: repeating-linear-gradient(135deg, #ece6d4 0 10px, #fff 10px 20px);
+  border: 5px solid var(--ink); border-radius: 22px; padding: 8px 24px 10px 16px; box-shadow: 6px 6px 0 var(--ink); white-space: nowrap;
+}
+.retract-mark .rm-ic { width: 54px; height: 54px; color: var(--ink); }
+.retract-mark b { font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: .1em; }
+.card.retracting .bub { filter: grayscale(1); opacity: .78; }
+.card.retracting .stamps { filter: grayscale(1); }
+.card.retracting .bub::after { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 6px; background: var(--ink); transform: rotate(-8deg); border-radius: 3px; }
+
+/* observation (rhetoric) and claim rate: lavender paper, a glyph tab instead of a title */
+.k-rhetoric, .k-rate { padding-top: 26px; }
+.k-rate { padding-top: 30px; }
+.k-rhetoric .bub, .k-rate .bub { background: var(--lav); padding: 24px 20px 14px; }
+.k-rate .bub { padding-top: 36px; }
+.tab {
+  position: absolute; left: 22px; top: 0; display: flex; align-items: center; gap: 10px; padding: 5px 16px 5px 10px;
+  background: var(--lav); border: 4px solid var(--ink); border-radius: 999px; z-index: 2;
+}
+.tab > .ic { width: 32px; height: 32px; color: var(--violet); }
+.tab .tm { color: var(--ink); font-size: 24px; font-weight: 900; }
+.tab .tm .ic { width: 26px; height: 26px; color: var(--ink); }
+.k-rhetoric .edge, .k-rate .edge { top: 2px; }
+.rpair { position: relative; display: flex; flex-direction: column; gap: 0; }
+.rq {
+  position: relative; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 6px 16px 8px;
+  display: flex; flex-direction: column; gap: 4px; min-width: 0;
+}
+.rq + .rq { margin-top: 16px; }
+.rq .rl { display: flex; align-items: center; gap: 8px; font-size: 22px; line-height: 1; }
+.rq .rl b { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rq .av { width: 30px; height: 30px; font-size: 13px; }
+.rq q {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font: italic 600 24px/1.2 var(--serif); quotes: "\201C" "\201D";
+}
+/* the does-not-match disc sits on the seam between the two quotes */
+.vs { position: absolute; right: 22px; top: 50%; width: 50px; height: 50px; margin-top: -25px; z-index: 2; color: var(--ink); --on-v: var(--yellow); filter: drop-shadow(3px 3px 0 var(--ink)); }
+.rrow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; background: #fff;
+  border: 3px solid var(--ink); border-radius: 16px; padding: 6px 14px;
+}
+.rrow:first-child { margin-top: 0; }
+.rrow b { font-size: 26px; font-weight: 900; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnt { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.cnt .ic { width: 28px; height: 28px; }
+.cnt b { flex: none; font-size: 34px; }
+.sqs { flex-basis: 100%; display: flex; gap: 5px; flex-wrap: wrap; order: 3; max-height: 56px; overflow: hidden; }
+.sqs i { display: inline-block; width: 22px; height: 22px; border: 3px solid var(--ink); border-radius: 6px; background: var(--ink); }
+.sqs i.bad { background: repeating-linear-gradient(-45deg, #fff 0 4px, var(--ink) 4px 7px); }
+.k-rate.many .sqs { display: none; }
+.k-rate.many .rrow { padding: 2px 14px; margin-top: 4px; }
+.k-rate.many .rrow b { font-size: 24px; }
+
+/* history (thought) bubble: the number leads. Shape and absence of a sticker set it apart. */
+.k-bubble { filter: drop-shadow(6px 6px 0 var(--ink)); padding-bottom: 26px; padding-top: 30px; }
+.k-bubble .bub { background: var(--yellow); border-radius: 46px; padding: 16px 30px 16px; }
+.bhd { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1; min-height: 34px; }
+.bhd .bi { width: 30px; height: 30px; color: var(--ink); margin-right: 2px; flex: none; }
+.bhd b { font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fbig { font-size: 64px; line-height: 1; font-weight: 900; letter-spacing: -.02em; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fbig.text { font-size: 40px; white-space: normal; line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.flabel { display: flex; align-items: center; gap: 10px; font-size: 30px; line-height: 1.1; font-weight: 900; margin-top: 6px; min-height: 36px; }
+.flabel .ti { width: 36px; height: 36px; color: var(--ink); flex: none; }
+.flabel span:last-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fsrc { display: flex; align-items: center; gap: 10px; margin-top: 10px; font: 900 20px/1.1 var(--ff); }
+.fsrc b { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fsrc > span:last-child { margin-left: auto; font-weight: 800; color: #3b2d12; white-space: nowrap; }
+.think { position: absolute; bottom: -2px; left: 40px; width: 60px; height: 36px; }
+.think i { position: absolute; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); }
+.think i:nth-child(1) { width: 24px; height: 24px; top: -4px; left: 4px; }
+.think i:nth-child(2) { width: 16px; height: 16px; top: 18px; left: 22px; }
+.think i:nth-child(3) { width: 10px; height: 10px; top: 30px; left: 38px; }
+
+/* ── HUD: logo top-left, scoreboard top-right ─────────────────────────────────────────────── */
+.bug { position: absolute; left: var(--safe-l); top: var(--safe-t); display: flex; align-items: center; gap: 12px; opacity: 0; }
+.bug svg { display: block; width: 250px; height: auto; filter: drop-shadow(4px 4px 0 var(--ink)); }
+.live { display: inline-flex; align-items: center; gap: 7px; background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 20px; line-height: 1; font-weight: 900; letter-spacing: .1em; }
+.live i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f7e; display: block; }
+.hud-on .bug { opacity: 1; animation: a-hud 520ms 120ms cubic-bezier(.3, 1.3, .5, 1) both; }
+
+.score { position: absolute; right: var(--safe-r); top: 64px; width: 410px; opacity: 0; filter: drop-shadow(6px 6px 0 var(--ink)); }
+.hud-on .score { opacity: 1; animation: a-hud 520ms cubic-bezier(.3, 1.3, .5, 1) both; }
+.score[data-killed="true"], .score[data-empty="true"] { display: none; }
+.sb { background: var(--paper); border: 4px solid var(--ink); border-radius: 26px; overflow: hidden; }
+.sb .side {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nm big" "pips pips";
+  gap: 2px 10px; align-items: center; padding: 8px 16px 8px;
+}
+.sb .side + .side { border-top: 4px solid var(--ink); }
+.sb .nm { grid-area: nm; display: flex; align-items: center; gap: 10px; font-size: 26px; line-height: 1; min-width: 0; }
+.sb .nm b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sb .big { grid-area: big; display: flex; align-items: center; gap: 6px; font-weight: 900; }
+.sb .ck { width: 34px; height: 34px; color: var(--c-true); --on-v: #fff; flex: none; }
+.sb .big .n { font-size: 50px; line-height: 1; display: inline-block; min-width: 28px; text-align: center; }
+.sb .big .of { font-size: 28px; color: var(--mut); white-space: nowrap; }
+.sb .prv { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 26px; color: var(--c-split); }
+.sb .prv .ic { width: 28px; height: 28px; --shape-stroke: none; }
+.pips { grid-area: pips; display: flex; gap: 5px; flex-wrap: wrap; min-height: 30px; align-items: center; }
+.pip { display: block; width: 28px; height: 28px; color: var(--vc); --on-v: #fff; }
+.pip[data-v="mislead"] { --on-v: var(--ink); }
+.pip.prov { opacity: .62; }
+.delta {
+  position: absolute; right: 12px; top: 8px; font: 900 22px/1 var(--ff); font-style: normal; background: var(--yellow);
+  border: 3px solid var(--ink); border-radius: 999px; padding: 4px 10px; opacity: 0; white-space: nowrap; z-index: 4;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.delta .ic { width: 22px; height: 22px; }
+.delta[data-kind="retract"] { background: var(--paper); }
+
+/* ticker: one line under the band, the speaker's own words */
+.ticker { position: absolute; left: var(--band-x); width: var(--band-w); bottom: var(--ticker-bottom); opacity: 0; }
+.hud-on .ticker { opacity: 1; animation: a-hud-b 420ms 220ms ease-out both; }
+.ticker[data-killed="true"] { display: none; }
+.tk-line {
+  display: flex; align-items: center; gap: 12px; background: var(--ink); color: #fff; border-radius: 22px; padding: 8px 18px 8px 10px;
+  border: 4px solid var(--ink); box-shadow: 6px 6px 0 rgba(28, 18, 51, .55); font-size: 26px; line-height: 1.2; font-weight: 800; height: 59px; overflow: hidden;
+}
+.tk-spk { flex: none; background: var(--yellow); color: var(--ink); border-radius: 12px; padding: 3px 10px; font-size: 20px; line-height: 1.35; font-weight: 900; letter-spacing: .02em; }
+.tk-spk.unnamed { display: inline-grid; place-items: center; background: transparent; color: var(--yellow); outline: 2.5px dashed var(--yellow); outline-offset: -2.5px; width: 44px; height: 33px; padding: 0; }
+.tk-spk.unnamed .ic { width: 22px; height: 22px; }
+.tk-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
+.tk-line.unclear .tk-txt { opacity: .7; }
+.tk-line .tk-q { width: 26px; height: 26px; color: var(--yellow); flex: none; display: none; }
+.tk-line.unclear .tk-q { display: block; }
+
+/* research chip: top-left, under the logo. Glyph and the stage word only. */
+.research { position: absolute; left: var(--safe-l); top: 138px; display: none; align-items: center; gap: 10px; background: var(--paper); border: 4px solid var(--ink); border-radius: 999px; padding: 5px 16px 5px 10px; font: 900 22px/1 var(--ff); filter: drop-shadow(4px 4px 0 var(--ink)); }
+.research[data-active="true"] { display: inline-flex; }
+.research .ic { width: 28px; height: 28px; color: var(--violet); }
+.research[data-stage="searching"] .ic, .research[data-stage="detecting"] .ic, .research[data-stage="judging"] .ic { animation: a-spin 1.4s linear infinite; }
+
+/* poll strip: while a poll runs it sits over the band (polls are off today) */
+.poll { position: absolute; left: var(--band-x); width: var(--band-w); bottom: var(--band-bottom); height: 220px; display: none; z-index: 10; }
+.poll[data-phase="open"], .poll[data-phase="closed"], .poll[data-phase="revealed"] { display: block; animation: a-popup 420ms var(--e-pop) both; }
+.poll .pbox { height: 100%; background: var(--lav); border: 4px solid var(--ink); border-radius: 28px; padding: 14px 24px; display: flex; align-items: center; gap: 24px; filter: drop-shadow(7px 7px 0 var(--ink)); }
+.poll .pq { flex: 1; min-width: 0; font: italic 600 28px/1.2 var(--serif); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.poll .ring { position: relative; width: 120px; height: 120px; flex: none; display: none; }
+.poll[data-phase="open"] .ring { display: block; }
+.poll .ring svg { transform: rotate(-90deg); width: 120px; height: 120px; }
+.poll .ring circle { fill: none; stroke-width: 10; }
+.poll .ring .track { stroke: rgba(28, 18, 51, .15); }
+.poll .ring .fill { stroke: var(--violet); stroke-linecap: round; stroke-dasharray: 251; }
+.poll .ring .num { position: absolute; inset: 0; display: grid; place-items: center; font-size: 44px; font-weight: 900; }
+.poll .bars { display: none; width: 560px; flex-direction: column; gap: 8px; }
+.poll[data-phase="closed"] .bars, .poll[data-phase="revealed"] .bars { display: flex; }
+.poll .brow { display: flex; align-items: center; gap: 10px; }
+.poll .brow .ic { width: 30px; height: 30px; flex: none; }
+.poll .btrack { flex: 1; height: 24px; background: #fff; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.poll .bfill { height: 100%; background: var(--vc, var(--violet)); }
+.poll .bpct { width: 72px; text-align: right; font-size: 26px; font-weight: 900; }
+.poll .reveal { display: none; align-items: center; gap: 8px; }
+.poll[data-phase="revealed"] .reveal { display: inline-flex; }
+
+/* ── slates ─────────────────────────────────────────────────────────────────────────────── */
+.slate { position: absolute; inset: 0; display: none; background: var(--yellow); align-items: center; justify-content: center; z-index: 30; overflow: hidden; }
+.slate.on { display: flex; }
+.slate .dots { position: absolute; inset: 0; background: radial-gradient(circle, rgba(28, 18, 51, .16) 3px, transparent 4px) 0 0 / 34px 34px; opacity: .9; }
+.slate .float i { position: absolute; bottom: -120px; border-radius: 50%; border: 5px solid var(--ink); background: rgba(255, 255, 255, .55); animation: a-float 9s linear infinite; }
+.slate .float i:nth-child(1) { left: 8%; width: 90px; height: 90px; animation-delay: -1s; }
+.slate .float i:nth-child(2) { left: 22%; width: 50px; height: 50px; animation-delay: -4s; animation-duration: 7s; }
+.slate .float i:nth-child(3) { left: 44%; width: 70px; height: 70px; animation-delay: -6s; }
+.slate .float i:nth-child(4) { left: 66%; width: 110px; height: 110px; animation-delay: -2s; animation-duration: 11s; }
+.slate .float i:nth-child(5) { left: 80%; width: 46px; height: 46px; animation-delay: -5s; animation-duration: 8s; }
+.slate .float i:nth-child(6) { left: 92%; width: 80px; height: 80px; animation-delay: -8s; }
+.sl-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 1500px; }
+.sl-inner .biglogo svg { width: 620px; height: auto; filter: drop-shadow(8px 8px 0 var(--ink)); display: block; }
+.sl-title { font-size: 120px; line-height: 1; font-weight: 900; letter-spacing: -.01em; color: var(--ink); background: var(--paper); border: 6px solid var(--ink); border-radius: 48px; padding: 12px 56px 18px; box-shadow: 10px 10px 0 var(--ink); }
+.sl-sub { font-size: 34px; line-height: 1.25; font-weight: 800; }
+.sl-chip { display: inline-flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 900; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 10px 28px; }
+.sl-chip b { color: var(--yellow); }
+.sl-chip .ek { color: var(--yellow); width: 32px; height: 32px; display: block; }
+.recap .sl-inner { gap: 20px; }
+.recap .sl-inner .biglogo svg { width: 420px; }
+.rc-grid { display: flex; gap: 36px; margin-top: 2px; flex-wrap: wrap; justify-content: center; }
+.rc {
+  width: 520px; background: var(--paper); border: 5px solid var(--ink); border-radius: 30px; padding: 18px 26px; box-shadow: 8px 8px 0 var(--ink);
+  display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; text-align: left;
+}
+.rc.many { width: 400px; padding: 12px 20px; }
+.rc .av { width: 48px; height: 48px; font-size: 20px; }
+.rc b { font-size: 32px; font-weight: 900; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc .rn { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+.rc .ck { width: 64px; height: 64px; color: var(--c-true); --on-v: #fff; --shape-stroke: var(--ink); --shape-sw: 3; }
+.rc .rn .n { font-size: 104px; line-height: 1; font-weight: 900; }
+.rc .rn .of { font-size: 44px; font-weight: 800; color: var(--mut); }
+.rc .rn .prv { display: inline-flex; align-items: center; gap: 6px; font-size: 44px; font-weight: 900; color: var(--c-split); margin-left: 10px; }
+.rc .rn .prv .ic { width: 44px; height: 44px; }
+.rc .pips { grid-area: auto; grid-column: 1 / -1; }
+.rc .pip { width: 40px; height: 40px; }
+.rc-foot { display: inline-flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 900; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 10px 28px; }
+.rc-foot .ek { width: 32px; height: 32px; color: var(--yellow); display: block; }
+.rc-foot .ek + span { margin-right: 14px; }
+
+/* ── layout modes ───────────────────────────────────────────────────────────────────────── */
+/* companion: the video shrinks to the left 64% and the right 36% (700 px) is a solid panel. The HUD
+   stays top-right (now on the panel); the band becomes one column on the panel's lower
+   part. Cards never move in the DOM: only these rules change. */
+.panel-bg { position: absolute; top: 0; right: 0; bottom: 0; width: 0; background: var(--paper2); border-left: 0 solid var(--ink); transition: width .6s cubic-bezier(.4, 0, .2, 1); z-index: 1; }
+.panel-bg::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(28, 18, 51, .12) 3px, transparent 4px) 0 0 / 34px 34px; }
+.frame[data-layout="companion"] .panel-bg { width: 700px; border-left-width: 6px; }
+.frame[data-layout="companion"] .band { left: 1236px; bottom: 140px; width: var(--slot-w); flex-direction: column-reverse; align-items: stretch; height: 700px; justify-content: flex-start; gap: 18px; }
+.frame[data-layout="companion"] .slot { align-self: stretch; }
+.frame[data-layout="companion"] .ticker { width: 580px; left: 620px; }
+.frame[data-layout="companion"] .poll { left: 620px; width: 580px; }
+.score, .band, .bug, .ticker { z-index: 2; }
+
+/* resting state after killAll: HUD only */
+.frame[data-resting="true"] .research { display: none; }
+
+/* ═══ Motion ═══════════════════════════════════════════════════════════════════════════════
+   One brand gesture, identical for every card and every verdict: POP, rising from the base
+   of the band (560ms, overshoot). Verdict meaning rides on the sticker and glyph only.     */
+@keyframes a-popup { 0% { transform: scale(.72); opacity: 0; } 40% { opacity: 1; } 70% { transform: translateY(-2px) scale(1.015); } 100% { transform: none; } }
+@keyframes a-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes a-stamp { 0% { transform: scale(0) rotate(-22deg); opacity: 0; } 60% { transform: scale(1.22) rotate(3deg); opacity: 1; } 100% { transform: scale(1) rotate(var(--sr, -3deg)); } }
+@keyframes a-tape { from { clip-path: inset(0 100% -20px 0); } to { clip-path: inset(0 -10px -20px 0); } }
+@keyframes a-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes a-wob { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 60% { transform: rotate(5deg); } }
+@keyframes a-spin { to { transform: rotate(360deg); } }
+.card.is-in { animation: a-popup var(--t-pop) var(--e-pop) both; }
+.card.k-bubble.is-in { animation-duration: 660ms; }
+.is-in .stamps { animation: a-stamp 380ms 170ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.is-in .claim, .is-in .who, .is-in .rl, .is-in .bhd, .is-in .tab { animation: a-rise 240ms 90ms ease-out both; }
+.is-in .edge, .is-in .prior, .is-in .rrow, .is-in .fbig, .is-in .rpair .rq { animation: a-rise 240ms 190ms ease-out both; }
+.is-in .slip { animation: a-tape 320ms 300ms cubic-bezier(.4, .1, .2, 1) both; }
+.is-in .flabel, .is-in .fsrc { animation: a-rise 220ms 360ms ease-out both; }
+.is-in .glyph { stroke-dasharray: 1; animation: a-draw 260ms 380ms ease-out both; }
+.card[data-v="mislead"].is-in .stic { animation: a-wob 420ms 420ms ease-in-out both; }
+.is-in .tile { animation: a-stamp 260ms both; --sr: 0deg; }
+.is-in .tile:nth-child(1) { animation-delay: 260ms; } .is-in .tile:nth-child(2) { animation-delay: 340ms; } .is-in .tile:nth-child(3) { animation-delay: 420ms; }
+.is-in .vs { animation: a-stamp 320ms 300ms both; --sr: 0deg; }
+.is-in .think i { animation: a-stamp 260ms both; --sr: 0deg; }
+.is-in .think i:nth-child(1) { animation-delay: 280ms; } .is-in .think i:nth-child(2) { animation-delay: 200ms; } .is-in .think i:nth-child(3) { animation-delay: 120ms; }
+
+/* exits */
+@keyframes a-ring { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.04); opacity: 0; } }
+@keyframes out-a-expire { 0% { transform: scale(1); opacity: 1; } 35% { transform: scale(1.02); opacity: 1; } 100% { transform: scale(1.04); opacity: 0; } }
+.card::before { content: ""; position: absolute; inset: 30px -4px -4px -4px; border: 5px solid var(--ink); border-radius: 34px; opacity: 0; pointer-events: none; }
+.card.out-expire, .card.out-unpin { transform-origin: 50% 50%; animation: out-a-expire 280ms cubic-bezier(.5, 0, .8, .6) both; }
+.card.out-expire::before, .card.out-unpin::before { animation: a-ring 320ms ease-out both; }
+@keyframes out-a-cap { to { transform: scale(.55); opacity: 0; } }
+.card.out-capacity { animation: out-a-cap 200ms ease-in both; }
+@keyframes out-a-kill { to { opacity: 0; } }
+.card.out-kill { animation: out-a-kill 140ms linear both; }
+/* a retracted card slides out toward its own side of the band (never in a burst), a short way: it fades on the move and never crosses the webcam */
+@keyframes out-a-retL { 0% { transform: none; opacity: 1; } 100% { transform: translateX(-24px) rotate(-5deg); opacity: 0; } }
+@keyframes out-a-retR { 0% { transform: none; opacity: 1; } 100% { transform: translateX(24px) rotate(5deg); opacity: 0; } }
+.card.out-retract { animation: out-a-retL 460ms cubic-bezier(.65, 0, .9, .45) both; }
+.card.out-retract[data-col="1"] { animation-name: out-a-retR; }
+@keyframes a-slam { 0% { transform: translate(-50%, -50%) scale(1.35) rotate(-16deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1) rotate(-7deg); opacity: 1; } }
+@keyframes a-gray { from { filter: grayscale(0); opacity: 1; } to { filter: grayscale(1); opacity: .78; } }
+@keyframes a-strike { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.card.retracting .retract-mark { animation: a-slam 240ms 120ms cubic-bezier(.2, 1.2, .4, 1) both; }
+.card.retracting .bub { animation: a-gray 220ms both; }
+.card.retracting .bub::after { animation: a-strike 260ms both; }
+@keyframes a-pin { 0% { transform: translateY(-70px) rotate(-30deg) scale(1.5); opacity: 0; } 70% { opacity: 1; } 100% { transform: rotate(2deg); } }
+.card.pinned:not(.pin-set) .pin-badge { animation: a-pin 340ms cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes a-unpin { to { transform: translateY(-60px) rotate(30deg); opacity: 0; } }
+.card.out-unpin .pin-badge, .card.unpin-flick .pin-badge { animation: a-unpin 160ms ease-in both; }
+
+/* HUD */
+@keyframes a-hud { 0% { transform: translateY(-120%) scale(.9); opacity: 0; } 60% { transform: translateY(6px) scale(1.01); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes a-hud-b { 0% { transform: translateY(60px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes tk-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.tk-line.fresh { animation: tk-in 200ms ease-out both; }
+@keyframes a-num { 0% { transform: scale(1.7); color: var(--c-true); } 60% { transform: scale(.92); } 100% { transform: none; } }
+@keyframes a-numdrop { 0% { transform: translateY(-14px) scale(.7); opacity: .2; } 100% { transform: none; opacity: 1; } }
+.n.bump, .rn .n.bump { animation: a-num 420ms cubic-bezier(.3, 1.5, .5, 1); }
+.n.drop, .rn .n.drop { animation: a-numdrop 360ms ease-out; }
+@keyframes a-delta { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 20% { opacity: 1; transform: translateY(-4px) scale(1.1); } 35% { transform: none; } 80% { opacity: 1; transform: translateY(-10px); } 100% { opacity: 0; transform: translateY(-20px); } }
+.delta.show { animation: a-delta 1500ms ease-out both; }
+@keyframes a-pip { 0% { transform: scale(0) rotate(-40deg); } 65% { transform: scale(1.35) rotate(6deg); } 100% { transform: none; } }
+@keyframes a-flip { 0% { transform: rotateY(0); } 50% { transform: rotateY(90deg) scale(1.3); } 100% { transform: rotateY(0); } }
+.pip.new { animation: a-pip 400ms cubic-bezier(.3, 1.5, .5, 1); }
+.pip.flip { animation: a-flip 520ms ease-in-out; }
+
+/* slates */
+@keyframes a-slate-in { from { transform: scale(1.12); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes a-slate-out { to { transform: scale(1.18); opacity: 0; } }
+@keyframes a-logo { 0% { transform: scale(.1) rotate(-12deg); opacity: 0; } 60% { transform: scale(1.1) rotate(2deg); opacity: 1; } 100% { transform: none; } }
+@keyframes a-title { 0% { transform: translateY(60px) scale(.8); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes a-float { from { transform: translateY(0); } to { transform: translateY(-1300px); } }
+.slate.slate-in { animation: a-slate-in 360ms ease-out both; }
+.slate.slate-out { animation: a-slate-out 480ms cubic-bezier(.6, 0, .9, .5) both; }
+.slate-in .biglogo { animation: a-logo 560ms 120ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.slate-in .sl-title { animation: a-title 420ms 360ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.slate-in .sl-sub, .slate-in .sl-chip, .slate-in .rc-foot { animation: a-title 360ms 520ms ease-out both; }
+.slate-in .rc { animation: a-title 420ms 520ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.slate-in .rc + .rc { animation-delay: 640ms; }
+
+/*RM:start*/
+/* Reduced motion (the media query and the .rm class on <html>, which ?rm=1 sets): no transforms, no
+   overshoot, no loops. Entrances are 160ms fades, exits 160ms fades, and the retraction badge stays up
+   longer (the script holds 1400ms) so it still reads as a decision, not a glitch. */
+:root.rm .card.is-in, :root.rm .card.k-bubble.is-in { animation: rm-fade 160ms linear both; }
+:root.rm .named-now { animation: rm-fade 160ms linear both; }
+:root.rm .is-in .stamps, :root.rm .is-in .claim, :root.rm .is-in .who, :root.rm .is-in .rl, :root.rm .is-in .bhd, :root.rm .is-in .tab, :root.rm .is-in .edge, :root.rm .is-in .prior, :root.rm .is-in .rrow, :root.rm .is-in .fbig, :root.rm .is-in .rpair .rq, :root.rm .is-in .slip, :root.rm .is-in .flabel, :root.rm .is-in .fsrc, :root.rm .is-in .glyph, :root.rm .is-in .tile, :root.rm .is-in .vs, :root.rm .is-in .think i, :root.rm .card[data-v="mislead"].is-in .stic { animation: none; }
+:root.rm .card.out-expire, :root.rm .card.out-unpin, :root.rm .card.out-capacity, :root.rm .card.out-retract, :root.rm .card.out-retract[data-col="1"] { animation: out-rm-fadeout 160ms linear both; }
+:root.rm .card.out-expire::before, :root.rm .card.out-unpin::before { animation: none; }
+:root.rm .card.retracting .retract-mark, :root.rm .card.retracting .bub, :root.rm .card.retracting .bub::after, :root.rm .card.pinned:not(.pin-set) .pin-badge, :root.rm .card.out-unpin .pin-badge { animation: none; }
+:root.rm .card.retracting .retract-mark { transform: translate(-50%, -50%) rotate(-7deg); }
+:root.rm .card.retracting .bub { filter: grayscale(1); opacity: .78; }
+:root.rm .hud-on .score, :root.rm .hud-on .bug, :root.rm .hud-on .ticker, :root.rm .tk-line.fresh, :root.rm .slate.slate-in, :root.rm .slate-in .biglogo, :root.rm .slate-in .sl-title, :root.rm .slate-in .sl-sub, :root.rm .slate-in .sl-chip, :root.rm .slate-in .rc, :root.rm .slate-in .rc-foot, :root.rm .poll[data-phase] { animation: rm-fade 160ms linear both; }
+:root.rm .slate.slate-out { animation: out-rm-fadeout 160ms linear both; }
+:root.rm .slate .float i { animation: none; display: none; }
+:root.rm .research .ic { animation: none; }
+:root.rm .n.bump, :root.rm .n.drop, :root.rm .pip.new, :root.rm .pip.flip { animation: rm-hilite 600ms linear; }
+:root.rm .delta.show { animation: rm-delta 1500ms linear both; }
+@keyframes rm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes out-rm-fadeout { from { opacity: 1; } to { opacity: 0; } }
+@keyframes rm-hilite { 0% { background: var(--yellow); } 100% { background: transparent; } }
+@keyframes rm-delta { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+/*RM:end*/
+@media (prefers-reduced-motion: reduce) {
+:root .card.is-in, :root .card.k-bubble.is-in { animation: rm-fade 160ms linear both; }
+:root .named-now { animation: rm-fade 160ms linear both; }
+:root .is-in .stamps, :root .is-in .claim, :root .is-in .who, :root .is-in .rl, :root .is-in .bhd, :root .is-in .tab, :root .is-in .edge, :root .is-in .prior, :root .is-in .rrow, :root .is-in .fbig, :root .is-in .rpair .rq, :root .is-in .slip, :root .is-in .flabel, :root .is-in .fsrc, :root .is-in .glyph, :root .is-in .tile, :root .is-in .vs, :root .is-in .think i, :root .card[data-v="mislead"].is-in .stic { animation: none; }
+:root .card.out-expire, :root .card.out-unpin, :root .card.out-capacity, :root .card.out-retract, :root .card.out-retract[data-col="1"] { animation: out-rm-fadeout 160ms linear both; }
+:root .card.out-expire::before, :root .card.out-unpin::before { animation: none; }
+:root .card.retracting .retract-mark, :root .card.retracting .bub, :root .card.retracting .bub::after, :root .card.pinned:not(.pin-set) .pin-badge, :root .card.out-unpin .pin-badge { animation: none; }
+:root .card.retracting .retract-mark { transform: translate(-50%, -50%) rotate(-7deg); }
+:root .card.retracting .bub { filter: grayscale(1); opacity: .78; }
+:root .hud-on .score, :root .hud-on .bug, :root .hud-on .ticker, :root .tk-line.fresh, :root .slate.slate-in, :root .slate-in .biglogo, :root .slate-in .sl-title, :root .slate-in .sl-sub, :root .slate-in .sl-chip, :root .slate-in .rc, :root .slate-in .rc-foot, :root .poll[data-phase] { animation: rm-fade 160ms linear both; }
+:root .slate.slate-out { animation: out-rm-fadeout 160ms linear both; }
+:root .slate .float i { animation: none; display: none; }
+:root .research .ic { animation: none; }
+:root .n.bump, :root .n.drop, :root .pip.new, :root .pip.flip { animation: rm-hilite 600ms linear; }
+:root .delta.show { animation: rm-delta 1500ms linear both; }
+}

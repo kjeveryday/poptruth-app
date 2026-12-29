@@ -1,0 +1,25 @@
+{
+  "name": "intruth-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "InTruth server-side pipeline. Live event feed through broadcast overlay.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --experimental-strip-types \"src/**/*.test.ts\"",
+    "test:watch": "node --test --watch --experimental-strip-types \"src/**/*.test.ts\"",
+    "scan-secrets": "../scripts/scan-secrets.sh",
+    "preflight": "npm run scan-secrets && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0"
+  }
+}

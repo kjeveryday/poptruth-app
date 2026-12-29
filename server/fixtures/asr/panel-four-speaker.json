@@ -1,0 +1,1177 @@
+{
+  "utterances": [
+    {
+      "text": "Welcome everyone to tonight's healthcare policy panel.",
+      "words": [
+        {
+          "word": "Welcome",
+          "start": 0.3,
+          "end": 0.775,
+          "confidence": 0.949,
+          "diarization_id": 0
+        },
+        {
+          "word": "everyone",
+          "start": 0.835,
+          "end": 1.355,
+          "confidence": 0.917,
+          "diarization_id": 0
+        },
+        {
+          "word": "to",
+          "start": 1.415,
+          "end": 1.665,
+          "confidence": 0.893,
+          "diarization_id": 0
+        },
+        {
+          "word": "tonight's",
+          "start": 1.725,
+          "end": 2.245,
+          "confidence": 0.94,
+          "diarization_id": 0
+        },
+        {
+          "word": "healthcare",
+          "start": 2.305,
+          "end": 2.915,
+          "confidence": 0.924,
+          "diarization_id": 0
+        },
+        {
+          "word": "policy",
+          "start": 2.975,
+          "end": 3.405,
+          "confidence": 0.93,
+          "diarization_id": 0
+        },
+        {
+          "word": "panel.",
+          "start": 3.465,
+          "end": 3.85,
+          "confidence": 0.942,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 0.3,
+      "media_ts_end": 3.85,
+      "confidence": 0.928
+    },
+    {
+      "text": "Thanks for having me, the current system is failing families.",
+      "words": [
+        {
+          "word": "Thanks",
+          "start": 4.701,
+          "end": 5.131,
+          "confidence": 0.918,
+          "diarization_id": 1
+        },
+        {
+          "word": "for",
+          "start": 5.191,
+          "end": 5.486,
+          "confidence": 0.936,
+          "diarization_id": 1
+        },
+        {
+          "word": "having",
+          "start": 5.546,
+          "end": 5.976,
+          "confidence": 0.905,
+          "diarization_id": 1
+        },
+        {
+          "word": "me,",
+          "start": 6.036,
+          "end": 6.286,
+          "confidence": 0.897,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 6.346,
+          "end": 6.641,
+          "confidence": 0.891,
+          "diarization_id": 1
+        },
+        {
+          "word": "current",
+          "start": 6.701,
+          "end": 7.176,
+          "confidence": 0.918,
+          "diarization_id": 1
+        },
+        {
+          "word": "system",
+          "start": 7.236,
+          "end": 7.666,
+          "confidence": 0.936,
+          "diarization_id": 1
+        },
+        {
+          "word": "is",
+          "start": 7.726,
+          "end": 7.976,
+          "confidence": 0.943,
+          "diarization_id": 1
+        },
+        {
+          "word": "failing",
+          "start": 8.036,
+          "end": 8.511,
+          "confidence": 0.91,
+          "diarization_id": 1
+        },
+        {
+          "word": "families.",
+          "start": 8.571,
+          "end": 9.091,
+          "confidence": 0.91,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 4.701,
+      "media_ts_end": 9.091,
+      "confidence": 0.916
+    },
+    {
+      "text": "I disagree, coverage has expanded to twelve million more people.",
+      "words": [
+        {
+          "word": "I",
+          "start": 9.849,
+          "end": 10.054,
+          "confidence": 0.951,
+          "diarization_id": 2
+        },
+        {
+          "word": "disagree,",
+          "start": 10.114,
+          "end": 10.634,
+          "confidence": 0.945,
+          "diarization_id": 2
+        },
+        {
+          "word": "coverage",
+          "start": 10.694,
+          "end": 11.214,
+          "confidence": 0.906,
+          "diarization_id": 2
+        },
+        {
+          "word": "has",
+          "start": 11.274,
+          "end": 11.569,
+          "confidence": 0.919,
+          "diarization_id": 2
+        },
+        {
+          "word": "expanded",
+          "start": 11.629,
+          "end": 12.149,
+          "confidence": 0.92,
+          "diarization_id": 2
+        },
+        {
+          "word": "to",
+          "start": 12.209,
+          "end": 12.459,
+          "confidence": 0.896,
+          "diarization_id": 2
+        },
+        {
+          "word": "twelve",
+          "start": 12.519,
+          "end": 12.949,
+          "confidence": 0.946,
+          "diarization_id": 2
+        },
+        {
+          "word": "million",
+          "start": 13.009,
+          "end": 13.484,
+          "confidence": 0.913,
+          "diarization_id": 2
+        },
+        {
+          "word": "more",
+          "start": 13.544,
+          "end": 13.884,
+          "confidence": 0.909,
+          "diarization_id": 2
+        },
+        {
+          "word": "people.",
+          "start": 13.944,
+          "end": 14.374,
+          "confidence": 0.926,
+          "diarization_id": 2
+        }
+      ],
+      "diarization_id": 2,
+      "media_ts_start": 9.849,
+      "media_ts_end": 14.374,
+      "confidence": 0.923
+    },
+    {
+      "text": "Both of you are missing the point about rural hospitals closing.",
+      "words": [
+        {
+          "word": "Both",
+          "start": 15.48,
+          "end": 15.82,
+          "confidence": 0.916,
+          "diarization_id": 3
+        },
+        {
+          "word": "of",
+          "start": 15.88,
+          "end": 16.13,
+          "confidence": 0.938,
+          "diarization_id": 3
+        },
+        {
+          "word": "you",
+          "start": 16.19,
+          "end": 16.485,
+          "confidence": 0.947,
+          "diarization_id": 3
+        },
+        {
+          "word": "are",
+          "start": 16.545,
+          "end": 16.84,
+          "confidence": 0.92,
+          "diarization_id": 3
+        },
+        {
+          "word": "missing",
+          "start": 16.9,
+          "end": 17.375,
+          "confidence": 0.938,
+          "diarization_id": 3
+        },
+        {
+          "word": "the",
+          "start": 17.435,
+          "end": 17.73,
+          "confidence": 0.932,
+          "diarization_id": 3
+        },
+        {
+          "word": "point",
+          "start": 17.79,
+          "end": 18.175,
+          "confidence": 0.946,
+          "diarization_id": 3
+        },
+        {
+          "word": "about",
+          "start": 18.235,
+          "end": 18.62,
+          "confidence": 0.928,
+          "diarization_id": 3
+        },
+        {
+          "word": "rural",
+          "start": 18.68,
+          "end": 19.065,
+          "confidence": 0.918,
+          "diarization_id": 3
+        },
+        {
+          "word": "hospitals",
+          "start": 19.125,
+          "end": 19.69,
+          "confidence": 0.921,
+          "diarization_id": 3
+        },
+        {
+          "word": "closing.",
+          "start": 19.75,
+          "end": 20.225,
+          "confidence": 0.958,
+          "diarization_id": 3
+        }
+      ],
+      "diarization_id": 3,
+      "media_ts_start": 15.48,
+      "media_ts_end": 20.225,
+      "confidence": 0.933
+    },
+    {
+      "text": "Let's turn to prescription drug pricing for a moment.",
+      "words": [
+        {
+          "word": "Let's",
+          "start": 21.202,
+          "end": 21.542,
+          "confidence": 0.924,
+          "diarization_id": 0
+        },
+        {
+          "word": "turn",
+          "start": 21.602,
+          "end": 21.942,
+          "confidence": 0.948,
+          "diarization_id": 0
+        },
+        {
+          "word": "to",
+          "start": 22.002,
+          "end": 22.252,
+          "confidence": 0.956,
+          "diarization_id": 0
+        },
+        {
+          "word": "prescription",
+          "start": 22.312,
+          "end": 23.012,
+          "confidence": 0.928,
+          "diarization_id": 0
+        },
+        {
+          "word": "drug",
+          "start": 23.072,
+          "end": 23.412,
+          "confidence": 0.912,
+          "diarization_id": 0
+        },
+        {
+          "word": "pricing",
+          "start": 23.472,
+          "end": 23.947,
+          "confidence": 0.903,
+          "diarization_id": 0
+        },
+        {
+          "word": "for",
+          "start": 24.007,
+          "end": 24.302,
+          "confidence": 0.946,
+          "diarization_id": 0
+        },
+        {
+          "word": "a",
+          "start": 24.362,
+          "end": 24.567,
+          "confidence": 0.907,
+          "diarization_id": 0
+        },
+        {
+          "word": "moment.",
+          "start": 24.627,
+          "end": 25.057,
+          "confidence": 0.892,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 21.202,
+      "media_ts_end": 25.057,
+      "confidence": 0.924
+    },
+    {
+      "text": "Insulin prices dropped thirty percent after the twenty twenty three cap.",
+      "words": [
+        {
+          "word": "Insulin",
+          "start": 25.959,
+          "end": 26.434,
+          "confidence": 0.908,
+          "diarization_id": 1
+        },
+        {
+          "word": "prices",
+          "start": 26.494,
+          "end": 26.924,
+          "confidence": 0.928,
+          "diarization_id": 1
+        },
+        {
+          "word": "dropped",
+          "start": 26.984,
+          "end": 27.459,
+          "confidence": 0.909,
+          "diarization_id": 1
+        },
+        {
+          "word": "thirty",
+          "start": 27.519,
+          "end": 27.949,
+          "confidence": 0.941,
+          "diarization_id": 1
+        },
+        {
+          "word": "percent",
+          "start": 28.009,
+          "end": 28.484,
+          "confidence": 0.9,
+          "diarization_id": 1
+        },
+        {
+          "word": "after",
+          "start": 28.544,
+          "end": 28.929,
+          "confidence": 0.888,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 28.989,
+          "end": 29.284,
+          "confidence": 0.893,
+          "diarization_id": 1
+        },
+        {
+          "word": "twenty",
+          "start": 29.344,
+          "end": 29.774,
+          "confidence": 0.958,
+          "diarization_id": 1
+        },
+        {
+          "word": "twenty",
+          "start": 29.834,
+          "end": 30.264,
+          "confidence": 0.896,
+          "diarization_id": 1
+        },
+        {
+          "word": "three",
+          "start": 30.324,
+          "end": 30.709,
+          "confidence": 0.904,
+          "diarization_id": 1
+        },
+        {
+          "word": "cap.",
+          "start": 30.769,
+          "end": 31.064,
+          "confidence": 0.926,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 25.959,
+      "media_ts_end": 31.064,
+      "confidence": 0.914
+    },
+    {
+      "text": "That cap only applies to Medicare, not private insurance.",
+      "words": [
+        {
+          "word": "That",
+          "start": 32.2,
+          "end": 32.54,
+          "confidence": 0.899,
+          "diarization_id": 2
+        },
+        {
+          "word": "cap",
+          "start": 32.6,
+          "end": 32.895,
+          "confidence": 0.955,
+          "diarization_id": 2
+        },
+        {
+          "word": "only",
+          "start": 32.955,
+          "end": 33.295,
+          "confidence": 0.957,
+          "diarization_id": 2
+        },
+        {
+          "word": "applies",
+          "start": 33.355,
+          "end": 33.83,
+          "confidence": 0.908,
+          "diarization_id": 2
+        },
+        {
+          "word": "to",
+          "start": 33.89,
+          "end": 34.14,
+          "confidence": 0.905,
+          "diarization_id": 2
+        },
+        {
+          "word": "Medicare,",
+          "start": 34.2,
+          "end": 34.72,
+          "confidence": 0.925,
+          "diarization_id": 2
+        },
+        {
+          "word": "not",
+          "start": 34.78,
+          "end": 35.075,
+          "confidence": 0.95,
+          "diarization_id": 2
+        },
+        {
+          "word": "private",
+          "start": 35.135,
+          "end": 35.61,
+          "confidence": 0.901,
+          "diarization_id": 2
+        },
+        {
+          "word": "insurance.",
+          "start": 35.67,
+          "end": 36.235,
+          "confidence": 0.949,
+          "diarization_id": 2
+        }
+      ],
+      "diarization_id": 2,
+      "media_ts_start": 32.2,
+      "media_ts_end": 36.235,
+      "confidence": 0.928
+    },
+    {
+      "text": "Rural pharmacies still can't afford to stock basic medications.",
+      "words": [
+        {
+          "word": "Rural",
+          "start": 37.172,
+          "end": 37.557,
+          "confidence": 0.899,
+          "diarization_id": 3
+        },
+        {
+          "word": "pharmacies",
+          "start": 37.617,
+          "end": 38.227,
+          "confidence": 0.954,
+          "diarization_id": 3
+        },
+        {
+          "word": "still",
+          "start": 38.287,
+          "end": 38.672,
+          "confidence": 0.947,
+          "diarization_id": 3
+        },
+        {
+          "word": "can't",
+          "start": 38.732,
+          "end": 39.072,
+          "confidence": 0.943,
+          "diarization_id": 3
+        },
+        {
+          "word": "afford",
+          "start": 39.132,
+          "end": 39.562,
+          "confidence": 0.94,
+          "diarization_id": 3
+        },
+        {
+          "word": "to",
+          "start": 39.622,
+          "end": 39.872,
+          "confidence": 0.926,
+          "diarization_id": 3
+        },
+        {
+          "word": "stock",
+          "start": 39.932,
+          "end": 40.317,
+          "confidence": 0.936,
+          "diarization_id": 3
+        },
+        {
+          "word": "basic",
+          "start": 40.377,
+          "end": 40.762,
+          "confidence": 0.891,
+          "diarization_id": 3
+        },
+        {
+          "word": "medications.",
+          "start": 40.822,
+          "end": 41.477,
+          "confidence": 0.942,
+          "diarization_id": 3
+        }
+      ],
+      "diarization_id": 3,
+      "media_ts_start": 37.172,
+      "media_ts_end": 41.477,
+      "confidence": 0.931
+    },
+    {
+      "text": "What about the doctor shortage in underserved areas?",
+      "words": [
+        {
+          "word": "What",
+          "start": 42.289,
+          "end": 42.629,
+          "confidence": 0.954,
+          "diarization_id": 0
+        },
+        {
+          "word": "about",
+          "start": 42.689,
+          "end": 43.074,
+          "confidence": 0.901,
+          "diarization_id": 0
+        },
+        {
+          "word": "the",
+          "start": 43.134,
+          "end": 43.429,
+          "confidence": 0.91,
+          "diarization_id": 0
+        },
+        {
+          "word": "doctor",
+          "start": 43.489,
+          "end": 43.919,
+          "confidence": 0.925,
+          "diarization_id": 0
+        },
+        {
+          "word": "shortage",
+          "start": 43.979,
+          "end": 44.499,
+          "confidence": 0.893,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 44.559,
+          "end": 44.809,
+          "confidence": 0.887,
+          "diarization_id": 0
+        },
+        {
+          "word": "underserved",
+          "start": 44.869,
+          "end": 45.524,
+          "confidence": 0.887,
+          "diarization_id": 0
+        },
+        {
+          "word": "areas?",
+          "start": 45.584,
+          "end": 45.969,
+          "confidence": 0.888,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 42.289,
+      "media_ts_end": 45.969,
+      "confidence": 0.906
+    },
+    {
+      "text": "We funded four thousand new residency slots last year.",
+      "words": [
+        {
+          "word": "We",
+          "start": 46.824,
+          "end": 47.074,
+          "confidence": 0.952,
+          "diarization_id": 1
+        },
+        {
+          "word": "funded",
+          "start": 47.134,
+          "end": 47.564,
+          "confidence": 0.942,
+          "diarization_id": 1
+        },
+        {
+          "word": "four",
+          "start": 47.624,
+          "end": 47.964,
+          "confidence": 0.884,
+          "diarization_id": 1
+        },
+        {
+          "word": "thousand",
+          "start": 48.024,
+          "end": 48.544,
+          "confidence": 0.913,
+          "diarization_id": 1
+        },
+        {
+          "word": "new",
+          "start": 48.604,
+          "end": 48.899,
+          "confidence": 0.944,
+          "diarization_id": 1
+        },
+        {
+          "word": "residency",
+          "start": 48.959,
+          "end": 49.524,
+          "confidence": 0.912,
+          "diarization_id": 1
+        },
+        {
+          "word": "slots",
+          "start": 49.584,
+          "end": 49.969,
+          "confidence": 0.89,
+          "diarization_id": 1
+        },
+        {
+          "word": "last",
+          "start": 50.029,
+          "end": 50.369,
+          "confidence": 0.943,
+          "diarization_id": 1
+        },
+        {
+          "word": "year.",
+          "start": 50.429,
+          "end": 50.769,
+          "confidence": 0.93,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 46.824,
+      "media_ts_end": 50.769,
+      "confidence": 0.923
+    },
+    {
+      "text": "Most of those slots are in cities, not rural counties.",
+      "words": [
+        {
+          "word": "Most",
+          "start": 51.556,
+          "end": 51.896,
+          "confidence": 0.922,
+          "diarization_id": 2
+        },
+        {
+          "word": "of",
+          "start": 51.956,
+          "end": 52.206,
+          "confidence": 0.884,
+          "diarization_id": 2
+        },
+        {
+          "word": "those",
+          "start": 52.266,
+          "end": 52.651,
+          "confidence": 0.931,
+          "diarization_id": 2
+        },
+        {
+          "word": "slots",
+          "start": 52.711,
+          "end": 53.096,
+          "confidence": 0.939,
+          "diarization_id": 2
+        },
+        {
+          "word": "are",
+          "start": 53.156,
+          "end": 53.451,
+          "confidence": 0.938,
+          "diarization_id": 2
+        },
+        {
+          "word": "in",
+          "start": 53.511,
+          "end": 53.761,
+          "confidence": 0.925,
+          "diarization_id": 2
+        },
+        {
+          "word": "cities,",
+          "start": 53.821,
+          "end": 54.251,
+          "confidence": 0.937,
+          "diarization_id": 2
+        },
+        {
+          "word": "not",
+          "start": 54.311,
+          "end": 54.606,
+          "confidence": 0.956,
+          "diarization_id": 2
+        },
+        {
+          "word": "rural",
+          "start": 54.666,
+          "end": 55.051,
+          "confidence": 0.921,
+          "diarization_id": 2
+        },
+        {
+          "word": "counties.",
+          "start": 55.111,
+          "end": 55.631,
+          "confidence": 0.92,
+          "diarization_id": 2
+        }
+      ],
+      "diarization_id": 2,
+      "media_ts_start": 51.556,
+      "media_ts_end": 55.631,
+      "confidence": 0.927
+    },
+    {
+      "text": "Exactly, my district lost its only hospital in March.",
+      "words": [
+        {
+          "word": "Exactly,",
+          "start": 56.416,
+          "end": 56.891,
+          "confidence": 0.891,
+          "diarization_id": 3
+        },
+        {
+          "word": "my",
+          "start": 56.951,
+          "end": 57.201,
+          "confidence": 0.901,
+          "diarization_id": 3
+        },
+        {
+          "word": "district",
+          "start": 57.261,
+          "end": 57.781,
+          "confidence": 0.942,
+          "diarization_id": 3
+        },
+        {
+          "word": "lost",
+          "start": 57.841,
+          "end": 58.181,
+          "confidence": 0.889,
+          "diarization_id": 3
+        },
+        {
+          "word": "its",
+          "start": 58.241,
+          "end": 58.536,
+          "confidence": 0.917,
+          "diarization_id": 3
+        },
+        {
+          "word": "only",
+          "start": 58.596,
+          "end": 58.936,
+          "confidence": 0.887,
+          "diarization_id": 3
+        },
+        {
+          "word": "hospital",
+          "start": 58.996,
+          "end": 59.516,
+          "confidence": 0.951,
+          "diarization_id": 3
+        },
+        {
+          "word": "in",
+          "start": 59.576,
+          "end": 59.826,
+          "confidence": 0.898,
+          "diarization_id": 3
+        },
+        {
+          "word": "March.",
+          "start": 59.886,
+          "end": 60.271,
+          "confidence": 0.935,
+          "diarization_id": 3
+        }
+      ],
+      "diarization_id": 3,
+      "media_ts_start": 56.416,
+      "media_ts_end": 60.271,
+      "confidence": 0.912
+    },
+    {
+      "text": "We're almost out of time, any closing thoughts?",
+      "words": [
+        {
+          "word": "We're",
+          "start": 61.012,
+          "end": 61.352,
+          "confidence": 0.898,
+          "diarization_id": 0
+        },
+        {
+          "word": "almost",
+          "start": 61.412,
+          "end": 61.842,
+          "confidence": 0.882,
+          "diarization_id": 0
+        },
+        {
+          "word": "out",
+          "start": 61.902,
+          "end": 62.197,
+          "confidence": 0.911,
+          "diarization_id": 0
+        },
+        {
+          "word": "of",
+          "start": 62.257,
+          "end": 62.507,
+          "confidence": 0.939,
+          "diarization_id": 0
+        },
+        {
+          "word": "time,",
+          "start": 62.567,
+          "end": 62.907,
+          "confidence": 0.922,
+          "diarization_id": 0
+        },
+        {
+          "word": "any",
+          "start": 62.967,
+          "end": 63.262,
+          "confidence": 0.959,
+          "diarization_id": 0
+        },
+        {
+          "word": "closing",
+          "start": 63.322,
+          "end": 63.797,
+          "confidence": 0.949,
+          "diarization_id": 0
+        },
+        {
+          "word": "thoughts?",
+          "start": 63.857,
+          "end": 64.377,
+          "confidence": 0.911,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 61.012,
+      "media_ts_end": 64.377,
+      "confidence": 0.921
+    },
+    {
+      "text": "Reform is working, the data backs that up.",
+      "words": [
+        {
+          "word": "Reform",
+          "start": 65.482,
+          "end": 65.912,
+          "confidence": 0.959,
+          "diarization_id": 1
+        },
+        {
+          "word": "is",
+          "start": 65.972,
+          "end": 66.222,
+          "confidence": 0.893,
+          "diarization_id": 1
+        },
+        {
+          "word": "working,",
+          "start": 66.282,
+          "end": 66.757,
+          "confidence": 0.92,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 66.817,
+          "end": 67.112,
+          "confidence": 0.939,
+          "diarization_id": 1
+        },
+        {
+          "word": "data",
+          "start": 67.172,
+          "end": 67.512,
+          "confidence": 0.945,
+          "diarization_id": 1
+        },
+        {
+          "word": "backs",
+          "start": 67.572,
+          "end": 67.957,
+          "confidence": 0.9,
+          "diarization_id": 1
+        },
+        {
+          "word": "that",
+          "start": 68.017,
+          "end": 68.357,
+          "confidence": 0.883,
+          "diarization_id": 1
+        },
+        {
+          "word": "up.",
+          "start": 68.417,
+          "end": 68.667,
+          "confidence": 0.96,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 65.482,
+      "media_ts_end": 68.667,
+      "confidence": 0.925
+    },
+    {
+      "text": "Reform is incomplete, and rural America is paying for it.",
+      "words": [
+        {
+          "word": "Reform",
+          "start": 69.375,
+          "end": 69.805,
+          "confidence": 0.937,
+          "diarization_id": 2
+        },
+        {
+          "word": "is",
+          "start": 69.865,
+          "end": 70.115,
+          "confidence": 0.949,
+          "diarization_id": 2
+        },
+        {
+          "word": "incomplete,",
+          "start": 70.175,
+          "end": 70.785,
+          "confidence": 0.906,
+          "diarization_id": 2
+        },
+        {
+          "word": "and",
+          "start": 70.845,
+          "end": 71.14,
+          "confidence": 0.89,
+          "diarization_id": 2
+        },
+        {
+          "word": "rural",
+          "start": 71.2,
+          "end": 71.585,
+          "confidence": 0.943,
+          "diarization_id": 2
+        },
+        {
+          "word": "America",
+          "start": 71.645,
+          "end": 72.12,
+          "confidence": 0.932,
+          "diarization_id": 2
+        },
+        {
+          "word": "is",
+          "start": 72.18,
+          "end": 72.43,
+          "confidence": 0.939,
+          "diarization_id": 2
+        },
+        {
+          "word": "paying",
+          "start": 72.49,
+          "end": 72.92,
+          "confidence": 0.883,
+          "diarization_id": 2
+        },
+        {
+          "word": "for",
+          "start": 72.98,
+          "end": 73.275,
+          "confidence": 0.915,
+          "diarization_id": 2
+        },
+        {
+          "word": "it.",
+          "start": 73.335,
+          "end": 73.585,
+          "confidence": 0.906,
+          "diarization_id": 2
+        }
+      ],
+      "diarization_id": 2,
+      "media_ts_start": 69.375,
+      "media_ts_end": 73.585,
+      "confidence": 0.92
+    },
+    {
+      "text": "Thank you for letting rural voices be heard tonight.",
+      "words": [
+        {
+          "word": "Thank",
+          "start": 74.329,
+          "end": 74.714,
+          "confidence": 0.907,
+          "diarization_id": 3
+        },
+        {
+          "word": "you",
+          "start": 74.774,
+          "end": 75.069,
+          "confidence": 0.925,
+          "diarization_id": 3
+        },
+        {
+          "word": "for",
+          "start": 75.129,
+          "end": 75.424,
+          "confidence": 0.93,
+          "diarization_id": 3
+        },
+        {
+          "word": "letting",
+          "start": 75.484,
+          "end": 75.959,
+          "confidence": 0.951,
+          "diarization_id": 3
+        },
+        {
+          "word": "rural",
+          "start": 76.019,
+          "end": 76.404,
+          "confidence": 0.934,
+          "diarization_id": 3
+        },
+        {
+          "word": "voices",
+          "start": 76.464,
+          "end": 76.894,
+          "confidence": 0.958,
+          "diarization_id": 3
+        },
+        {
+          "word": "be",
+          "start": 76.954,
+          "end": 77.204,
+          "confidence": 0.894,
+          "diarization_id": 3
+        },
+        {
+          "word": "heard",
+          "start": 77.264,
+          "end": 77.649,
+          "confidence": 0.905,
+          "diarization_id": 3
+        },
+        {
+          "word": "tonight.",
+          "start": 77.709,
+          "end": 78.184,
+          "confidence": 0.886,
+          "diarization_id": 3
+        }
+      ],
+      "diarization_id": 3,
+      "media_ts_start": 74.329,
+      "media_ts_end": 78.184,
+      "confidence": 0.921
+    }
+  ]
+}

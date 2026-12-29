@@ -1,0 +1,162 @@
+{
+  "utterances": [
+    {
+      "text": "The unemployment rate fell to 4.1 percent last quarter",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.5,
+          "end": 0.795,
+          "confidence": 0.973,
+          "diarization_id": 0
+        },
+        {
+          "word": "unemployment",
+          "start": 0.855,
+          "end": 1.555,
+          "confidence": 0.973,
+          "diarization_id": 0
+        },
+        {
+          "word": "rate",
+          "start": 1.615,
+          "end": 1.955,
+          "confidence": 0.948,
+          "diarization_id": 0
+        },
+        {
+          "word": "fell",
+          "start": 2.015,
+          "end": 2.355,
+          "confidence": 0.961,
+          "diarization_id": 0
+        },
+        {
+          "word": "to",
+          "start": 2.415,
+          "end": 2.665,
+          "confidence": 0.953,
+          "diarization_id": 0
+        },
+        {
+          "word": "4.1",
+          "start": 2.725,
+          "end": 2.93,
+          "confidence": 0.41,
+          "diarization_id": 0
+        },
+        {
+          "word": "percent",
+          "start": 2.99,
+          "end": 3.465,
+          "confidence": 0.946,
+          "diarization_id": 0
+        },
+        {
+          "word": "last",
+          "start": 3.525,
+          "end": 3.865,
+          "confidence": 0.953,
+          "diarization_id": 0
+        },
+        {
+          "word": "quarter",
+          "start": 3.925,
+          "end": 4.4,
+          "confidence": 0.969,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 0.5,
+      "media_ts_end": 4.4,
+      "confidence": 0.898
+    },
+    {
+      "text": "That number is worse than the Fed forecast for this quarter",
+      "words": [
+        {
+          "word": "That",
+          "start": 5.5,
+          "end": 5.84,
+          "confidence": 0.961,
+          "diarization_id": 1
+        },
+        {
+          "word": "number",
+          "start": 5.9,
+          "end": 6.33,
+          "confidence": 0.963,
+          "diarization_id": 1
+        },
+        {
+          "word": "is",
+          "start": 6.39,
+          "end": 6.64,
+          "confidence": 0.942,
+          "diarization_id": 1
+        },
+        {
+          "word": "worse",
+          "start": 6.7,
+          "end": 7.085,
+          "confidence": 0.946,
+          "diarization_id": 1
+        },
+        {
+          "word": "than",
+          "start": 7.145,
+          "end": 7.485,
+          "confidence": 0.955,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 7.545,
+          "end": 7.84,
+          "confidence": 0.955,
+          "diarization_id": 1
+        },
+        {
+          "word": "Fed",
+          "start": 7.9,
+          "end": 8.195,
+          "confidence": 0.937,
+          "diarization_id": 1
+        },
+        {
+          "word": "forecast",
+          "start": 8.255,
+          "end": 8.775,
+          "confidence": 0.937,
+          "diarization_id": 1
+        },
+        {
+          "word": "for",
+          "start": 8.835,
+          "end": 9.13,
+          "confidence": 0.946,
+          "diarization_id": 1
+        },
+        {
+          "word": "this",
+          "start": 9.19,
+          "end": 9.53,
+          "confidence": 0.955,
+          "diarization_id": 1
+        },
+        {
+          "word": "quarter",
+          "start": 9.59,
+          "end": 10.065,
+          "confidence": 0.953,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 5.5,
+      "media_ts_end": 10.065,
+      "confidence": 0.95
+    }
+  ]
+}

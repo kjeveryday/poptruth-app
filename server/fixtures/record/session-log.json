@@ -1,0 +1,1510 @@
+{
+  "session_id": "ses_DEBATE00001",
+  "roster": [
+    {
+      "id": "spk_HARRIS0001",
+      "name": "Harris",
+      "role": "participant",
+      "bound_diarization_id": 0
+    },
+    {
+      "id": "spk_TRUMP00001",
+      "name": "Trump",
+      "role": "participant",
+      "bound_diarization_id": 1
+    },
+    {
+      "id": "spk_MOD000001",
+      "name": "Jane Moderator",
+      "role": "moderator",
+      "bound_diarization_id": 2
+    }
+  ],
+  "events": [
+    {
+      "v": 1,
+      "id": "evt_SES0001",
+      "session_id": "ses_DEBATE00001",
+      "type": "session.created",
+      "seq": 1,
+      "emitted_at": "2026-07-30T20:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "title": "Second Presidential Debate 2026",
+        "source_type": "rtmp",
+        "language": "en",
+        "roster": [
+          {
+            "id": "spk_HARRIS0001",
+            "name": "Harris",
+            "role": "participant",
+            "bound_diarization_id": 0
+          },
+          {
+            "id": "spk_TRUMP00001",
+            "name": "Trump",
+            "role": "participant",
+            "bound_diarization_id": 1
+          },
+          {
+            "id": "spk_MOD000001",
+            "name": "Jane Moderator",
+            "role": "moderator",
+            "bound_diarization_id": 2
+          }
+        ]
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SES0002",
+      "session_id": "ses_DEBATE00001",
+      "type": "session.started",
+      "seq": 2,
+      "emitted_at": "2026-07-30T20:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "started_at": "2026-07-30T20:00:00.000Z",
+        "source_type": "rtmp"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SPB0001",
+      "session_id": "ses_DEBATE00001",
+      "type": "speaker.bound",
+      "seq": 3,
+      "emitted_at": "2026-07-30T20:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "diarization_id": 0,
+        "roster_id": "spk_HARRIS0001",
+        "method": "auto"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SPB0002",
+      "session_id": "ses_DEBATE00001",
+      "type": "speaker.bound",
+      "seq": 4,
+      "emitted_at": "2026-07-30T20:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "diarization_id": 1,
+        "roster_id": "spk_TRUMP00001",
+        "method": "auto"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SPB0003",
+      "session_id": "ses_DEBATE00001",
+      "type": "speaker.bound",
+      "seq": 5,
+      "emitted_at": "2026-07-30T20:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "diarization_id": 2,
+        "roster_id": "spk_MOD000001",
+        "method": "auto"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0001",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 6,
+      "emitted_at": "2026-07-30T20:00:45.000Z",
+      "media_ts": 0,
+      "payload": {
+        "text": "[debate line 0] statement from Harris",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_HARRIS0001",
+          "label": "Harris",
+          "binding": "auto"
+        },
+        "media_ts_start": 0,
+        "media_ts_end": 6,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0002",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 7,
+      "emitted_at": "2026-07-30T20:00:53.000Z",
+      "media_ts": 8,
+      "payload": {
+        "text": "[debate line 1] statement from Trump",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_TRUMP00001",
+          "label": "Trump",
+          "binding": "auto"
+        },
+        "media_ts_start": 8,
+        "media_ts_end": 14,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0003",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 8,
+      "emitted_at": "2026-07-30T20:01:01.000Z",
+      "media_ts": 16,
+      "payload": {
+        "text": "[debate line 2] statement from Harris",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_HARRIS0001",
+          "label": "Harris",
+          "binding": "auto"
+        },
+        "media_ts_start": 16,
+        "media_ts_end": 22,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0004",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 9,
+      "emitted_at": "2026-07-30T20:01:09.000Z",
+      "media_ts": 24,
+      "payload": {
+        "text": "[debate line 3] statement from Trump",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_TRUMP00001",
+          "label": "Trump",
+          "binding": "auto"
+        },
+        "media_ts_start": 24,
+        "media_ts_end": 30,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0005",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 10,
+      "emitted_at": "2026-07-30T20:01:17.000Z",
+      "media_ts": 32,
+      "payload": {
+        "text": "[debate line 4] statement from Moderator",
+        "speaker": {
+          "diarization_id": 2,
+          "roster_id": "spk_MOD000001",
+          "label": "Moderator",
+          "binding": "auto"
+        },
+        "media_ts_start": 32,
+        "media_ts_end": 38,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0006",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 11,
+      "emitted_at": "2026-07-30T20:01:25.000Z",
+      "media_ts": 40,
+      "payload": {
+        "text": "[debate line 5] statement from Harris",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_HARRIS0001",
+          "label": "Harris",
+          "binding": "auto"
+        },
+        "media_ts_start": 40,
+        "media_ts_end": 46,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0007",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 12,
+      "emitted_at": "2026-07-30T20:01:33.000Z",
+      "media_ts": 48,
+      "payload": {
+        "text": "[debate line 6] statement from Trump",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_TRUMP00001",
+          "label": "Trump",
+          "binding": "auto"
+        },
+        "media_ts_start": 48,
+        "media_ts_end": 54,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0008",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 13,
+      "emitted_at": "2026-07-30T20:01:41.000Z",
+      "media_ts": 56,
+      "payload": {
+        "text": "[debate line 7] statement from Harris",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_HARRIS0001",
+          "label": "Harris",
+          "binding": "auto"
+        },
+        "media_ts_start": 56,
+        "media_ts_end": 62,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0009",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 14,
+      "emitted_at": "2026-07-30T20:01:49.000Z",
+      "media_ts": 64,
+      "payload": {
+        "text": "[debate line 8] statement from Trump",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_TRUMP00001",
+          "label": "Trump",
+          "binding": "auto"
+        },
+        "media_ts_start": 64,
+        "media_ts_end": 70,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0010",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 15,
+      "emitted_at": "2026-07-30T20:01:57.000Z",
+      "media_ts": 72,
+      "payload": {
+        "text": "[debate line 9] statement from Unknown",
+        "speaker": {
+          "diarization_id": 3,
+          "roster_id": null,
+          "label": "Unknown",
+          "binding": "unbound"
+        },
+        "media_ts_start": 72,
+        "media_ts_end": 78,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0011",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 16,
+      "emitted_at": "2026-07-30T20:02:05.000Z",
+      "media_ts": 80,
+      "payload": {
+        "text": "[debate line 10] statement from Harris",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_HARRIS0001",
+          "label": "Harris",
+          "binding": "auto"
+        },
+        "media_ts_start": 80,
+        "media_ts_end": 86,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0012",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 17,
+      "emitted_at": "2026-07-30T20:02:13.000Z",
+      "media_ts": 88,
+      "payload": {
+        "text": "[debate line 11] statement from Trump",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_TRUMP00001",
+          "label": "Trump",
+          "binding": "auto"
+        },
+        "media_ts_start": 88,
+        "media_ts_end": 94,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0013",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 18,
+      "emitted_at": "2026-07-30T20:02:21.000Z",
+      "media_ts": 96,
+      "payload": {
+        "text": "[debate line 12] statement from Harris",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_HARRIS0001",
+          "label": "Harris",
+          "binding": "auto"
+        },
+        "media_ts_start": 96,
+        "media_ts_end": 102,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0014",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 19,
+      "emitted_at": "2026-07-30T20:02:29.000Z",
+      "media_ts": 104,
+      "payload": {
+        "text": "[debate line 13] statement from Trump",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_TRUMP00001",
+          "label": "Trump",
+          "binding": "auto"
+        },
+        "media_ts_start": 104,
+        "media_ts_end": 110,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0015",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 20,
+      "emitted_at": "2026-07-30T20:02:37.000Z",
+      "media_ts": 112,
+      "payload": {
+        "text": "[debate line 14] statement from Moderator",
+        "speaker": {
+          "diarization_id": 2,
+          "roster_id": "spk_MOD000001",
+          "label": "Moderator",
+          "binding": "auto"
+        },
+        "media_ts_start": 112,
+        "media_ts_end": 118,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0016",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 21,
+      "emitted_at": "2026-07-30T20:02:45.000Z",
+      "media_ts": 120,
+      "payload": {
+        "text": "[debate line 15] statement from Harris",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_HARRIS0001",
+          "label": "Harris",
+          "binding": "auto"
+        },
+        "media_ts_start": 120,
+        "media_ts_end": 126,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0017",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 22,
+      "emitted_at": "2026-07-30T20:02:53.000Z",
+      "media_ts": 128,
+      "payload": {
+        "text": "[debate line 16] statement from Trump",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_TRUMP00001",
+          "label": "Trump",
+          "binding": "auto"
+        },
+        "media_ts_start": 128,
+        "media_ts_end": 134,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0018",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 23,
+      "emitted_at": "2026-07-30T20:03:01.000Z",
+      "media_ts": 136,
+      "payload": {
+        "text": "[debate line 17] statement from Harris",
+        "speaker": {
+          "diarization_id": 0,
+          "roster_id": "spk_HARRIS0001",
+          "label": "Harris",
+          "binding": "auto"
+        },
+        "media_ts_start": 136,
+        "media_ts_end": 142,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0019",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 24,
+      "emitted_at": "2026-07-30T20:03:09.000Z",
+      "media_ts": 144,
+      "payload": {
+        "text": "[debate line 18] statement from Trump",
+        "speaker": {
+          "diarization_id": 1,
+          "roster_id": "spk_TRUMP00001",
+          "label": "Trump",
+          "binding": "auto"
+        },
+        "media_ts_start": 144,
+        "media_ts_end": 150,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_UTT0020",
+      "session_id": "ses_DEBATE00001",
+      "type": "utterance",
+      "seq": 25,
+      "emitted_at": "2026-07-30T20:03:17.000Z",
+      "media_ts": 152,
+      "payload": {
+        "text": "[debate line 19] statement from Moderator",
+        "speaker": {
+          "diarization_id": 2,
+          "roster_id": "spk_MOD000001",
+          "label": "Moderator",
+          "binding": "auto"
+        },
+        "media_ts_start": 152,
+        "media_ts_end": 158,
+        "asr_confidence": 0.93,
+        "low_confidence_spans": [],
+        "suppressed": false
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0001",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 26,
+      "emitted_at": "2026-07-30T20:00:49.000Z",
+      "media_ts": 4,
+      "payload": {
+        "claim": "[debate line 0] statement from Harris",
+        "verdict": "TRUE",
+        "explanation": "Checked against public record for: [debate line 0] statement from Harris",
+        "speaker_roster_id": "spk_HARRIS0001",
+        "source_utterance_ids": [
+          "evt_UTT0001"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "TRUE",
+            "sourcing": "TRUE",
+            "framing": "TRUE"
+          }
+        },
+        "confidence": 0.92,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0001",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 27,
+      "emitted_at": "2026-07-30T20:00:51.000Z",
+      "media_ts": 6,
+      "payload": {
+        "target_id": "evt_VRD0001",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.92,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 6
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0002",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 28,
+      "emitted_at": "2026-07-30T20:00:57.000Z",
+      "media_ts": 12,
+      "payload": {
+        "claim": "[debate line 1] statement from Trump",
+        "verdict": "FALSE",
+        "explanation": "Checked against public record for: [debate line 1] statement from Trump",
+        "speaker_roster_id": "spk_TRUMP00001",
+        "source_utterance_ids": [
+          "evt_UTT0002"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "FALSE",
+            "sourcing": "FALSE",
+            "framing": "FALSE"
+          }
+        },
+        "confidence": 0.88,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0002",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 29,
+      "emitted_at": "2026-07-30T20:00:59.000Z",
+      "media_ts": 14,
+      "payload": {
+        "target_id": "evt_VRD0002",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.88,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 14
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0003",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 30,
+      "emitted_at": "2026-07-30T20:01:05.000Z",
+      "media_ts": 20,
+      "payload": {
+        "claim": "[debate line 2] statement from Harris",
+        "verdict": "SUBSTANTIALLY TRUE",
+        "explanation": "Checked against public record for: [debate line 2] statement from Harris",
+        "speaker_roster_id": "spk_HARRIS0001",
+        "source_utterance_ids": [
+          "evt_UTT0003"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "SUBSTANTIALLY TRUE",
+            "sourcing": "SUBSTANTIALLY TRUE",
+            "framing": "SUBSTANTIALLY TRUE"
+          }
+        },
+        "confidence": 0.6,
+        "confidence_label": "MEDIUM"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0003",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 31,
+      "emitted_at": "2026-07-30T20:01:07.000Z",
+      "media_ts": 22,
+      "payload": {
+        "target_id": "evt_VRD0003",
+        "track": "verdict",
+        "outcome": "aired_marked",
+        "confidence": 0.6,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 22
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0004",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 32,
+      "emitted_at": "2026-07-30T20:01:13.000Z",
+      "media_ts": 28,
+      "payload": {
+        "claim": "[debate line 3] statement from Trump",
+        "verdict": "MISLEADING",
+        "explanation": "Checked against public record for: [debate line 3] statement from Trump",
+        "speaker_roster_id": "spk_TRUMP00001",
+        "source_utterance_ids": [
+          "evt_UTT0004"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "MISLEADING",
+            "sourcing": "MISLEADING",
+            "framing": "MISLEADING"
+          }
+        },
+        "confidence": 0.81,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0004",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 33,
+      "emitted_at": "2026-07-30T20:01:15.000Z",
+      "media_ts": 30,
+      "payload": {
+        "target_id": "evt_VRD0004",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.81,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 30
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_RHE0001",
+      "session_id": "ses_DEBATE00001",
+      "type": "rhetoric.finding",
+      "seq": 34,
+      "emitted_at": "2026-07-30T20:01:12.000Z",
+      "media_ts": 27,
+      "payload": {
+        "technique": "straw_man",
+        "speaker_roster_id": "spk_TRUMP00001",
+        "target_roster_id": "spk_HARRIS0001",
+        "summary": "Characterised the opponent's position as a total ban.",
+        "quoted_span": {
+          "event_id": "evt_UTT0004",
+          "text": "[debate line 3] statement from Trump",
+          "media_ts": 24
+        },
+        "referent_span": {
+          "event_id": "evt_UTT0003",
+          "text": "[debate line 2] statement from Harris",
+          "media_ts": 16
+        },
+        "confidence": 0.86,
+        "confidence_label": "HIGH",
+        "lens_votes": {
+          "detector": true,
+          "steelman": false,
+          "receipts": true
+        }
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0005",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 35,
+      "emitted_at": "2026-07-30T20:01:14.000Z",
+      "media_ts": 29,
+      "payload": {
+        "target_id": "evt_RHE0001",
+        "track": "rhetoric",
+        "outcome": "aired",
+        "confidence": 0.86,
+        "thresholds": {
+          "air": 0.8,
+          "suppress": 0.55
+        },
+        "auto": true,
+        "decided_at_media_ts": 29
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_CTX0001",
+      "session_id": "ses_DEBATE00001",
+      "type": "context.bubble",
+      "seq": 36,
+      "emitted_at": "2026-07-30T20:01:02.000Z",
+      "media_ts": 17,
+      "payload": {
+        "kind": "record_context",
+        "subject_roster_id": "spk_HARRIS0001",
+        "topic": "federal minimum wage",
+        "headline": "Voted against the 2021 increase",
+        "detail": "One of 42 senators opposing the Raise the Wage Act in March 2021.",
+        "source": {
+          "url": "https://senate.gov/vote/123",
+          "publisher": "senate.gov",
+          "published": "2021-03-05",
+          "bias_rating": "center"
+        },
+        "confidence": 0.84,
+        "relevance": 0.91
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0006",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 37,
+      "emitted_at": "2026-07-30T20:01:04.000Z",
+      "media_ts": 19,
+      "payload": {
+        "target_id": "evt_CTX0001",
+        "track": "context",
+        "outcome": "aired",
+        "confidence": 0.84,
+        "thresholds": {
+          "air": 0.7,
+          "suppress": 0.4
+        },
+        "auto": true,
+        "decided_at_media_ts": 19
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0005",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 38,
+      "emitted_at": "2026-07-30T20:01:29.000Z",
+      "media_ts": 44,
+      "payload": {
+        "claim": "[debate line 5] statement from Harris",
+        "verdict": "UNVERIFIABLE",
+        "explanation": "Checked against public record for: [debate line 5] statement from Harris",
+        "speaker_roster_id": "spk_HARRIS0001",
+        "source_utterance_ids": [
+          "evt_UTT0006"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "UNVERIFIABLE",
+            "sourcing": "UNVERIFIABLE",
+            "framing": "UNVERIFIABLE"
+          }
+        },
+        "confidence": 0.3,
+        "confidence_label": "LOW"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0007",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 39,
+      "emitted_at": "2026-07-30T20:01:31.000Z",
+      "media_ts": 46,
+      "payload": {
+        "target_id": "evt_VRD0005",
+        "track": "verdict",
+        "outcome": "suppressed",
+        "confidence": 0.3,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 46
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0006",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 40,
+      "emitted_at": "2026-07-30T20:01:37.000Z",
+      "media_ts": 52,
+      "payload": {
+        "claim": "[debate line 6] statement from Trump",
+        "verdict": "TRUE",
+        "explanation": "Checked against public record for: [debate line 6] statement from Trump",
+        "speaker_roster_id": "spk_TRUMP00001",
+        "source_utterance_ids": [
+          "evt_UTT0007"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "TRUE",
+            "sourcing": "TRUE",
+            "framing": "TRUE"
+          }
+        },
+        "confidence": 0.4,
+        "confidence_label": "LOW"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0008",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 41,
+      "emitted_at": "2026-07-30T20:01:39.000Z",
+      "media_ts": 54,
+      "payload": {
+        "target_id": "evt_VRD0006",
+        "track": "verdict",
+        "outcome": "suppressed",
+        "confidence": 0.4,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 54
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_RHE0002",
+      "session_id": "ses_DEBATE00001",
+      "type": "rhetoric.finding",
+      "seq": 42,
+      "emitted_at": "2026-07-30T20:01:36.000Z",
+      "media_ts": 51,
+      "payload": {
+        "technique": "whataboutism",
+        "speaker_roster_id": "spk_HARRIS0001",
+        "target_roster_id": "spk_TRUMP00001",
+        "summary": "Redirected a question about inflation to an unrelated prior scandal.",
+        "quoted_span": {
+          "event_id": "evt_UTT0006",
+          "text": "[debate line 5] statement from Harris",
+          "media_ts": 40
+        },
+        "referent_span": {
+          "event_id": "evt_UTT0002",
+          "text": "[debate line 1] statement from Trump",
+          "media_ts": 8
+        },
+        "confidence": 0.5,
+        "confidence_label": "LOW",
+        "lens_votes": {
+          "detector": true,
+          "steelman": true,
+          "receipts": false
+        }
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0009",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 43,
+      "emitted_at": "2026-07-30T20:01:38.000Z",
+      "media_ts": 53,
+      "payload": {
+        "target_id": "evt_RHE0002",
+        "track": "rhetoric",
+        "outcome": "suppressed",
+        "confidence": 0.5,
+        "thresholds": {
+          "air": 0.8,
+          "suppress": 0.55
+        },
+        "auto": true,
+        "decided_at_media_ts": 53
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0007",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 44,
+      "emitted_at": "2026-07-30T20:01:45.000Z",
+      "media_ts": 60,
+      "payload": {
+        "claim": "[debate line 7] statement from Harris",
+        "verdict": "FALSE",
+        "explanation": "Checked against public record for: [debate line 7] statement from Harris",
+        "speaker_roster_id": "spk_HARRIS0001",
+        "source_utterance_ids": [
+          "evt_UTT0008"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "FALSE",
+            "sourcing": "FALSE",
+            "framing": "FALSE"
+          }
+        },
+        "confidence": 0.79,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0010",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 45,
+      "emitted_at": "2026-07-30T20:01:47.000Z",
+      "media_ts": 62,
+      "payload": {
+        "target_id": "evt_VRD0007",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.79,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 62
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0008",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 46,
+      "emitted_at": "2026-07-30T20:01:53.000Z",
+      "media_ts": 68,
+      "payload": {
+        "claim": "[debate line 8] statement from Trump",
+        "verdict": "TRUE",
+        "explanation": "Checked against public record for: [debate line 8] statement from Trump",
+        "speaker_roster_id": "spk_TRUMP00001",
+        "source_utterance_ids": [
+          "evt_UTT0009"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "TRUE",
+            "sourcing": "TRUE",
+            "framing": "TRUE"
+          }
+        },
+        "confidence": 0.77,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0011",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 47,
+      "emitted_at": "2026-07-30T20:01:55.000Z",
+      "media_ts": 70,
+      "payload": {
+        "target_id": "evt_VRD0008",
+        "track": "verdict",
+        "outcome": "killed",
+        "confidence": 0.77,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 70
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0009",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 48,
+      "emitted_at": "2026-07-30T20:01:21.000Z",
+      "media_ts": 36,
+      "payload": {
+        "claim": "[debate line 4] statement from Moderator",
+        "verdict": "SUBSTANTIALLY TRUE",
+        "explanation": "Checked against public record for: [debate line 4] statement from Moderator",
+        "speaker_roster_id": "spk_MOD000001",
+        "source_utterance_ids": [
+          "evt_UTT0005"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "SUBSTANTIALLY TRUE",
+            "sourcing": "SUBSTANTIALLY TRUE",
+            "framing": "SUBSTANTIALLY TRUE"
+          }
+        },
+        "confidence": 0.9,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0012",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 49,
+      "emitted_at": "2026-07-30T20:01:23.000Z",
+      "media_ts": 38,
+      "payload": {
+        "target_id": "evt_VRD0009",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.9,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 38
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_VRD0010",
+      "session_id": "ses_DEBATE00001",
+      "type": "verdict",
+      "seq": 50,
+      "emitted_at": "2026-07-30T20:02:01.000Z",
+      "media_ts": 76,
+      "payload": {
+        "claim": "[debate line 9] statement from Unknown",
+        "verdict": "FALSE",
+        "explanation": "Checked against public record for: [debate line 9] statement from Unknown",
+        "speaker_roster_id": null,
+        "source_utterance_ids": [
+          "evt_UTT0010"
+        ],
+        "sources": [
+          {
+            "url": "https://example.org/source-1",
+            "title": "Fact source 1",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          },
+          {
+            "url": "https://example.org/source-2",
+            "title": "Fact source 2",
+            "publisher": "Reuters",
+            "published": "2026-06-01",
+            "bias_rating": "center"
+          }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": {
+            "refute": "FALSE",
+            "sourcing": "FALSE",
+            "framing": "FALSE"
+          }
+        },
+        "confidence": 0.82,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0013",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 51,
+      "emitted_at": "2026-07-30T20:02:03.000Z",
+      "media_ts": 78,
+      "payload": {
+        "target_id": "evt_VRD0010",
+        "track": "verdict",
+        "outcome": "aired",
+        "confidence": 0.82,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": true,
+        "decided_at_media_ts": 78
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_RHE0003",
+      "session_id": "ses_DEBATE00001",
+      "type": "rhetoric.finding",
+      "seq": 52,
+      "emitted_at": "2026-07-30T20:02:05.000Z",
+      "media_ts": 80,
+      "payload": {
+        "technique": "gish_gallop",
+        "speaker_roster_id": "spk_TRUMP00001",
+        "claims_per_minute": 6.2,
+        "unsupported_ratio": 0.58,
+        "window_s": 180,
+        "confidence": 0.62,
+        "confidence_label": "MEDIUM"
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0014",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 53,
+      "emitted_at": "2026-07-30T20:02:07.000Z",
+      "media_ts": 82,
+      "payload": {
+        "target_id": "evt_RHE0003",
+        "track": "rhetoric",
+        "outcome": "aired_marked",
+        "confidence": 0.62,
+        "thresholds": {
+          "air": 0.8,
+          "suppress": 0.55
+        },
+        "auto": true,
+        "decided_at_media_ts": 82
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_CTX0002",
+      "session_id": "ses_DEBATE00001",
+      "type": "context.bubble",
+      "seq": 54,
+      "emitted_at": "2026-07-30T20:02:13.000Z",
+      "media_ts": 88,
+      "payload": {
+        "kind": "topic_context",
+        "subject_roster_id": null,
+        "topic": "inflation",
+        "headline": "CPI trend since 2021",
+        "detail": "Year-over-year CPI growth by quarter, 2021–2026.",
+        "source": {
+          "url": "https://bls.gov/cpi",
+          "publisher": "bls.gov",
+          "published": "2026-07-01",
+          "bias_rating": "center"
+        },
+        "confidence": 0.88,
+        "relevance": 0.95
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0015",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 55,
+      "emitted_at": "2026-07-30T20:02:15.000Z",
+      "media_ts": 90,
+      "payload": {
+        "target_id": "evt_CTX0002",
+        "track": "context",
+        "outcome": "aired",
+        "confidence": 0.88,
+        "thresholds": {
+          "air": 0.7,
+          "suppress": 0.4
+        },
+        "auto": true,
+        "decided_at_media_ts": 90
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_PVT0001",
+      "session_id": "ses_DEBATE00001",
+      "type": "producer.vetoed",
+      "seq": 56,
+      "emitted_at": "2026-07-30T20:02:45.000Z",
+      "media_ts": 120,
+      "payload": {
+        "target_id": "evt_VRD0007",
+        "reason_code": "verdict_wrong",
+        "note": "Follow-up reporting reversed the initial fact-check.",
+        "aired_duration_s": 42.5,
+        "vetoed_at_media_ts": 120
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_DEC0016",
+      "session_id": "ses_DEBATE00001",
+      "type": "decision",
+      "seq": 57,
+      "emitted_at": "2026-07-30T20:02:45.000Z",
+      "media_ts": 120,
+      "payload": {
+        "target_id": "evt_VRD0007",
+        "track": "verdict",
+        "outcome": "vetoed",
+        "confidence": 0.79,
+        "thresholds": {
+          "air": 0.75,
+          "suppress": 0.45
+        },
+        "auto": false,
+        "decided_at_media_ts": 120
+      }
+    },
+    {
+      "v": 1,
+      "id": "evt_SES0003",
+      "session_id": "ses_DEBATE00001",
+      "type": "session.ended",
+      "seq": 58,
+      "emitted_at": "2026-07-30T20:03:25.000Z",
+      "media_ts": 160,
+      "payload": {
+        "reason": "operator_stop",
+        "duration_s": 160,
+        "utterance_count": 20
+      }
+    }
+  ]
+}

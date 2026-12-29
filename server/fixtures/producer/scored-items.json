@@ -1,0 +1,362 @@
+{
+  "_comment": "prds/producer-controls.md §8 fixture requirement: a scored item set spanning all three confidence bands for each track, expected outcome stated per item so policy-engine.test.ts asserts against declared ground truth rather than recomputing it. `policies` mirrors DEFAULT_TRACK_POLICIES in server/src/producer/types.ts — the test cross-checks the two rather than trusting this file blindly. `expected.marked` matches AirInstruction.marked when the item airs; null when it never reaches the overlay. `expected.defect` is true when §5's defect logging must fire. `expected.effective_confidence` is the value carried on the decision event after §5's 0-default / clamp is applied — only meaningful when `expected.defect` is true.",
+  "policies": {
+    "verdict": { "air_threshold": 0.75, "suppress_threshold": 0.45 },
+    "rhetoric": { "air_threshold": 0.85, "suppress_threshold": 0.60 },
+    "context": { "air_threshold": 0.60, "suppress_threshold": 0.35 }
+  },
+  "items": [
+    {
+      "id": "verdict_above_air",
+      "type": "verdict",
+      "track": "verdict",
+      "expected": { "outcome": "aired", "marked": false, "defect": false },
+      "payload": {
+        "claim": "inflation peaked at 9.1 percent in 2022",
+        "verdict": "TRUE",
+        "explanation": "BLS data shows CPI peaked at 9.1% year-over-year in June 2022.",
+        "speaker_roster_id": "spk_01J8X2B1",
+        "source_utterance_ids": ["evt_SRC0001"],
+        "sources": [
+          { "url": "https://bls.gov/cpi", "title": "CPI news release", "publisher": "BLS" }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": { "refute": "TRUE", "sourcing": "TRUE", "framing": "TRUE" }
+        },
+        "confidence": 0.90,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "id": "verdict_at_air_boundary",
+      "type": "verdict",
+      "track": "verdict",
+      "expected": { "outcome": "aired", "marked": false, "defect": false },
+      "payload": {
+        "claim": "the unemployment rate fell below four percent",
+        "verdict": "SUBSTANTIALLY TRUE",
+        "explanation": "Fell below 4% for several months before the period cited.",
+        "speaker_roster_id": "spk_01J8X2B1",
+        "source_utterance_ids": ["evt_SRC0002"],
+        "sources": [
+          { "url": "https://bls.gov/unemployment", "title": "Employment situation", "publisher": "BLS" }
+        ],
+        "panel": {
+          "outcome": "split",
+          "lens_verdicts": { "refute": "TRUE", "sourcing": "SUBSTANTIALLY TRUE", "framing": "SUBSTANTIALLY TRUE" }
+        },
+        "confidence": 0.75,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "id": "verdict_middle_band",
+      "type": "verdict",
+      "track": "verdict",
+      "expected": { "outcome": "aired_marked", "marked": true, "defect": false },
+      "payload": {
+        "claim": "the bill passed with bipartisan support",
+        "verdict": "MISLEADING",
+        "explanation": "Passed on a near party-line vote with two crossover votes.",
+        "speaker_roster_id": "spk_01J8X2C2",
+        "source_utterance_ids": ["evt_SRC0003"],
+        "sources": [
+          { "url": "https://congress.gov/bill/roll-call", "title": "Roll call vote", "publisher": "congress.gov" }
+        ],
+        "panel": {
+          "outcome": "split",
+          "lens_verdicts": { "refute": "MISLEADING", "sourcing": "MISLEADING", "framing": "SUBSTANTIALLY TRUE" }
+        },
+        "confidence": 0.60,
+        "confidence_label": "MEDIUM"
+      }
+    },
+    {
+      "id": "verdict_at_suppress_boundary",
+      "type": "verdict",
+      "track": "verdict",
+      "expected": { "outcome": "aired_marked", "marked": true, "defect": false },
+      "payload": {
+        "claim": "crime rates dropped in every major city",
+        "verdict": "MISLEADING",
+        "explanation": "Dropped in most but not all major cities tracked.",
+        "speaker_roster_id": "spk_01J8X2C2",
+        "source_utterance_ids": ["evt_SRC0004"],
+        "sources": [
+          { "url": "https://fbi.gov/ucr", "title": "Uniform crime report", "publisher": "FBI" }
+        ],
+        "panel": {
+          "outcome": "split",
+          "lens_verdicts": { "refute": "MISLEADING", "sourcing": "FALSE", "framing": "MISLEADING" }
+        },
+        "confidence": 0.45,
+        "confidence_label": "LOW"
+      }
+    },
+    {
+      "id": "verdict_below_suppress",
+      "type": "verdict",
+      "track": "verdict",
+      "expected": { "outcome": "suppressed", "marked": null, "defect": false },
+      "payload": {
+        "claim": "the treaty was signed in a closed session",
+        "verdict": "UNVERIFIABLE",
+        "explanation": "No public record of the session's format could be located.",
+        "speaker_roster_id": "spk_01J8X2C2",
+        "source_utterance_ids": ["evt_SRC0005"],
+        "sources": [],
+        "panel": {
+          "outcome": "split",
+          "lens_verdicts": { "refute": "UNVERIFIABLE", "sourcing": "UNVERIFIABLE", "framing": "UNVERIFIABLE" }
+        },
+        "confidence": 0.20,
+        "confidence_label": "LOW"
+      }
+    },
+    {
+      "id": "rhetoric_above_air",
+      "type": "rhetoric.finding",
+      "track": "rhetoric",
+      "expected": { "outcome": "aired", "marked": false, "defect": false },
+      "payload": {
+        "technique": "straw_man",
+        "speaker_roster_id": "spk_01J8X2B1",
+        "target_roster_id": "spk_01J8X2C2",
+        "summary": "Characterised the opponent's position as a total ban.",
+        "quoted_span": { "event_id": "evt_SRC0006", "text": "they want to ban it outright", "media_ts": 1834.22 },
+        "referent_span": { "event_id": "evt_SRC0007", "text": "we should tighten the rules", "media_ts": 1102.85 },
+        "confidence": 0.95,
+        "confidence_label": "HIGH",
+        "lens_votes": { "detector": true, "steelman": true, "receipts": true }
+      }
+    },
+    {
+      "id": "rhetoric_at_air_boundary",
+      "type": "rhetoric.finding",
+      "track": "rhetoric",
+      "expected": { "outcome": "aired", "marked": false, "defect": false },
+      "payload": {
+        "technique": "whataboutism",
+        "speaker_roster_id": "spk_01J8X2C2",
+        "target_roster_id": "spk_01J8X2B1",
+        "summary": "Deflected the question about the bill to an unrelated prior vote.",
+        "quoted_span": { "event_id": "evt_SRC0008", "text": "well what about your record on this", "media_ts": 1950.10 },
+        "referent_span": { "event_id": "evt_SRC0009", "text": "why did you vote against the amendment", "media_ts": 1900.00 },
+        "confidence": 0.85,
+        "confidence_label": "HIGH",
+        "lens_votes": { "detector": true, "steelman": false, "receipts": true }
+      }
+    },
+    {
+      "id": "rhetoric_middle_band",
+      "type": "rhetoric.finding",
+      "track": "rhetoric",
+      "expected": { "outcome": "aired_marked", "marked": true, "defect": false },
+      "payload": {
+        "technique": "straw_man",
+        "speaker_roster_id": "spk_01J8X2B1",
+        "target_roster_id": "spk_01J8X2C2",
+        "summary": "Possibly overstated the opponent's position on tariffs.",
+        "quoted_span": { "event_id": "evt_SRC0010", "text": "they want to tax everything", "media_ts": 2010.40 },
+        "referent_span": { "event_id": "evt_SRC0011", "text": "targeted tariffs on steel imports", "media_ts": 1980.00 },
+        "confidence": 0.70,
+        "confidence_label": "MEDIUM",
+        "lens_votes": { "detector": true, "steelman": true, "receipts": false }
+      }
+    },
+    {
+      "id": "rhetoric_at_suppress_boundary",
+      "type": "rhetoric.finding",
+      "track": "rhetoric",
+      "expected": { "outcome": "aired_marked", "marked": true, "defect": false },
+      "payload": {
+        "technique": "whataboutism",
+        "speaker_roster_id": "spk_01J8X2C2",
+        "target_roster_id": "spk_01J8X2B1",
+        "summary": "Weak deflection, arguably an on-topic comparison.",
+        "quoted_span": { "event_id": "evt_SRC0012", "text": "you did the same thing in 2019", "media_ts": 2100.00 },
+        "referent_span": { "event_id": "evt_SRC0013", "text": "this policy is unprecedented", "media_ts": 2080.00 },
+        "confidence": 0.60,
+        "confidence_label": "LOW",
+        "lens_votes": { "detector": true, "steelman": false, "receipts": false }
+      }
+    },
+    {
+      "id": "rhetoric_below_suppress",
+      "type": "rhetoric.finding",
+      "track": "rhetoric",
+      "expected": { "outcome": "suppressed", "marked": null, "defect": false },
+      "payload": {
+        "technique": "straw_man",
+        "speaker_roster_id": "spk_01J8X2B1",
+        "target_roster_id": "spk_01J8X2C2",
+        "summary": "Marginal reading of the opponent's statement, likely a fair paraphrase.",
+        "quoted_span": { "event_id": "evt_SRC0014", "text": "so basically you want open borders", "media_ts": 2200.00 },
+        "referent_span": { "event_id": "evt_SRC0015", "text": "we should streamline the visa process", "media_ts": 2150.00 },
+        "confidence": 0.30,
+        "confidence_label": "LOW",
+        "lens_votes": { "detector": true, "steelman": false, "receipts": false }
+      }
+    },
+    {
+      "id": "rhetoric_gish_gallop_aired",
+      "type": "rhetoric.finding",
+      "track": "rhetoric",
+      "expected": { "outcome": "aired", "marked": false, "defect": false },
+      "payload": {
+        "technique": "gish_gallop",
+        "speaker_roster_id": "spk_01J8X2B1",
+        "claims_per_minute": 4.2,
+        "unsupported_ratio": 0.61,
+        "window_s": 180,
+        "confidence": 0.91,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "id": "context_above_air",
+      "type": "context.bubble",
+      "track": "context",
+      "expected": { "outcome": "aired", "marked": false, "defect": false },
+      "payload": {
+        "kind": "record_context",
+        "subject_roster_id": "spk_01J8X2B1",
+        "topic": "federal minimum wage",
+        "headline": "Voted against the 2021 increase",
+        "detail": "One of 42 senators opposing the Raise the Wage Act in March 2021.",
+        "source": { "url": "https://senate.gov/roll-call/117", "publisher": "senate.gov", "published": "2021-03-05" },
+        "confidence": 0.84,
+        "relevance": 0.91
+      }
+    },
+    {
+      "id": "context_at_air_boundary",
+      "type": "context.bubble",
+      "track": "context",
+      "expected": { "outcome": "aired", "marked": false, "defect": false },
+      "payload": {
+        "kind": "topic_context",
+        "subject_roster_id": null,
+        "topic": "student loan forgiveness",
+        "headline": "Program covers roughly 27 million borrowers",
+        "detail": "Federal data on the number of borrowers with outstanding federal loans.",
+        "source": { "url": "https://studentaid.gov/data", "publisher": "studentaid.gov", "published": "2024-01-15" },
+        "confidence": 0.60,
+        "relevance": 0.75
+      }
+    },
+    {
+      "id": "context_middle_band",
+      "type": "context.bubble",
+      "track": "context",
+      "expected": { "outcome": "aired_marked", "marked": true, "defect": false },
+      "payload": {
+        "kind": "topic_context",
+        "subject_roster_id": null,
+        "topic": "renewable energy jobs",
+        "headline": "Sector employment estimates vary by methodology",
+        "detail": "Different agencies report meaningfully different job counts for this sector.",
+        "source": { "url": "https://eia.gov/energy-jobs", "publisher": "EIA", "published": "2023-11-01" },
+        "confidence": 0.50,
+        "relevance": 0.65
+      }
+    },
+    {
+      "id": "context_at_suppress_boundary",
+      "type": "context.bubble",
+      "track": "context",
+      "expected": { "outcome": "aired_marked", "marked": true, "defect": false },
+      "payload": {
+        "kind": "record_context",
+        "subject_roster_id": "spk_01J8X2C2",
+        "topic": "healthcare policy",
+        "headline": "Co-sponsored a related bill in a prior term",
+        "detail": "Weak match to the current topic; relevance is borderline.",
+        "source": { "url": "https://congress.gov/bill/prior-term", "publisher": "congress.gov", "published": "2015-06-01" },
+        "confidence": 0.35,
+        "relevance": 0.40
+      }
+    },
+    {
+      "id": "context_below_suppress",
+      "type": "context.bubble",
+      "track": "context",
+      "expected": { "outcome": "suppressed", "marked": null, "defect": false },
+      "payload": {
+        "kind": "topic_context",
+        "subject_roster_id": null,
+        "topic": "trade policy",
+        "headline": "Loosely related tariff history",
+        "detail": "Background that does not clearly bear on the claim under discussion.",
+        "source": { "url": "https://ustr.gov/history", "publisher": "USTR", "published": "2010-02-01" },
+        "confidence": 0.10,
+        "relevance": 0.20
+      }
+    },
+    {
+      "id": "verdict_missing_confidence",
+      "type": "verdict",
+      "track": "verdict",
+      "expected": { "outcome": "suppressed", "marked": null, "defect": true, "effective_confidence": 0 },
+      "payload": {
+        "claim": "the pipeline was approved without an environmental review",
+        "verdict": "FALSE",
+        "explanation": "An environmental review was conducted and published in 2019.",
+        "speaker_roster_id": "spk_01J8X2B1",
+        "source_utterance_ids": ["evt_SRC0016"],
+        "sources": [
+          { "url": "https://epa.gov/review-2019", "title": "Environmental review", "publisher": "EPA" }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": { "refute": "FALSE", "sourcing": "FALSE", "framing": "FALSE" }
+        },
+        "confidence_label": "HIGH",
+        "_comment": "confidence deliberately omitted — §5: a track emitting unscored items is a defect, treat as 0"
+      }
+    },
+    {
+      "id": "verdict_confidence_too_high",
+      "type": "verdict",
+      "track": "verdict",
+      "expected": { "outcome": "aired", "marked": false, "defect": true, "effective_confidence": 1 },
+      "payload": {
+        "claim": "the vote count matched the certified total",
+        "verdict": "TRUE",
+        "explanation": "Certified totals match the reported vote count exactly.",
+        "speaker_roster_id": "spk_01J8X2B1",
+        "source_utterance_ids": ["evt_SRC0017"],
+        "sources": [
+          { "url": "https://state.gov/certified-results", "title": "Certified results", "publisher": "Secretary of State" }
+        ],
+        "panel": {
+          "outcome": "unanimous",
+          "lens_verdicts": { "refute": "TRUE", "sourcing": "TRUE", "framing": "TRUE" }
+        },
+        "confidence": 1.4,
+        "confidence_label": "HIGH"
+      }
+    },
+    {
+      "id": "verdict_confidence_too_low",
+      "type": "verdict",
+      "track": "verdict",
+      "expected": { "outcome": "suppressed", "marked": null, "defect": true, "effective_confidence": 0 },
+      "payload": {
+        "claim": "the amendment failed by a single vote",
+        "verdict": "UNVERIFIABLE",
+        "explanation": "No reliable tally of the amendment vote could be located.",
+        "speaker_roster_id": "spk_01J8X2C2",
+        "source_utterance_ids": ["evt_SRC0018"],
+        "sources": [],
+        "panel": {
+          "outcome": "split",
+          "lens_verdicts": { "refute": "UNVERIFIABLE", "sourcing": "UNVERIFIABLE", "framing": "UNVERIFIABLE" }
+        },
+        "confidence": -0.3,
+        "confidence_label": "LOW"
+      }
+    }
+  ]
+}

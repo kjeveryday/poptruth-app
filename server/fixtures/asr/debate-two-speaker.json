@@ -1,0 +1,2500 @@
+{
+  "utterances": [
+    {
+      "text": "Good evening, thank you for having me here tonight.",
+      "words": [
+        {
+          "word": "Good",
+          "start": 0.4,
+          "end": 0.74,
+          "confidence": 0.979,
+          "diarization_id": 0
+        },
+        {
+          "word": "evening,",
+          "start": 0.8,
+          "end": 1.275,
+          "confidence": 0.95,
+          "diarization_id": 0
+        },
+        {
+          "word": "thank",
+          "start": 1.335,
+          "end": 1.72,
+          "confidence": 0.932,
+          "diarization_id": 0
+        },
+        {
+          "word": "you",
+          "start": 1.78,
+          "end": 2.075,
+          "confidence": 0.931,
+          "diarization_id": 0
+        },
+        {
+          "word": "for",
+          "start": 2.135,
+          "end": 2.43,
+          "confidence": 0.947,
+          "diarization_id": 0
+        },
+        {
+          "word": "having",
+          "start": 2.49,
+          "end": 2.92,
+          "confidence": 0.949,
+          "diarization_id": 0
+        },
+        {
+          "word": "me",
+          "start": 2.98,
+          "end": 3.23,
+          "confidence": 0.974,
+          "diarization_id": 0
+        },
+        {
+          "word": "here",
+          "start": 3.29,
+          "end": 3.63,
+          "confidence": 0.952,
+          "diarization_id": 0
+        },
+        {
+          "word": "tonight.",
+          "start": 3.69,
+          "end": 4.165,
+          "confidence": 0.921,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 0.4,
+      "media_ts_end": 4.165,
+      "confidence": 0.948
+    },
+    {
+      "text": "Thank you, and good evening to everyone watching.",
+      "words": [
+        {
+          "word": "Thank",
+          "start": 5.065,
+          "end": 5.45,
+          "confidence": 0.953,
+          "diarization_id": 1
+        },
+        {
+          "word": "you,",
+          "start": 5.51,
+          "end": 5.805,
+          "confidence": 0.922,
+          "diarization_id": 1
+        },
+        {
+          "word": "and",
+          "start": 5.865,
+          "end": 6.16,
+          "confidence": 0.932,
+          "diarization_id": 1
+        },
+        {
+          "word": "good",
+          "start": 6.22,
+          "end": 6.56,
+          "confidence": 0.944,
+          "diarization_id": 1
+        },
+        {
+          "word": "evening",
+          "start": 6.62,
+          "end": 7.095,
+          "confidence": 0.928,
+          "diarization_id": 1
+        },
+        {
+          "word": "to",
+          "start": 7.155,
+          "end": 7.405,
+          "confidence": 0.95,
+          "diarization_id": 1
+        },
+        {
+          "word": "everyone",
+          "start": 7.465,
+          "end": 7.985,
+          "confidence": 0.969,
+          "diarization_id": 1
+        },
+        {
+          "word": "watching.",
+          "start": 8.045,
+          "end": 8.565,
+          "confidence": 0.98,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 5.065,
+      "media_ts_end": 8.565,
+      "confidence": 0.947
+    },
+    {
+      "text": "Under my plan, we created two million jobs in twenty twenty two.",
+      "words": [
+        {
+          "word": "Under",
+          "start": 10.018,
+          "end": 10.403,
+          "confidence": 0.933,
+          "diarization_id": 0
+        },
+        {
+          "word": "my",
+          "start": 10.463,
+          "end": 10.713,
+          "confidence": 0.954,
+          "diarization_id": 0
+        },
+        {
+          "word": "plan,",
+          "start": 10.773,
+          "end": 11.113,
+          "confidence": 0.965,
+          "diarization_id": 0
+        },
+        {
+          "word": "we",
+          "start": 11.173,
+          "end": 11.423,
+          "confidence": 0.966,
+          "diarization_id": 0
+        },
+        {
+          "word": "created",
+          "start": 11.483,
+          "end": 11.958,
+          "confidence": 0.947,
+          "diarization_id": 0
+        },
+        {
+          "word": "two",
+          "start": 12.018,
+          "end": 12.313,
+          "confidence": 0.971,
+          "diarization_id": 0
+        },
+        {
+          "word": "million",
+          "start": 12.373,
+          "end": 12.848,
+          "confidence": 0.967,
+          "diarization_id": 0
+        },
+        {
+          "word": "jobs",
+          "start": 12.908,
+          "end": 13.248,
+          "confidence": 0.956,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 13.308,
+          "end": 13.558,
+          "confidence": 0.969,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty",
+          "start": 13.618,
+          "end": 14.048,
+          "confidence": 0.942,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty",
+          "start": 14.108,
+          "end": 14.538,
+          "confidence": 0.951,
+          "diarization_id": 0
+        },
+        {
+          "word": "two.",
+          "start": 14.598,
+          "end": 14.893,
+          "confidence": 0.957,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 10.018,
+      "media_ts_end": 14.893,
+      "confidence": 0.957
+    },
+    {
+      "text": "With respect, the real number the Bureau reported was one point four million.",
+      "words": [
+        {
+          "word": "With",
+          "start": 15.827,
+          "end": 16.167,
+          "confidence": 0.965,
+          "diarization_id": 1
+        },
+        {
+          "word": "respect,",
+          "start": 16.227,
+          "end": 16.702,
+          "confidence": 0.934,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 16.762,
+          "end": 17.057,
+          "confidence": 0.956,
+          "diarization_id": 1
+        },
+        {
+          "word": "real",
+          "start": 17.117,
+          "end": 17.457,
+          "confidence": 0.962,
+          "diarization_id": 1
+        },
+        {
+          "word": "number",
+          "start": 17.517,
+          "end": 17.947,
+          "confidence": 0.942,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 18.007,
+          "end": 18.302,
+          "confidence": 0.931,
+          "diarization_id": 1
+        },
+        {
+          "word": "Bureau",
+          "start": 18.362,
+          "end": 18.792,
+          "confidence": 0.975,
+          "diarization_id": 1
+        },
+        {
+          "word": "reported",
+          "start": 18.852,
+          "end": 19.372,
+          "confidence": 0.923,
+          "diarization_id": 1
+        },
+        {
+          "word": "was",
+          "start": 19.432,
+          "end": 19.727,
+          "confidence": 0.933,
+          "diarization_id": 1
+        },
+        {
+          "word": "one",
+          "start": 19.787,
+          "end": 20.082,
+          "confidence": 0.953,
+          "diarization_id": 1
+        },
+        {
+          "word": "point",
+          "start": 20.142,
+          "end": 20.527,
+          "confidence": 0.924,
+          "diarization_id": 1
+        },
+        {
+          "word": "four",
+          "start": 20.587,
+          "end": 20.927,
+          "confidence": 0.948,
+          "diarization_id": 1
+        },
+        {
+          "word": "million.",
+          "start": 20.987,
+          "end": 21.462,
+          "confidence": 0.924,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 15.827,
+      "media_ts_end": 21.462,
+      "confidence": 0.944
+    },
+    {
+      "text": "Inflation peaked at nine point one percent before we brought it down.",
+      "words": [
+        {
+          "word": "Inflation",
+          "start": 22.697,
+          "end": 23.262,
+          "confidence": 0.933,
+          "diarization_id": 0
+        },
+        {
+          "word": "peaked",
+          "start": 23.322,
+          "end": 23.752,
+          "confidence": 0.959,
+          "diarization_id": 0
+        },
+        {
+          "word": "at",
+          "start": 23.812,
+          "end": 24.062,
+          "confidence": 0.952,
+          "diarization_id": 0
+        },
+        {
+          "word": "nine",
+          "start": 24.122,
+          "end": 24.462,
+          "confidence": 0.979,
+          "diarization_id": 0
+        },
+        {
+          "word": "point",
+          "start": 24.522,
+          "end": 24.907,
+          "confidence": 0.973,
+          "diarization_id": 0
+        },
+        {
+          "word": "one",
+          "start": 24.967,
+          "end": 25.262,
+          "confidence": 0.949,
+          "diarization_id": 0
+        },
+        {
+          "word": "percent",
+          "start": 25.322,
+          "end": 25.797,
+          "confidence": 0.932,
+          "diarization_id": 0
+        },
+        {
+          "word": "before",
+          "start": 25.857,
+          "end": 26.287,
+          "confidence": 0.974,
+          "diarization_id": 0
+        },
+        {
+          "word": "we",
+          "start": 26.347,
+          "end": 26.597,
+          "confidence": 0.944,
+          "diarization_id": 0
+        },
+        {
+          "word": "brought",
+          "start": 26.657,
+          "end": 27.132,
+          "confidence": 0.931,
+          "diarization_id": 0
+        },
+        {
+          "word": "it",
+          "start": 27.192,
+          "end": 27.442,
+          "confidence": 0.958,
+          "diarization_id": 0
+        },
+        {
+          "word": "down.",
+          "start": 27.502,
+          "end": 27.842,
+          "confidence": 0.947,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 22.697,
+      "media_ts_end": 27.842,
+      "confidence": 0.953
+    },
+    {
+      "text": "It peaked in June of twenty twenty two, exactly as the Fed predicted.",
+      "words": [
+        {
+          "word": "It",
+          "start": 28.966,
+          "end": 29.216,
+          "confidence": 0.968,
+          "diarization_id": 1
+        },
+        {
+          "word": "peaked",
+          "start": 29.276,
+          "end": 29.706,
+          "confidence": 0.93,
+          "diarization_id": 1
+        },
+        {
+          "word": "in",
+          "start": 29.766,
+          "end": 30.016,
+          "confidence": 0.956,
+          "diarization_id": 1
+        },
+        {
+          "word": "June",
+          "start": 30.076,
+          "end": 30.416,
+          "confidence": 0.945,
+          "diarization_id": 1
+        },
+        {
+          "word": "of",
+          "start": 30.476,
+          "end": 30.726,
+          "confidence": 0.925,
+          "diarization_id": 1
+        },
+        {
+          "word": "twenty",
+          "start": 30.786,
+          "end": 31.216,
+          "confidence": 0.961,
+          "diarization_id": 1
+        },
+        {
+          "word": "twenty",
+          "start": 31.276,
+          "end": 31.706,
+          "confidence": 0.951,
+          "diarization_id": 1
+        },
+        {
+          "word": "two,",
+          "start": 31.766,
+          "end": 32.061,
+          "confidence": 0.937,
+          "diarization_id": 1
+        },
+        {
+          "word": "exactly",
+          "start": 32.121,
+          "end": 32.596,
+          "confidence": 0.95,
+          "diarization_id": 1
+        },
+        {
+          "word": "as",
+          "start": 32.656,
+          "end": 32.906,
+          "confidence": 0.948,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 32.966,
+          "end": 33.261,
+          "confidence": 0.949,
+          "diarization_id": 1
+        },
+        {
+          "word": "Fed",
+          "start": 33.321,
+          "end": 33.616,
+          "confidence": 0.964,
+          "diarization_id": 1
+        },
+        {
+          "word": "predicted.",
+          "start": 33.676,
+          "end": 34.241,
+          "confidence": 0.935,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 28.966,
+      "media_ts_end": 34.241,
+      "confidence": 0.948
+    },
+    {
+      "text": "Governor Reyes raised taxes by fifteen percent in her first term.",
+      "words": [
+        {
+          "word": "Governor",
+          "start": 35.413,
+          "end": 35.933,
+          "confidence": 0.97,
+          "diarization_id": 0
+        },
+        {
+          "word": "Reyes",
+          "start": 35.993,
+          "end": 36.378,
+          "confidence": 0.957,
+          "diarization_id": 0
+        },
+        {
+          "word": "raised",
+          "start": 36.438,
+          "end": 36.868,
+          "confidence": 0.932,
+          "diarization_id": 0
+        },
+        {
+          "word": "taxes",
+          "start": 36.928,
+          "end": 37.313,
+          "confidence": 0.925,
+          "diarization_id": 0
+        },
+        {
+          "word": "by",
+          "start": 37.373,
+          "end": 37.623,
+          "confidence": 0.928,
+          "diarization_id": 0
+        },
+        {
+          "word": "fifteen",
+          "start": 37.683,
+          "end": 38.158,
+          "confidence": 0.961,
+          "diarization_id": 0
+        },
+        {
+          "word": "percent",
+          "start": 38.218,
+          "end": 38.693,
+          "confidence": 0.944,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 38.753,
+          "end": 39.003,
+          "confidence": 0.945,
+          "diarization_id": 0
+        },
+        {
+          "word": "her",
+          "start": 39.063,
+          "end": 39.358,
+          "confidence": 0.951,
+          "diarization_id": 0
+        },
+        {
+          "word": "first",
+          "start": 39.418,
+          "end": 39.803,
+          "confidence": 0.948,
+          "diarization_id": 0
+        },
+        {
+          "word": "term.",
+          "start": 39.863,
+          "end": 40.203,
+          "confidence": 0.949,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 35.413,
+      "media_ts_end": 40.203,
+      "confidence": 0.946
+    },
+    {
+      "text": "That is false, Senator Alvarez, the increase was six percent, not fifteen.",
+      "words": [
+        {
+          "word": "That",
+          "start": 41.479,
+          "end": 41.819,
+          "confidence": 0.936,
+          "diarization_id": 1
+        },
+        {
+          "word": "is",
+          "start": 41.879,
+          "end": 42.129,
+          "confidence": 0.927,
+          "diarization_id": 1
+        },
+        {
+          "word": "false,",
+          "start": 42.189,
+          "end": 42.574,
+          "confidence": 0.979,
+          "diarization_id": 1
+        },
+        {
+          "word": "Senator",
+          "start": 42.634,
+          "end": 43.109,
+          "confidence": 0.932,
+          "diarization_id": 1
+        },
+        {
+          "word": "Alvarez,",
+          "start": 43.169,
+          "end": 43.644,
+          "confidence": 0.948,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 43.704,
+          "end": 43.999,
+          "confidence": 0.926,
+          "diarization_id": 1
+        },
+        {
+          "word": "increase",
+          "start": 44.059,
+          "end": 44.579,
+          "confidence": 0.925,
+          "diarization_id": 1
+        },
+        {
+          "word": "was",
+          "start": 44.639,
+          "end": 44.934,
+          "confidence": 0.974,
+          "diarization_id": 1
+        },
+        {
+          "word": "six",
+          "start": 44.994,
+          "end": 45.289,
+          "confidence": 0.926,
+          "diarization_id": 1
+        },
+        {
+          "word": "percent,",
+          "start": 45.349,
+          "end": 45.824,
+          "confidence": 0.974,
+          "diarization_id": 1
+        },
+        {
+          "word": "not",
+          "start": 45.884,
+          "end": 46.179,
+          "confidence": 0.953,
+          "diarization_id": 1
+        },
+        {
+          "word": "fifteen.",
+          "start": 46.239,
+          "end": 46.714,
+          "confidence": 0.956,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 41.479,
+      "media_ts_end": 46.714,
+      "confidence": 0.946
+    },
+    {
+      "text": "The unemployment rate in this state is still above five percent.",
+      "words": [
+        {
+          "word": "The",
+          "start": 47.713,
+          "end": 48.008,
+          "confidence": 0.954,
+          "diarization_id": 0
+        },
+        {
+          "word": "unemployment",
+          "start": 48.068,
+          "end": 48.768,
+          "confidence": 0.93,
+          "diarization_id": 0
+        },
+        {
+          "word": "rate",
+          "start": 48.828,
+          "end": 49.168,
+          "confidence": 0.937,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 49.228,
+          "end": 49.478,
+          "confidence": 0.979,
+          "diarization_id": 0
+        },
+        {
+          "word": "this",
+          "start": 49.538,
+          "end": 49.878,
+          "confidence": 0.934,
+          "diarization_id": 0
+        },
+        {
+          "word": "state",
+          "start": 49.938,
+          "end": 50.323,
+          "confidence": 0.927,
+          "diarization_id": 0
+        },
+        {
+          "word": "is",
+          "start": 50.383,
+          "end": 50.633,
+          "confidence": 0.924,
+          "diarization_id": 0
+        },
+        {
+          "word": "still",
+          "start": 50.693,
+          "end": 51.078,
+          "confidence": 0.934,
+          "diarization_id": 0
+        },
+        {
+          "word": "above",
+          "start": 51.138,
+          "end": 51.523,
+          "confidence": 0.954,
+          "diarization_id": 0
+        },
+        {
+          "word": "five",
+          "start": 51.583,
+          "end": 51.923,
+          "confidence": 0.975,
+          "diarization_id": 0
+        },
+        {
+          "word": "percent.",
+          "start": 51.983,
+          "end": 52.458,
+          "confidence": 0.932,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 47.713,
+      "media_ts_end": 52.458,
+      "confidence": 0.944
+    },
+    {
+      "text": "Actually it fell to three point eight percent last month.",
+      "words": [
+        {
+          "word": "Actually",
+          "start": 53.555,
+          "end": 54.075,
+          "confidence": 0.951,
+          "diarization_id": 1
+        },
+        {
+          "word": "it",
+          "start": 54.135,
+          "end": 54.385,
+          "confidence": 0.926,
+          "diarization_id": 1
+        },
+        {
+          "word": "fell",
+          "start": 54.445,
+          "end": 54.785,
+          "confidence": 0.939,
+          "diarization_id": 1
+        },
+        {
+          "word": "to",
+          "start": 54.845,
+          "end": 55.095,
+          "confidence": 0.962,
+          "diarization_id": 1
+        },
+        {
+          "word": "three",
+          "start": 55.155,
+          "end": 55.54,
+          "confidence": 0.964,
+          "diarization_id": 1
+        },
+        {
+          "word": "point",
+          "start": 55.6,
+          "end": 55.985,
+          "confidence": 0.944,
+          "diarization_id": 1
+        },
+        {
+          "word": "eight",
+          "start": 56.045,
+          "end": 56.43,
+          "confidence": 0.977,
+          "diarization_id": 1
+        },
+        {
+          "word": "percent",
+          "start": 56.49,
+          "end": 56.965,
+          "confidence": 0.974,
+          "diarization_id": 1
+        },
+        {
+          "word": "last",
+          "start": 57.025,
+          "end": 57.365,
+          "confidence": 0.924,
+          "diarization_id": 1
+        },
+        {
+          "word": "month.",
+          "start": 57.425,
+          "end": 57.81,
+          "confidence": 0.95,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 53.555,
+      "media_ts_end": 57.81,
+      "confidence": 0.951
+    },
+    {
+      "text": "We invested twelve billion dollars in infrastructure since twenty twenty one.",
+      "words": [
+        {
+          "word": "We",
+          "start": 59.034,
+          "end": 59.284,
+          "confidence": 0.957,
+          "diarization_id": 0
+        },
+        {
+          "word": "invested",
+          "start": 59.344,
+          "end": 59.864,
+          "confidence": 0.973,
+          "diarization_id": 0
+        },
+        {
+          "word": "twelve",
+          "start": 59.924,
+          "end": 60.354,
+          "confidence": 0.923,
+          "diarization_id": 0
+        },
+        {
+          "word": "billion",
+          "start": 60.414,
+          "end": 60.889,
+          "confidence": 0.98,
+          "diarization_id": 0
+        },
+        {
+          "word": "dollars",
+          "start": 60.949,
+          "end": 61.424,
+          "confidence": 0.94,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 61.484,
+          "end": 61.734,
+          "confidence": 0.956,
+          "diarization_id": 0
+        },
+        {
+          "word": "infrastructure",
+          "start": 61.794,
+          "end": 62.584,
+          "confidence": 0.934,
+          "diarization_id": 0
+        },
+        {
+          "word": "since",
+          "start": 62.644,
+          "end": 63.029,
+          "confidence": 0.957,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty",
+          "start": 63.089,
+          "end": 63.519,
+          "confidence": 0.957,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty",
+          "start": 63.579,
+          "end": 64.009,
+          "confidence": 0.967,
+          "diarization_id": 0
+        },
+        {
+          "word": "one.",
+          "start": 64.069,
+          "end": 64.364,
+          "confidence": 0.963,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 59.034,
+      "media_ts_end": 64.364,
+      "confidence": 0.955
+    },
+    {
+      "text": "Most of that money has not even been spent yet.",
+      "words": [
+        {
+          "word": "Most",
+          "start": 65.847,
+          "end": 66.187,
+          "confidence": 0.92,
+          "diarization_id": 1
+        },
+        {
+          "word": "of",
+          "start": 66.247,
+          "end": 66.497,
+          "confidence": 0.965,
+          "diarization_id": 1
+        },
+        {
+          "word": "that",
+          "start": 66.557,
+          "end": 66.897,
+          "confidence": 0.935,
+          "diarization_id": 1
+        },
+        {
+          "word": "money",
+          "start": 66.957,
+          "end": 67.342,
+          "confidence": 0.965,
+          "diarization_id": 1
+        },
+        {
+          "word": "has",
+          "start": 67.402,
+          "end": 67.697,
+          "confidence": 0.932,
+          "diarization_id": 1
+        },
+        {
+          "word": "not",
+          "start": 67.757,
+          "end": 68.052,
+          "confidence": 0.941,
+          "diarization_id": 1
+        },
+        {
+          "word": "even",
+          "start": 68.112,
+          "end": 68.452,
+          "confidence": 0.934,
+          "diarization_id": 1
+        },
+        {
+          "word": "been",
+          "start": 68.512,
+          "end": 68.852,
+          "confidence": 0.971,
+          "diarization_id": 1
+        },
+        {
+          "word": "spent",
+          "start": 68.912,
+          "end": 69.297,
+          "confidence": 0.948,
+          "diarization_id": 1
+        },
+        {
+          "word": "yet.",
+          "start": 69.357,
+          "end": 69.652,
+          "confidence": 0.978,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 65.847,
+      "media_ts_end": 69.652,
+      "confidence": 0.949
+    },
+    {
+      "text": "Small businesses received forty thousand dollars in average relief funding.",
+      "words": [
+        {
+          "word": "Small",
+          "start": 71.045,
+          "end": 71.43,
+          "confidence": 0.956,
+          "diarization_id": 0
+        },
+        {
+          "word": "businesses",
+          "start": 71.49,
+          "end": 72.1,
+          "confidence": 0.941,
+          "diarization_id": 0
+        },
+        {
+          "word": "received",
+          "start": 72.16,
+          "end": 72.68,
+          "confidence": 0.946,
+          "diarization_id": 0
+        },
+        {
+          "word": "forty",
+          "start": 72.74,
+          "end": 73.125,
+          "confidence": 0.969,
+          "diarization_id": 0
+        },
+        {
+          "word": "thousand",
+          "start": 73.185,
+          "end": 73.705,
+          "confidence": 0.943,
+          "diarization_id": 0
+        },
+        {
+          "word": "dollars",
+          "start": 73.765,
+          "end": 74.24,
+          "confidence": 0.939,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 74.3,
+          "end": 74.55,
+          "confidence": 0.932,
+          "diarization_id": 0
+        },
+        {
+          "word": "average",
+          "start": 74.61,
+          "end": 75.085,
+          "confidence": 0.933,
+          "diarization_id": 0
+        },
+        {
+          "word": "relief",
+          "start": 75.145,
+          "end": 75.575,
+          "confidence": 0.922,
+          "diarization_id": 0
+        },
+        {
+          "word": "funding.",
+          "start": 75.635,
+          "end": 76.11,
+          "confidence": 0.976,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 71.045,
+      "media_ts_end": 76.11,
+      "confidence": 0.946
+    },
+    {
+      "text": "Many of those businesses never received a single dollar.",
+      "words": [
+        {
+          "word": "Many",
+          "start": 77.117,
+          "end": 77.457,
+          "confidence": 0.937,
+          "diarization_id": 1
+        },
+        {
+          "word": "of",
+          "start": 77.517,
+          "end": 77.767,
+          "confidence": 0.973,
+          "diarization_id": 1
+        },
+        {
+          "word": "those",
+          "start": 77.827,
+          "end": 78.212,
+          "confidence": 0.968,
+          "diarization_id": 1
+        },
+        {
+          "word": "businesses",
+          "start": 78.272,
+          "end": 78.882,
+          "confidence": 0.964,
+          "diarization_id": 1
+        },
+        {
+          "word": "never",
+          "start": 78.942,
+          "end": 79.327,
+          "confidence": 0.977,
+          "diarization_id": 1
+        },
+        {
+          "word": "received",
+          "start": 79.387,
+          "end": 79.907,
+          "confidence": 0.933,
+          "diarization_id": 1
+        },
+        {
+          "word": "a",
+          "start": 79.967,
+          "end": 80.172,
+          "confidence": 0.921,
+          "diarization_id": 1
+        },
+        {
+          "word": "single",
+          "start": 80.232,
+          "end": 80.662,
+          "confidence": 0.927,
+          "diarization_id": 1
+        },
+        {
+          "word": "dollar.",
+          "start": 80.722,
+          "end": 81.152,
+          "confidence": 0.921,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 77.117,
+      "media_ts_end": 81.152,
+      "confidence": 0.947
+    },
+    {
+      "text": "Crime is down eighteen percent since I took office.",
+      "words": [
+        {
+          "word": "Crime",
+          "start": 82.649,
+          "end": 83.034,
+          "confidence": 0.96,
+          "diarization_id": 0
+        },
+        {
+          "word": "is",
+          "start": 83.094,
+          "end": 83.344,
+          "confidence": 0.945,
+          "diarization_id": 0
+        },
+        {
+          "word": "down",
+          "start": 83.404,
+          "end": 83.744,
+          "confidence": 0.975,
+          "diarization_id": 0
+        },
+        {
+          "word": "eighteen",
+          "start": 83.804,
+          "end": 84.324,
+          "confidence": 0.976,
+          "diarization_id": 0
+        },
+        {
+          "word": "percent",
+          "start": 84.384,
+          "end": 84.859,
+          "confidence": 0.954,
+          "diarization_id": 0
+        },
+        {
+          "word": "since",
+          "start": 84.919,
+          "end": 85.304,
+          "confidence": 0.922,
+          "diarization_id": 0
+        },
+        {
+          "word": "I",
+          "start": 85.364,
+          "end": 85.569,
+          "confidence": 0.963,
+          "diarization_id": 0
+        },
+        {
+          "word": "took",
+          "start": 85.629,
+          "end": 85.969,
+          "confidence": 0.943,
+          "diarization_id": 0
+        },
+        {
+          "word": "office.",
+          "start": 86.029,
+          "end": 86.459,
+          "confidence": 0.973,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 82.649,
+      "media_ts_end": 86.459,
+      "confidence": 0.957
+    },
+    {
+      "text": "The FBI numbers show it barely moved at all.",
+      "words": [
+        {
+          "word": "The",
+          "start": 87.849,
+          "end": 88.144,
+          "confidence": 0.949,
+          "diarization_id": 1
+        },
+        {
+          "word": "FBI",
+          "start": 88.204,
+          "end": 88.499,
+          "confidence": 0.966,
+          "diarization_id": 1
+        },
+        {
+          "word": "numbers",
+          "start": 88.559,
+          "end": 89.034,
+          "confidence": 0.922,
+          "diarization_id": 1
+        },
+        {
+          "word": "show",
+          "start": 89.094,
+          "end": 89.434,
+          "confidence": 0.933,
+          "diarization_id": 1
+        },
+        {
+          "word": "it",
+          "start": 89.494,
+          "end": 89.744,
+          "confidence": 0.969,
+          "diarization_id": 1
+        },
+        {
+          "word": "barely",
+          "start": 89.804,
+          "end": 90.234,
+          "confidence": 0.953,
+          "diarization_id": 1
+        },
+        {
+          "word": "moved",
+          "start": 90.294,
+          "end": 90.679,
+          "confidence": 0.935,
+          "diarization_id": 1
+        },
+        {
+          "word": "at",
+          "start": 90.739,
+          "end": 90.989,
+          "confidence": 0.924,
+          "diarization_id": 1
+        },
+        {
+          "word": "all.",
+          "start": 91.049,
+          "end": 91.344,
+          "confidence": 0.96,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 87.849,
+      "media_ts_end": 91.344,
+      "confidence": 0.946
+    },
+    {
+      "text": "We signed the border security bill in March of twenty twenty three.",
+      "words": [
+        {
+          "word": "We",
+          "start": 92.509,
+          "end": 92.759,
+          "confidence": 0.947,
+          "diarization_id": 0
+        },
+        {
+          "word": "signed",
+          "start": 92.819,
+          "end": 93.249,
+          "confidence": 0.959,
+          "diarization_id": 0
+        },
+        {
+          "word": "the",
+          "start": 93.309,
+          "end": 93.604,
+          "confidence": 0.94,
+          "diarization_id": 0
+        },
+        {
+          "word": "border",
+          "start": 93.664,
+          "end": 94.094,
+          "confidence": 0.978,
+          "diarization_id": 0
+        },
+        {
+          "word": "security",
+          "start": 94.154,
+          "end": 94.674,
+          "confidence": 0.963,
+          "diarization_id": 0
+        },
+        {
+          "word": "bill",
+          "start": 94.734,
+          "end": 95.074,
+          "confidence": 0.962,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 95.134,
+          "end": 95.384,
+          "confidence": 0.942,
+          "diarization_id": 0
+        },
+        {
+          "word": "March",
+          "start": 95.444,
+          "end": 95.829,
+          "confidence": 0.949,
+          "diarization_id": 0
+        },
+        {
+          "word": "of",
+          "start": 95.889,
+          "end": 96.139,
+          "confidence": 0.931,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty",
+          "start": 96.199,
+          "end": 96.629,
+          "confidence": 0.922,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty",
+          "start": 96.689,
+          "end": 97.119,
+          "confidence": 0.929,
+          "diarization_id": 0
+        },
+        {
+          "word": "three.",
+          "start": 97.179,
+          "end": 97.564,
+          "confidence": 0.97,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 92.509,
+      "media_ts_end": 97.564,
+      "confidence": 0.949
+    },
+    {
+      "text": "That bill was blocked by your own party in the Senate.",
+      "words": [
+        {
+          "word": "That",
+          "start": 99.02,
+          "end": 99.36,
+          "confidence": 0.951,
+          "diarization_id": 1
+        },
+        {
+          "word": "bill",
+          "start": 99.42,
+          "end": 99.76,
+          "confidence": 0.965,
+          "diarization_id": 1
+        },
+        {
+          "word": "was",
+          "start": 99.82,
+          "end": 100.115,
+          "confidence": 0.965,
+          "diarization_id": 1
+        },
+        {
+          "word": "blocked",
+          "start": 100.175,
+          "end": 100.65,
+          "confidence": 0.971,
+          "diarization_id": 1
+        },
+        {
+          "word": "by",
+          "start": 100.71,
+          "end": 100.96,
+          "confidence": 0.927,
+          "diarization_id": 1
+        },
+        {
+          "word": "your",
+          "start": 101.02,
+          "end": 101.36,
+          "confidence": 0.973,
+          "diarization_id": 1
+        },
+        {
+          "word": "own",
+          "start": 101.42,
+          "end": 101.715,
+          "confidence": 0.928,
+          "diarization_id": 1
+        },
+        {
+          "word": "party",
+          "start": 101.775,
+          "end": 102.16,
+          "confidence": 0.958,
+          "diarization_id": 1
+        },
+        {
+          "word": "in",
+          "start": 102.22,
+          "end": 102.47,
+          "confidence": 0.93,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 102.53,
+          "end": 102.825,
+          "confidence": 0.939,
+          "diarization_id": 1
+        },
+        {
+          "word": "Senate.",
+          "start": 102.885,
+          "end": 103.315,
+          "confidence": 0.946,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 99.02,
+      "media_ts_end": 103.315,
+      "confidence": 0.95
+    },
+    {
+      "text": "Healthcare premiums dropped by nine percent under my administration.",
+      "words": [
+        {
+          "word": "Healthcare",
+          "start": 104.476,
+          "end": 105.086,
+          "confidence": 0.967,
+          "diarization_id": 0
+        },
+        {
+          "word": "premiums",
+          "start": 105.146,
+          "end": 105.666,
+          "confidence": 0.944,
+          "diarization_id": 0
+        },
+        {
+          "word": "dropped",
+          "start": 105.726,
+          "end": 106.201,
+          "confidence": 0.939,
+          "diarization_id": 0
+        },
+        {
+          "word": "by",
+          "start": 106.261,
+          "end": 106.511,
+          "confidence": 0.958,
+          "diarization_id": 0
+        },
+        {
+          "word": "nine",
+          "start": 106.571,
+          "end": 106.911,
+          "confidence": 0.977,
+          "diarization_id": 0
+        },
+        {
+          "word": "percent",
+          "start": 106.971,
+          "end": 107.446,
+          "confidence": 0.947,
+          "diarization_id": 0
+        },
+        {
+          "word": "under",
+          "start": 107.506,
+          "end": 107.891,
+          "confidence": 0.925,
+          "diarization_id": 0
+        },
+        {
+          "word": "my",
+          "start": 107.951,
+          "end": 108.201,
+          "confidence": 0.941,
+          "diarization_id": 0
+        },
+        {
+          "word": "administration.",
+          "start": 108.261,
+          "end": 109.051,
+          "confidence": 0.942,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 104.476,
+      "media_ts_end": 109.051,
+      "confidence": 0.949
+    },
+    {
+      "text": "Premiums actually rose eleven percent according to the state audit.",
+      "words": [
+        {
+          "word": "Premiums",
+          "start": 110.338,
+          "end": 110.858,
+          "confidence": 0.954,
+          "diarization_id": 1
+        },
+        {
+          "word": "actually",
+          "start": 110.918,
+          "end": 111.438,
+          "confidence": 0.952,
+          "diarization_id": 1
+        },
+        {
+          "word": "rose",
+          "start": 111.498,
+          "end": 111.838,
+          "confidence": 0.975,
+          "diarization_id": 1
+        },
+        {
+          "word": "eleven",
+          "start": 111.898,
+          "end": 112.328,
+          "confidence": 0.922,
+          "diarization_id": 1
+        },
+        {
+          "word": "percent",
+          "start": 112.388,
+          "end": 112.863,
+          "confidence": 0.932,
+          "diarization_id": 1
+        },
+        {
+          "word": "according",
+          "start": 112.923,
+          "end": 113.488,
+          "confidence": 0.932,
+          "diarization_id": 1
+        },
+        {
+          "word": "to",
+          "start": 113.548,
+          "end": 113.798,
+          "confidence": 0.972,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 113.858,
+          "end": 114.153,
+          "confidence": 0.943,
+          "diarization_id": 1
+        },
+        {
+          "word": "state",
+          "start": 114.213,
+          "end": 114.598,
+          "confidence": 0.926,
+          "diarization_id": 1
+        },
+        {
+          "word": "audit.",
+          "start": 114.658,
+          "end": 115.043,
+          "confidence": 0.922,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 110.338,
+      "media_ts_end": 115.043,
+      "confidence": 0.943
+    },
+    {
+      "text": "I have visited all fifty eight counties in this state twice.",
+      "words": [
+        {
+          "word": "I",
+          "start": 116.137,
+          "end": 116.342,
+          "confidence": 0.971,
+          "diarization_id": 0
+        },
+        {
+          "word": "have",
+          "start": 116.402,
+          "end": 116.742,
+          "confidence": 0.956,
+          "diarization_id": 0
+        },
+        {
+          "word": "visited",
+          "start": 116.802,
+          "end": 117.277,
+          "confidence": 0.974,
+          "diarization_id": 0
+        },
+        {
+          "word": "all",
+          "start": 117.337,
+          "end": 117.632,
+          "confidence": 0.975,
+          "diarization_id": 0
+        },
+        {
+          "word": "fifty",
+          "start": 117.692,
+          "end": 118.077,
+          "confidence": 0.924,
+          "diarization_id": 0
+        },
+        {
+          "word": "eight",
+          "start": 118.137,
+          "end": 118.522,
+          "confidence": 0.959,
+          "diarization_id": 0
+        },
+        {
+          "word": "counties",
+          "start": 118.582,
+          "end": 119.102,
+          "confidence": 0.963,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 119.162,
+          "end": 119.412,
+          "confidence": 0.962,
+          "diarization_id": 0
+        },
+        {
+          "word": "this",
+          "start": 119.472,
+          "end": 119.812,
+          "confidence": 0.966,
+          "diarization_id": 0
+        },
+        {
+          "word": "state",
+          "start": 119.872,
+          "end": 120.257,
+          "confidence": 0.929,
+          "diarization_id": 0
+        },
+        {
+          "word": "twice.",
+          "start": 120.317,
+          "end": 120.702,
+          "confidence": 0.929,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 116.137,
+      "media_ts_end": 120.702,
+      "confidence": 0.955
+    },
+    {
+      "text": "Voters do not care how many counties you have visited.",
+      "words": [
+        {
+          "word": "Voters",
+          "start": 122.058,
+          "end": 122.488,
+          "confidence": 0.941,
+          "diarization_id": 1
+        },
+        {
+          "word": "do",
+          "start": 122.548,
+          "end": 122.798,
+          "confidence": 0.968,
+          "diarization_id": 1
+        },
+        {
+          "word": "not",
+          "start": 122.858,
+          "end": 123.153,
+          "confidence": 0.969,
+          "diarization_id": 1
+        },
+        {
+          "word": "care",
+          "start": 123.213,
+          "end": 123.553,
+          "confidence": 0.972,
+          "diarization_id": 1
+        },
+        {
+          "word": "how",
+          "start": 123.613,
+          "end": 123.908,
+          "confidence": 0.954,
+          "diarization_id": 1
+        },
+        {
+          "word": "many",
+          "start": 123.968,
+          "end": 124.308,
+          "confidence": 0.947,
+          "diarization_id": 1
+        },
+        {
+          "word": "counties",
+          "start": 124.368,
+          "end": 124.888,
+          "confidence": 0.954,
+          "diarization_id": 1
+        },
+        {
+          "word": "you",
+          "start": 124.948,
+          "end": 125.243,
+          "confidence": 0.922,
+          "diarization_id": 1
+        },
+        {
+          "word": "have",
+          "start": 125.303,
+          "end": 125.643,
+          "confidence": 0.925,
+          "diarization_id": 1
+        },
+        {
+          "word": "visited.",
+          "start": 125.703,
+          "end": 126.178,
+          "confidence": 0.954,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 122.058,
+      "media_ts_end": 126.178,
+      "confidence": 0.951
+    },
+    {
+      "text": "Our schools received an additional three hundred million dollars this year.",
+      "words": [
+        {
+          "word": "Our",
+          "start": 127.412,
+          "end": 127.707,
+          "confidence": 0.945,
+          "diarization_id": 0
+        },
+        {
+          "word": "schools",
+          "start": 127.767,
+          "end": 128.242,
+          "confidence": 0.956,
+          "diarization_id": 0
+        },
+        {
+          "word": "received",
+          "start": 128.302,
+          "end": 128.822,
+          "confidence": 0.971,
+          "diarization_id": 0
+        },
+        {
+          "word": "an",
+          "start": 128.882,
+          "end": 129.132,
+          "confidence": 0.926,
+          "diarization_id": 0
+        },
+        {
+          "word": "additional",
+          "start": 129.192,
+          "end": 129.802,
+          "confidence": 0.972,
+          "diarization_id": 0
+        },
+        {
+          "word": "three",
+          "start": 129.862,
+          "end": 130.247,
+          "confidence": 0.964,
+          "diarization_id": 0
+        },
+        {
+          "word": "hundred",
+          "start": 130.307,
+          "end": 130.782,
+          "confidence": 0.96,
+          "diarization_id": 0
+        },
+        {
+          "word": "million",
+          "start": 130.842,
+          "end": 131.317,
+          "confidence": 0.944,
+          "diarization_id": 0
+        },
+        {
+          "word": "dollars",
+          "start": 131.377,
+          "end": 131.852,
+          "confidence": 0.926,
+          "diarization_id": 0
+        },
+        {
+          "word": "this",
+          "start": 131.912,
+          "end": 132.252,
+          "confidence": 0.965,
+          "diarization_id": 0
+        },
+        {
+          "word": "year.",
+          "start": 132.312,
+          "end": 132.652,
+          "confidence": 0.969,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 127.412,
+      "media_ts_end": 132.652,
+      "confidence": 0.954
+    },
+    {
+      "text": "Test scores have fallen for three straight years despite that funding.",
+      "words": [
+        {
+          "word": "Test",
+          "start": 133.949,
+          "end": 134.289,
+          "confidence": 0.969,
+          "diarization_id": 1
+        },
+        {
+          "word": "scores",
+          "start": 134.349,
+          "end": 134.779,
+          "confidence": 0.938,
+          "diarization_id": 1
+        },
+        {
+          "word": "have",
+          "start": 134.839,
+          "end": 135.179,
+          "confidence": 0.976,
+          "diarization_id": 1
+        },
+        {
+          "word": "fallen",
+          "start": 135.239,
+          "end": 135.669,
+          "confidence": 0.946,
+          "diarization_id": 1
+        },
+        {
+          "word": "for",
+          "start": 135.729,
+          "end": 136.024,
+          "confidence": 0.938,
+          "diarization_id": 1
+        },
+        {
+          "word": "three",
+          "start": 136.084,
+          "end": 136.469,
+          "confidence": 0.935,
+          "diarization_id": 1
+        },
+        {
+          "word": "straight",
+          "start": 136.529,
+          "end": 137.049,
+          "confidence": 0.933,
+          "diarization_id": 1
+        },
+        {
+          "word": "years",
+          "start": 137.109,
+          "end": 137.494,
+          "confidence": 0.958,
+          "diarization_id": 1
+        },
+        {
+          "word": "despite",
+          "start": 137.554,
+          "end": 138.029,
+          "confidence": 0.928,
+          "diarization_id": 1
+        },
+        {
+          "word": "that",
+          "start": 138.089,
+          "end": 138.429,
+          "confidence": 0.978,
+          "diarization_id": 1
+        },
+        {
+          "word": "funding.",
+          "start": 138.489,
+          "end": 138.964,
+          "confidence": 0.94,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 133.949,
+      "media_ts_end": 138.964,
+      "confidence": 0.949
+    },
+    {
+      "text": "I will cut middle class taxes by twenty percent next term.",
+      "words": [
+        {
+          "word": "I",
+          "start": 140.116,
+          "end": 140.321,
+          "confidence": 0.943,
+          "diarization_id": 0
+        },
+        {
+          "word": "will",
+          "start": 140.381,
+          "end": 140.721,
+          "confidence": 0.953,
+          "diarization_id": 0
+        },
+        {
+          "word": "cut",
+          "start": 140.781,
+          "end": 141.076,
+          "confidence": 0.953,
+          "diarization_id": 0
+        },
+        {
+          "word": "middle",
+          "start": 141.136,
+          "end": 141.566,
+          "confidence": 0.979,
+          "diarization_id": 0
+        },
+        {
+          "word": "class",
+          "start": 141.626,
+          "end": 142.011,
+          "confidence": 0.941,
+          "diarization_id": 0
+        },
+        {
+          "word": "taxes",
+          "start": 142.071,
+          "end": 142.456,
+          "confidence": 0.964,
+          "diarization_id": 0
+        },
+        {
+          "word": "by",
+          "start": 142.516,
+          "end": 142.766,
+          "confidence": 0.977,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty",
+          "start": 142.826,
+          "end": 143.256,
+          "confidence": 0.959,
+          "diarization_id": 0
+        },
+        {
+          "word": "percent",
+          "start": 143.316,
+          "end": 143.791,
+          "confidence": 0.959,
+          "diarization_id": 0
+        },
+        {
+          "word": "next",
+          "start": 143.851,
+          "end": 144.191,
+          "confidence": 0.966,
+          "diarization_id": 0
+        },
+        {
+          "word": "term.",
+          "start": 144.251,
+          "end": 144.591,
+          "confidence": 0.967,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 140.116,
+      "media_ts_end": 144.591,
+      "confidence": 0.96
+    },
+    {
+      "text": "You promised the same cut four years ago and never delivered it.",
+      "words": [
+        {
+          "word": "You",
+          "start": 145.572,
+          "end": 145.867,
+          "confidence": 0.938,
+          "diarization_id": 1
+        },
+        {
+          "word": "promised",
+          "start": 145.927,
+          "end": 146.447,
+          "confidence": 0.929,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 146.507,
+          "end": 146.802,
+          "confidence": 0.949,
+          "diarization_id": 1
+        },
+        {
+          "word": "same",
+          "start": 146.862,
+          "end": 147.202,
+          "confidence": 0.928,
+          "diarization_id": 1
+        },
+        {
+          "word": "cut",
+          "start": 147.262,
+          "end": 147.557,
+          "confidence": 0.966,
+          "diarization_id": 1
+        },
+        {
+          "word": "four",
+          "start": 147.617,
+          "end": 147.957,
+          "confidence": 0.961,
+          "diarization_id": 1
+        },
+        {
+          "word": "years",
+          "start": 148.017,
+          "end": 148.402,
+          "confidence": 0.964,
+          "diarization_id": 1
+        },
+        {
+          "word": "ago",
+          "start": 148.462,
+          "end": 148.757,
+          "confidence": 0.96,
+          "diarization_id": 1
+        },
+        {
+          "word": "and",
+          "start": 148.817,
+          "end": 149.112,
+          "confidence": 0.963,
+          "diarization_id": 1
+        },
+        {
+          "word": "never",
+          "start": 149.172,
+          "end": 149.557,
+          "confidence": 0.948,
+          "diarization_id": 1
+        },
+        {
+          "word": "delivered",
+          "start": 149.617,
+          "end": 150.182,
+          "confidence": 0.94,
+          "diarization_id": 1
+        },
+        {
+          "word": "it.",
+          "start": 150.242,
+          "end": 150.492,
+          "confidence": 0.921,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 145.572,
+      "media_ts_end": 150.492,
+      "confidence": 0.947
+    },
+    {
+      "text": "Let the record show I kept every promise I made in twenty twenty.",
+      "words": [
+        {
+          "word": "Let",
+          "start": 151.59,
+          "end": 151.885,
+          "confidence": 0.921,
+          "diarization_id": 0
+        },
+        {
+          "word": "the",
+          "start": 151.945,
+          "end": 152.24,
+          "confidence": 0.973,
+          "diarization_id": 0
+        },
+        {
+          "word": "record",
+          "start": 152.3,
+          "end": 152.73,
+          "confidence": 0.928,
+          "diarization_id": 0
+        },
+        {
+          "word": "show",
+          "start": 152.79,
+          "end": 153.13,
+          "confidence": 0.946,
+          "diarization_id": 0
+        },
+        {
+          "word": "I",
+          "start": 153.19,
+          "end": 153.395,
+          "confidence": 0.947,
+          "diarization_id": 0
+        },
+        {
+          "word": "kept",
+          "start": 153.455,
+          "end": 153.795,
+          "confidence": 0.943,
+          "diarization_id": 0
+        },
+        {
+          "word": "every",
+          "start": 153.855,
+          "end": 154.24,
+          "confidence": 0.969,
+          "diarization_id": 0
+        },
+        {
+          "word": "promise",
+          "start": 154.3,
+          "end": 154.775,
+          "confidence": 0.939,
+          "diarization_id": 0
+        },
+        {
+          "word": "I",
+          "start": 154.835,
+          "end": 155.04,
+          "confidence": 0.976,
+          "diarization_id": 0
+        },
+        {
+          "word": "made",
+          "start": 155.1,
+          "end": 155.44,
+          "confidence": 0.931,
+          "diarization_id": 0
+        },
+        {
+          "word": "in",
+          "start": 155.5,
+          "end": 155.75,
+          "confidence": 0.976,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty",
+          "start": 155.81,
+          "end": 156.24,
+          "confidence": 0.961,
+          "diarization_id": 0
+        },
+        {
+          "word": "twenty.",
+          "start": 156.3,
+          "end": 156.73,
+          "confidence": 0.936,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 151.59,
+      "media_ts_end": 156.73,
+      "confidence": 0.95
+    },
+    {
+      "text": "The record shows the opposite, Senator, and voters know it.",
+      "words": [
+        {
+          "word": "The",
+          "start": 157.927,
+          "end": 158.222,
+          "confidence": 0.926,
+          "diarization_id": 1
+        },
+        {
+          "word": "record",
+          "start": 158.282,
+          "end": 158.712,
+          "confidence": 0.952,
+          "diarization_id": 1
+        },
+        {
+          "word": "shows",
+          "start": 158.772,
+          "end": 159.157,
+          "confidence": 0.922,
+          "diarization_id": 1
+        },
+        {
+          "word": "the",
+          "start": 159.217,
+          "end": 159.512,
+          "confidence": 0.965,
+          "diarization_id": 1
+        },
+        {
+          "word": "opposite,",
+          "start": 159.572,
+          "end": 160.092,
+          "confidence": 0.935,
+          "diarization_id": 1
+        },
+        {
+          "word": "Senator,",
+          "start": 160.152,
+          "end": 160.627,
+          "confidence": 0.922,
+          "diarization_id": 1
+        },
+        {
+          "word": "and",
+          "start": 160.687,
+          "end": 160.982,
+          "confidence": 0.933,
+          "diarization_id": 1
+        },
+        {
+          "word": "voters",
+          "start": 161.042,
+          "end": 161.472,
+          "confidence": 0.96,
+          "diarization_id": 1
+        },
+        {
+          "word": "know",
+          "start": 161.532,
+          "end": 161.872,
+          "confidence": 0.921,
+          "diarization_id": 1
+        },
+        {
+          "word": "it.",
+          "start": 161.932,
+          "end": 162.182,
+          "confidence": 0.928,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 157.927,
+      "media_ts_end": 162.182,
+      "confidence": 0.936
+    },
+    {
+      "text": "Thank you again for the opportunity to speak tonight.",
+      "words": [
+        {
+          "word": "Thank",
+          "start": 163.082,
+          "end": 163.467,
+          "confidence": 0.931,
+          "diarization_id": 0
+        },
+        {
+          "word": "you",
+          "start": 163.527,
+          "end": 163.822,
+          "confidence": 0.926,
+          "diarization_id": 0
+        },
+        {
+          "word": "again",
+          "start": 163.882,
+          "end": 164.267,
+          "confidence": 0.925,
+          "diarization_id": 0
+        },
+        {
+          "word": "for",
+          "start": 164.327,
+          "end": 164.622,
+          "confidence": 0.957,
+          "diarization_id": 0
+        },
+        {
+          "word": "the",
+          "start": 164.682,
+          "end": 164.977,
+          "confidence": 0.933,
+          "diarization_id": 0
+        },
+        {
+          "word": "opportunity",
+          "start": 165.037,
+          "end": 165.692,
+          "confidence": 0.95,
+          "diarization_id": 0
+        },
+        {
+          "word": "to",
+          "start": 165.752,
+          "end": 166.002,
+          "confidence": 0.939,
+          "diarization_id": 0
+        },
+        {
+          "word": "speak",
+          "start": 166.062,
+          "end": 166.447,
+          "confidence": 0.972,
+          "diarization_id": 0
+        },
+        {
+          "word": "tonight.",
+          "start": 166.507,
+          "end": 166.982,
+          "confidence": 0.937,
+          "diarization_id": 0
+        }
+      ],
+      "diarization_id": 0,
+      "media_ts_start": 163.082,
+      "media_ts_end": 166.982,
+      "confidence": 0.941
+    },
+    {
+      "text": "Thank you, and goodnight to everyone watching at home.",
+      "words": [
+        {
+          "word": "Thank",
+          "start": 167.979,
+          "end": 168.364,
+          "confidence": 0.937,
+          "diarization_id": 1
+        },
+        {
+          "word": "you,",
+          "start": 168.424,
+          "end": 168.719,
+          "confidence": 0.953,
+          "diarization_id": 1
+        },
+        {
+          "word": "and",
+          "start": 168.779,
+          "end": 169.074,
+          "confidence": 0.953,
+          "diarization_id": 1
+        },
+        {
+          "word": "goodnight",
+          "start": 169.134,
+          "end": 169.699,
+          "confidence": 0.937,
+          "diarization_id": 1
+        },
+        {
+          "word": "to",
+          "start": 169.759,
+          "end": 170.009,
+          "confidence": 0.967,
+          "diarization_id": 1
+        },
+        {
+          "word": "everyone",
+          "start": 170.069,
+          "end": 170.589,
+          "confidence": 0.965,
+          "diarization_id": 1
+        },
+        {
+          "word": "watching",
+          "start": 170.649,
+          "end": 171.169,
+          "confidence": 0.92,
+          "diarization_id": 1
+        },
+        {
+          "word": "at",
+          "start": 171.229,
+          "end": 171.479,
+          "confidence": 0.95,
+          "diarization_id": 1
+        },
+        {
+          "word": "home.",
+          "start": 171.539,
+          "end": 171.879,
+          "confidence": 0.935,
+          "diarization_id": 1
+        }
+      ],
+      "diarization_id": 1,
+      "media_ts_start": 167.979,
+      "media_ts_end": 171.879,
+      "confidence": 0.946
+    }
+  ]
+}

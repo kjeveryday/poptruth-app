@@ -1,0 +1,86 @@
+# ── Secrets ───────────────────────────────────────────────────────────────────
+#
+# This project uses FOUR separate credentials. Any one of them leaking is a real
+# incident: Anthropic and Serper are billed per call, Deepgram is billed per audio
+# minute, and the Twitch token can post to a live channel as the broadcaster.
+#
+# Nothing below is negotiable. If you need to share config, share .env.example.
+
+.env
+.env.*
+!.env.example
+*.env
+
+# Credential file shapes, in case a provider hands you one.
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+client_secret*.json
+service-account*.json
+.anthropic
+.netrc
+
+# Shell files people paste exports into "temporarily".
+setenv.sh
+secrets.sh
+export-keys.sh
+
+# ── Session data ──────────────────────────────────────────────────────────────
+#
+# The event log and session store contain full transcripts and verdicts about
+# named people. Retention is indefinite by design (prds/session-record.md §3.2),
+# which makes them exactly the thing not to commit.
+
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+sessions/
+recordings/
+audio/
+# Grades exported from a grading sheet (scripts/import-grades.ts copies them beside the
+# grading file): claim text and a person's notes about named people.
+*-grades.json
+
+# Measurement output can contain token counts, costs and prompt text.
+server/measurement-results.json
+server/measurement-results/
+
+# ── Build and tooling ─────────────────────────────────────────────────────────
+
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.idea/
+.vscode/
+
+# Agent worktrees and local Claude Code state
+.claude/
+
+# Loose key files dropped in the project root. Root-anchored on purpose, so source
+# files such as server/src/feed/ingest/stream-key.ts are unaffected.
+/Claude Key*
+/Cluade key*
+/*[Kk]ey
+/*[Kk]ey.txt
+/*[Kk]eys
+/*[Kk]eys.txt
+/*[Ss]ecret*
+/*[Tt]oken*
+# Publisher marks (favicons) fetched and cached by server/src/marks/. Third-party images:
+# regenerated on demand, never committed.
+server/.cache/
+
+# Design checker: its settings are shared, its cache is not
+.impeccable/hook.cache.json
+.impeccable/config.local.json

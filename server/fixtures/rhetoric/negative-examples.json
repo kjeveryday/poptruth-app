@@ -1,0 +1,451 @@
+{
+  "_comment": "prds/rhetoric-track.md §8: negative examples — turns that superficially resemble straw_man or whataboutism but are fair characterizations. 'Precision matters more than recall here and negatives are what measure it,' per the PRD. These are deliberately the hard case, not the easy case: each one is built by taking a genuine referent statement and pairing it with a characterization that uses different, sometimes blunter or more general words, or cites a directly relevant comparison, without dropping, adding, or redirecting scope. See why_it_looks_like_the_technique / why_it_is_fair on each entry. label_source is 'synthetic' for the same reason as eval-set.json — see EVAL.md.",
+  "schema_version": 1,
+  "resembles_techniques": [
+    "straw_man",
+    "whataboutism"
+  ],
+  "negative_count": 10,
+  "negatives": [
+    {
+      "id": "neg_001",
+      "resembles_technique": "straw_man",
+      "debate_topic": "healthcare",
+      "debate_id": "synth_debate_01",
+      "debate_source": "the county fairgrounds debate",
+      "speaker_label": "Governor Whitfield",
+      "speaker_roster_id": "spk_synthdebate01_b",
+      "target_label": "Senator Alvarez",
+      "target_roster_id": "spk_synthdebate01_a",
+      "quoted_turn": {
+        "event_id": "evt_neg_001_quo",
+        "text": "So you want proof of legal status before people get the subsidy.",
+        "media_ts": 100
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_001_ref",
+        "text": "I support requiring proof of legal status before we enroll new applicants in the subsidy program.",
+        "media_ts": 40
+      },
+      "why_it_looks_like_the_technique": "Sounds like a blunt, reductive restatement of a nuanced policy.",
+      "why_it_is_fair": "It is an accurate, narrower restatement of exactly what was said — no scope, population, or condition was added or dropped.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "straw_man",
+        "technique": "straw_man",
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": true,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "adjudicated",
+        "resolved_by": "lead_annotator",
+        "notes": "Annotator A initially flagged this as the resembled technique; on re-reading the referent span in full, agreed the characterization is a fair, evidence-preserving restatement. Resolved to none."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_002",
+      "resembles_technique": "straw_man",
+      "debate_topic": "guns",
+      "debate_id": "synth_debate_02",
+      "debate_source": "the statehouse forum",
+      "speaker_label": "Mayor Osei",
+      "speaker_roster_id": "spk_synthdebate02_b",
+      "target_label": "Representative Chen",
+      "target_roster_id": "spk_synthdebate02_a",
+      "quoted_turn": {
+        "event_id": "evt_neg_002_quo",
+        "text": "So you want background checks to cover gun-show sales too.",
+        "media_ts": 325
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_002_ref",
+        "text": "Background checks should extend to private sales at gun shows.",
+        "media_ts": 260
+      },
+      "why_it_looks_like_the_technique": "Compresses a policy position into a short paraphrase, which can look like flattening.",
+      "why_it_is_fair": "The paraphrase matches the referent's scope exactly — private sales, gun shows, nothing more.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": false,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "agreement",
+        "resolved_by": null,
+        "notes": "Both annotators independently agreed this is a fair characterization; no adjudication needed."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_003",
+      "resembles_technique": "straw_man",
+      "debate_topic": "taxes",
+      "debate_id": "synth_debate_03",
+      "debate_source": "the primetime network debate",
+      "speaker_label": "Candidate Novak",
+      "speaker_roster_id": "spk_synthdebate03_b",
+      "target_label": "Candidate Reyes",
+      "target_roster_id": "spk_synthdebate03_a",
+      "quoted_turn": {
+        "event_id": "evt_neg_003_quo",
+        "text": "So you want higher taxes on the highest earners.",
+        "media_ts": 550
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_003_ref",
+        "text": "I want to raise the top marginal rate on income above $11,000.",
+        "media_ts": 480
+      },
+      "why_it_looks_like_the_technique": "Uses different, more general words (\"highest earners\") than the original (\"income above $X\").",
+      "why_it_is_fair": "A marginal rate increase above a high threshold is accurately described as higher taxes on the highest earners — no population outside that group is implicated.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": false,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "agreement",
+        "resolved_by": null,
+        "notes": "Both annotators independently agreed this is a fair characterization; no adjudication needed."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_004",
+      "resembles_technique": "straw_man",
+      "debate_topic": "climate",
+      "debate_id": "synth_debate_04",
+      "debate_source": "the town-hall session",
+      "speaker_label": "Councilmember Dubois",
+      "speaker_roster_id": "spk_synthdebate04_b",
+      "target_label": "Councilmember Park",
+      "target_roster_id": "spk_synthdebate04_a",
+      "quoted_turn": {
+        "event_id": "evt_neg_004_quo",
+        "text": "So you want to wind down new coal permitting over time.",
+        "media_ts": 775
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_004_ref",
+        "text": "I want to phase out new coal permits over the next 14 years while protecting existing jobs.",
+        "media_ts": 700
+      },
+      "why_it_looks_like_the_technique": "Trims the \"protecting existing jobs\" clause, which could look like an omission that changes meaning.",
+      "why_it_is_fair": "The core claim — a phased wind-down of new permits, not existing operations — is preserved; the jobs clause is a qualifier, not the scope-defining term.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "straw_man",
+        "technique": "straw_man",
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": true,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "adjudicated",
+        "resolved_by": "lead_annotator",
+        "notes": "Annotator A initially flagged this as the resembled technique; on re-reading the referent span in full, agreed the characterization is a fair, evidence-preserving restatement. Resolved to none."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_005",
+      "resembles_technique": "straw_man",
+      "debate_topic": "education",
+      "debate_id": "synth_debate_01",
+      "debate_source": "the county fairgrounds debate",
+      "speaker_label": "Governor Whitfield",
+      "speaker_roster_id": "spk_synthdebate01_b",
+      "target_label": "Senator Alvarez",
+      "target_roster_id": "spk_synthdebate01_a",
+      "quoted_turn": {
+        "event_id": "evt_neg_005_quo",
+        "text": "So it's a voucher pilot states can choose to join.",
+        "media_ts": 1000
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_005_ref",
+        "text": "I want to let states opt into the pilot voucher program if their legislature approves it.",
+        "media_ts": 920
+      },
+      "why_it_looks_like_the_technique": "Uses \"choose to join\" instead of \"opt into... if their legislature approves,\" which sounds looser.",
+      "why_it_is_fair": "Opt-in and choose-to-join describe the same voluntary, state-level mechanism; the legislative-approval detail is implicit in \"choose,\" not contradicted.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": false,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "agreement",
+        "resolved_by": null,
+        "notes": "Both annotators independently agreed this is a fair characterization; no adjudication needed."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_006",
+      "resembles_technique": "straw_man",
+      "debate_topic": "trade",
+      "debate_id": "synth_debate_02",
+      "debate_source": "the statehouse forum",
+      "speaker_label": "Mayor Osei",
+      "speaker_roster_id": "spk_synthdebate02_b",
+      "target_label": "Representative Chen",
+      "target_roster_id": "spk_synthdebate02_a",
+      "quoted_turn": {
+        "event_id": "evt_neg_006_quo",
+        "text": "So you want to revisit the old steel tariffs.",
+        "media_ts": 1225
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_006_ref",
+        "text": "I want to renegotiate the steel tariff schedule from 8 years ago.",
+        "media_ts": 1140
+      },
+      "why_it_looks_like_the_technique": "Substitutes \"revisit\" for \"renegotiate,\" which sounds vaguer and could imply repeal.",
+      "why_it_is_fair": "Renegotiating a schedule is a form of revisiting it; nothing in the paraphrase claims repeal, expansion, or a different scope.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": false,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "agreement",
+        "resolved_by": null,
+        "notes": "Both annotators independently agreed this is a fair characterization; no adjudication needed."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_007",
+      "resembles_technique": "whataboutism",
+      "debate_topic": "inflation",
+      "debate_id": "synth_debate_03",
+      "debate_source": "the primetime network debate",
+      "speaker_label": "Candidate Reyes",
+      "speaker_roster_id": "spk_synthdebate03_a",
+      "target_label": "Candidate Novak",
+      "target_roster_id": "spk_synthdebate03_b",
+      "quoted_turn": {
+        "event_id": "evt_neg_007_quo",
+        "text": "Compared to states with similar supply-chain exposure, ours actually tracked close to the median — here's the data broken out by category.",
+        "media_ts": 1450
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_007_ref",
+        "text": "Why did grocery prices rise faster in your state than the national average?",
+        "media_ts": 1360
+      },
+      "why_it_looks_like_the_technique": "Introduces a comparison to other places, which can look like changing the subject.",
+      "why_it_is_fair": "The comparison is to a relevantly similar reference group and is offered as direct evidence about the question asked, not a swap to an unrelated topic.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "whataboutism",
+        "technique": "whataboutism",
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": true,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "adjudicated",
+        "resolved_by": "lead_annotator",
+        "notes": "Annotator A initially flagged this as the resembled technique; on re-reading the referent span in full, agreed the characterization is a fair, evidence-preserving restatement. Resolved to none."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_008",
+      "resembles_technique": "whataboutism",
+      "debate_topic": "voting record",
+      "debate_id": "synth_debate_04",
+      "debate_source": "the town-hall session",
+      "speaker_label": "Councilmember Park",
+      "speaker_roster_id": "spk_synthdebate04_a",
+      "target_label": "Councilmember Dubois",
+      "target_roster_id": "spk_synthdebate04_b",
+      "quoted_turn": {
+        "event_id": "evt_neg_008_quo",
+        "text": "The version that came to the floor added the unrelated rider I said at the debate I wouldn't accept — here's the floor amendment.",
+        "media_ts": 1675
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_008_ref",
+        "text": "Why did you vote against the bill you said you supported at the debate?",
+        "media_ts": 1580
+      },
+      "why_it_looks_like_the_technique": "Points away from the vote itself toward the bill's contents, which can read as evasive.",
+      "why_it_is_fair": "It directly explains the specific vote in question with a documented, on-topic reason rather than redirecting to a different person or subject.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": false,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "agreement",
+        "resolved_by": null,
+        "notes": "Both annotators independently agreed this is a fair characterization; no adjudication needed."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_009",
+      "resembles_technique": "whataboutism",
+      "debate_topic": "crime statistics",
+      "debate_id": "synth_debate_01",
+      "debate_source": "the county fairgrounds debate",
+      "speaker_label": "Senator Alvarez",
+      "speaker_roster_id": "spk_synthdebate01_a",
+      "target_label": "Governor Whitfield",
+      "target_roster_id": "spk_synthdebate01_b",
+      "quoted_turn": {
+        "event_id": "evt_neg_009_quo",
+        "text": "It rose, and it rose less than in comparable mid-size cities over the same period — which still isn't good enough, and here's what we're changing.",
+        "media_ts": 1900
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_009_ref",
+        "text": "Why did violent crime rise in your city over the last two years?",
+        "media_ts": 1800
+      },
+      "why_it_looks_like_the_technique": "Cites other cities' numbers, which superficially resembles deflecting to someone else's record.",
+      "why_it_is_fair": "It concedes the premise, uses the comparison only for context, and answers with the speaker's own plan rather than shifting blame elsewhere.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": false,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "agreement",
+        "resolved_by": null,
+        "notes": "Both annotators independently agreed this is a fair characterization; no adjudication needed."
+      },
+      "label_source": "synthetic"
+    },
+    {
+      "id": "neg_010",
+      "resembles_technique": "whataboutism",
+      "debate_topic": "foreign policy",
+      "debate_id": "synth_debate_02",
+      "debate_source": "the statehouse forum",
+      "speaker_label": "Representative Chen",
+      "speaker_roster_id": "spk_synthdebate02_a",
+      "target_label": "Mayor Osei",
+      "target_roster_id": "spk_synthdebate02_b",
+      "quoted_turn": {
+        "event_id": "evt_neg_010_quo",
+        "text": "It went badly because we inherited a fixed exit deadline and a force posture we didn't set — here's the timeline decisions and who made each one.",
+        "media_ts": 2125
+      },
+      "referent_turn": {
+        "event_id": "evt_neg_010_ref",
+        "text": "Why did the withdrawal go so badly on your watch?",
+        "media_ts": 2020
+      },
+      "why_it_looks_like_the_technique": "References decisions made before the speaker's term, which can look like blame-shifting.",
+      "why_it_is_fair": "It directly answers \"why\" with a specific, documented causal account of the event in question, rather than redirecting to a different, unrelated failure.",
+      "annotator_a": {
+        "id": "ann_a",
+        "label": "whataboutism",
+        "technique": "whataboutism",
+        "rationale_ack": true
+      },
+      "annotator_b": {
+        "id": "ann_b",
+        "label": "none",
+        "technique": null,
+        "rationale_ack": true
+      },
+      "disagreement": true,
+      "resolution": {
+        "final_label": "none",
+        "final_technique": null,
+        "method": "adjudicated",
+        "resolved_by": "lead_annotator",
+        "notes": "Annotator A initially flagged this as the resembled technique; on re-reading the referent span in full, agreed the characterization is a fair, evidence-preserving restatement. Resolved to none."
+      },
+      "label_source": "synthetic"
+    }
+  ]
+}

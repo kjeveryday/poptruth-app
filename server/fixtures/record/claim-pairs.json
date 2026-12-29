@@ -1,0 +1,393 @@
+[
+  {
+    "a": "Unemployment fell to three point five percent last month",
+    "b": "Unemployment fell to three point five percent last month",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Verbatim repeat. Category: exact repeat."
+  },
+  {
+    "a": "The plan will cost taxpayers $50 billion over ten years.",
+    "b": "the plan will cost taxpayers $50 billion over ten years",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Case and trailing-punctuation differ only. Category: exact repeat."
+  },
+  {
+    "a": "Crime rates dropped sharply across major cities",
+    "b": "Crime rates sharply dropped across major cities",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Word order differs but the identity key sorts words, so the key is identical. Category: exact repeat."
+  },
+  {
+    "a": "The senator voted against the infrastructure bill twice this year",
+    "b": "This year the senator twice voted against the infrastructure bill",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Category: paraphrase, reordered clause. Same content-word set after normalization."
+  },
+  {
+    "a": "Inflation has remained above four percent for six consecutive months",
+    "b": "For six consecutive months inflation remained above four percent",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Category: paraphrase, reordered clause."
+  },
+  {
+    "a": "The governor announced a new education funding initiative yesterday",
+    "b": "Yesterday the governor announced a new initiative for education funding",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Category: paraphrase."
+  },
+  {
+    "a": "Hospital wait times increased significantly during the pandemic",
+    "b": "During the pandemic hospital wait times significantly increased",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Category: paraphrase."
+  },
+  {
+    "a": "The administration says the stimulus package totals $2 trillion",
+    "b": "Critics argue the so called relief package actually costs $2 trillion",
+    "duplicate": true,
+    "reason": "shared_figure",
+    "note": "Category: shared figure, different framing. Wording overlap is low — matches on the $2 trillion figure."
+  },
+  {
+    "a": "Officials confirmed the bridge repair project will cost $450 million",
+    "b": "Local news reported the crossing overhaul carries a price tag of $450 million",
+    "duplicate": true,
+    "reason": "shared_figure",
+    "note": "Category: shared figure, near-total vocabulary change. Only the figure catches this one."
+  },
+  {
+    "a": "The campaign raised a record $120 million in the third quarter",
+    "b": "Fundraising totals hit an unprecedented $120 million between July and September",
+    "duplicate": true,
+    "reason": "shared_figure",
+    "note": "Category: shared figure, different framing."
+  },
+  {
+    "a": "Each household would receive a rebate of $1,200 under the proposal",
+    "b": "The proposed rebate check amounts to $1,200 per family",
+    "duplicate": true,
+    "reason": "shared_figure",
+    "note": "Category: shared figure. Comma-formatted figure normalizes the same on both sides."
+  },
+  {
+    "a": "Unemployment held steady at 4.1 percent last month",
+    "b": "Last month's jobless rate stayed flat at 4.1 percent",
+    "duplicate": true,
+    "reason": "shared_figure",
+    "note": "Category: shared figure (percentage, decimal). 'Unemployment'/'jobless rate' and 'held steady'/'stayed flat' are near-synonyms but wouldn't lexically overlap much on their own — the shared 4.1 percent figure is what should catch this."
+  },
+  {
+    "a": "The poverty rate fell to 11.5 percent last year",
+    "b": "Last year's poverty rate dropped to 11.5 percent",
+    "duplicate": true,
+    "reason": "word_overlap",
+    "note": "Category: shared figure AND high word overlap ('poverty', 'rate', 'percent'-boilerplate aside) — a genuine restatement."
+  },
+  {
+    "a": "The city raised the minimum wage to fifteen dollars an hour starting next year",
+    "b": "Starting next year the city will raise its minimum wage to fifteen dollars an hour",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Category: same claim paraphrased three ways (1 of 3, this pairing). See the next two entries for the other two pairings among the same three wordings."
+  },
+  {
+    "a": "The city raised the minimum wage to fifteen dollars an hour starting next year",
+    "b": "Next year, fifteen dollars an hour becomes the new minimum wage in the city",
+    "duplicate": true,
+    "note": "Category: same claim paraphrased three ways (2 of 3)."
+  },
+  {
+    "a": "Starting next year the city will raise its minimum wage to fifteen dollars an hour",
+    "b": "Next year, fifteen dollars an hour becomes the new minimum wage in the city",
+    "duplicate": true,
+    "note": "Category: same claim paraphrased three ways (3 of 3)."
+  },
+  {
+    "a": "Home sales fell 8 percent compared to last year",
+    "b": "Compared to last year, home sales fell eight percent",
+    "duplicate": true,
+    "note": "Category: paraphrase where one side spells the figure out ('eight') and the other uses a digit ('8') — extractFigures only recognizes digits, so this must be caught on word overlap alone, not the figure path."
+  },
+  {
+    "a": "The bakery closed its downtown location after fifteen years",
+    "b": "After fifteen years, the downtown bakery has closed",
+    "duplicate": true,
+    "note": "Category: paraphrase, non-political domain (dedup is not legislative-claim-specific)."
+  },
+  {
+    "a": "The wildfire season started in April 2024, officials said",
+    "b": "Officials said the 2024 wildfire season began in April",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Category: paraphrase carrying a year figure that must match for this to be a duplicate (contrast with the April 2023 vs April 2024 pair below, same wording but a different year)."
+  },
+  {
+    "a": "The mayor claims downtown parking fees increased significantly after last year vote",
+    "b": "The senator claims unemployment fell significantly last quarter across every state",
+    "duplicate": false,
+    "note": "Category: different claims that share vocabulary (parking vs. unemployment), correctly NOT matched."
+  },
+  {
+    "a": "Local schools reported a significant drop in test scores this spring",
+    "b": "The airline reported a significant drop in on time arrivals this spring",
+    "duplicate": false,
+    "note": "Category: different claims sharing reporting-verb boilerplate ('reported a significant drop ... this spring'). School test scores and airline punctuality are unrelated; ground truth is NOT duplicate even though the original ported algorithm collided on this pair (0.556 overlap) — that collision is the defect this fixture documents, not the correct answer."
+  },
+  {
+    "a": "The committee released their annual report about clean water access",
+    "b": "The committee released their annual report about broadband access",
+    "duplicate": false,
+    "note": "Category: different claims sharing institutional-report boilerplate. Clean water access and broadband access are different subjects."
+  },
+  {
+    "a": "Farmers across the region are struggling with rising fertilizer costs",
+    "b": "Teachers across the region are struggling with rising housing costs",
+    "duplicate": false,
+    "note": "Category: different claims about different people and different costs, same sentence template. KNOWN REMAINING FAILURE MODE — 'struggling', 'rising', 'costs' are not on the boilerplate list (they appear in only this one fixture pair, below this file's stated inclusion bar of 2+ pairs), so the new algorithm still collides on this one. See DEDUP-TUNING.md."
+  },
+  {
+    "a": "The president signed an executive order on immigration enforcement",
+    "b": "The governor signed an executive order on election security",
+    "duplicate": false,
+    "note": "Category: different officials, different subjects, same 'signed an executive order on' template. KNOWN REMAINING FAILURE MODE, same reasoning as the farmers/teachers pair above — see DEDUP-TUNING.md."
+  },
+  {
+    "a": "The border wall construction has cost taxpayers billions of dollars",
+    "b": "Border patrol staffing levels have increased over the past decade",
+    "duplicate": false,
+    "note": "Category: adversarial near-miss. Both claims are about border policy and share 'border', but overlap is low — correctly not matched."
+  },
+  {
+    "a": "Violent crime in the capital dropped for the third straight year",
+    "b": "Property crime in the capital rose for the third straight year",
+    "duplicate": false,
+    "note": "Category: opposite polarity with shared vocabulary. 'dropped'/'rose' (direction discriminator) and 'violent'/'property' (crime-type discriminator) both fire — either alone would be enough."
+  },
+  {
+    "a": "The company laid off two thousand workers at its main plant",
+    "b": "The company hired two thousand workers at its new plant",
+    "duplicate": false,
+    "note": "Category: opposite polarity with shared vocabulary — 'hired'/'laid' discriminator conflict."
+  },
+  {
+    "a": "The weather service issued a flood warning for coastal counties",
+    "b": "The central bank raised interest rates by a quarter point",
+    "duplicate": false,
+    "note": "Category: unrelated claims, zero word overlap."
+  },
+  {
+    "a": "Voter turnout in the primary was the lowest in a decade",
+    "b": "The museum opened a new exhibit on ancient pottery",
+    "duplicate": false,
+    "note": "Category: unrelated claims, zero word overlap."
+  },
+  {
+    "a": "The library extended its weekend hours starting this month",
+    "b": "Scientists discovered a new species of deep sea coral",
+    "duplicate": false,
+    "note": "Category: unrelated claims, zero word overlap."
+  },
+  {
+    "a": "A new bridge will connect the two neighborhoods by summer",
+    "b": "The orchestra announced its lineup for next season",
+    "duplicate": false,
+    "note": "Category: unrelated claims, zero word overlap."
+  },
+  {
+    "a": "The deficit is projected to reach $1.8 trillion next fiscal year",
+    "b": "Next fiscal year the deficit is projected to hit $1.8 trillion",
+    "duplicate": true,
+    "reason": "word_overlap",
+    "note": "Category: near-duplicate with a shared figure AND high word overlap — word_overlap fires first since it is checked before shared_figure, even though both conditions independently hold."
+  },
+  {
+    "a": "The city budget shortfall grew to $12 million this year",
+    "b": "The city budget shortfall grew to $18 million this year",
+    "duplicate": false,
+    "note": "Category: same topic, different figures. CORRECTED LABEL — $12M and $18M are genuinely different amounts. The ORIGINAL ported algorithm collapsed both to the same normalized key because '12' and '18' are under the 4-character filter, producing a false exact_key match; that was a defect (see dedup.ts fix #2 / QUIRK note in DEDUP-TUNING.md), not the correct answer."
+  },
+  {
+    "a": "The plant produces 500 million gallons of water daily",
+    "b": "The company reported $500 million in quarterly profit",
+    "duplicate": false,
+    "note": "Category: same bare number, different unit/context (water volume vs. profit, one has a $ the other doesn't). No shared figure, low word overlap — correctly not matched."
+  },
+  {
+    "a": "The senate passed a bipartisan bill funding rural broadband expansion",
+    "b": "The house rejected a bipartisan bill funding rural hospital expansion",
+    "duplicate": false,
+    "note": "Category: THE canonical false positive this revisit targets. Different chambers (senate/house), opposite outcomes (passed/rejected), different subjects (broadband/hospital) — three independent discriminator-group conflicts, any one of which should veto the match despite dense shared bill-description boilerplate."
+  },
+  {
+    "a": "New polling shows the incumbent leading by six points statewide",
+    "b": "New polling shows the challenger trailing by six points statewide",
+    "duplicate": false,
+    "note": "Category: opposite polarity ('incumbent'/'challenger' and 'leading'/'trailing' both fire as discriminators). Describes the same poll from two angles but is not literally the same claim."
+  },
+  {
+    "a": "GDP GREW BY 3.2% IN THE SECOND QUARTER!!",
+    "b": "gdp grew by 3.2% in the second quarter",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Category: case/punctuation only, with a percentage figure carried through unchanged."
+  },
+  {
+    "a": "The senator introduced a bill banning plastic straws statewide",
+    "b": "The senator introduced a bill requiring background checks for ammunition purchases",
+    "duplicate": false,
+    "note": "Category: different policies, same 'the senator introduced a bill' template — unrelated subjects, correctly not matched once 'bill'/'introduced' are treated as boilerplate."
+  },
+  {
+    "a": "Home prices in the metro area jumped twelve percent year over year",
+    "b": "Rental prices in the metro area fell four percent year over year",
+    "duplicate": false,
+    "note": "Category: opposite polarity ('jumped'/'fell' direction discriminator) plus different figures (twelve vs four percent, spelled out so not caught by the figure extractor) and different subject (home vs rental prices)."
+  },
+  {
+    "a": "The county spent $2.3 million repaving rural roads last winter",
+    "b": "The nonprofit raised $410,000 for coastal wildlife conservation this spring",
+    "duplicate": false,
+    "note": "Category: different currency figures, near-zero word overlap — a clean true negative even though both claims mention money."
+  },
+  {
+    "a": "The clinic treated $80 worth of supplies per patient visit",
+    "b": "The clinic treated $95 worth of supplies per patient visit",
+    "duplicate": false,
+    "note": "Category: same topic, different figures (sub-4-digit amounts). CORRECTED LABEL — see the $12M/$18M note above; both figures previously vanished under the 4-character filter and collapsed to the same exact key. $80 and $95 are genuinely different amounts."
+  },
+  {
+    "a": "The state collected $4.2 billion in tax revenue last fiscal year",
+    "b": "The state collected $6.7 billion in tax revenue last fiscal year",
+    "duplicate": false,
+    "note": "Category: same topic, different figures."
+  },
+  {
+    "a": "Unemployment claims rose to 230,000 last week",
+    "b": "Unemployment claims rose to 215,000 last week",
+    "duplicate": false,
+    "note": "Category: same topic, same direction, same week — the ONLY thing that differs is the figure. No discriminator-group conflict applies here (both say 'rose'), so this leans entirely on the figure-conflict veto: same near-identical content, disjoint figures."
+  },
+  {
+    "a": "The bridge renovation is expected to cost $75 million",
+    "b": "The film's opening weekend grossed $75 million",
+    "duplicate": false,
+    "note": "Category: same figure, different topic. Shares '$75 million' but nothing else meaningful — content overlap should stay low enough that the shared figure alone doesn't force a match."
+  },
+  {
+    "a": "Roughly 2 million people attended the festival this year",
+    "b": "The county's population grew to 2 million this year",
+    "duplicate": false,
+    "note": "Category: same figures, different topic (bare number, no currency marker). KNOWN REMAINING FAILURE MODE — both sides normalize to the same bare figure '2million' with no $ to distinguish them, and the shared_figure path has no content-similarity gate the way the word_overlap path does. See DEDUP-TUNING.md."
+  },
+  {
+    "a": "The union supported the new labor contract by a wide margin",
+    "b": "The union opposed the new labor contract by a wide margin",
+    "duplicate": false,
+    "note": "Category: opposite polarity with shared vocabulary — 'supported'/'opposed' discriminator conflict, otherwise near-identical wording."
+  },
+  {
+    "a": "Retail sales increased two percent in the fourth quarter",
+    "b": "Retail sales decreased two percent in the fourth quarter",
+    "duplicate": false,
+    "note": "Category: opposite polarity, SAME magnitude (two percent) — the direction discriminator ('increased'/'decreased') is the only thing separating these, which is exactly the case a naive figure-match would get wrong."
+  },
+  {
+    "a": "The senator's healthcare bill passed committee by a single vote",
+    "b": "The senator's tax bill passed committee by a single vote",
+    "duplicate": false,
+    "note": "Category: adversarial near-miss, same template different subject (healthcare vs. tax), same outcome so no outcome-discriminator conflict — relies on 'healthcare'/'tax' being different content words."
+  },
+  {
+    "a": "Election officials reported record turnout in the coastal counties",
+    "b": "Election officials reported record turnout in the mountain counties",
+    "duplicate": false,
+    "note": "Category: adversarial near-miss, single differing content word ('coastal' vs. 'mountain'). KNOWN HARD CASE — a lexical matcher has essentially no signal to work with here beyond that one word; see DEDUP-TUNING.md's honest limitations section."
+  },
+  {
+    "a": "The zoo's new panda exhibit opens to the public next weekend",
+    "b": "The museum's new dinosaur exhibit opens to the public next weekend",
+    "duplicate": false,
+    "note": "Category: adversarial near-miss, same template different subject (panda vs. dinosaur exhibit, zoo vs. museum)."
+  },
+  {
+    "a": "The hardware store closed its downtown location after fifteen years",
+    "b": "The bakery closed its downtown location after fifteen years",
+    "duplicate": false,
+    "note": "Category: adversarial near-miss, same template different business."
+  },
+  {
+    "a": "The county closed two rural hospitals due to budget cuts",
+    "b": "The county closed two rural schools due to budget cuts",
+    "duplicate": false,
+    "note": "Category: adversarial near-miss, same template different institution type."
+  },
+  {
+    "a": "The house passed a resolution condemning the attack",
+    "b": "The senate rejected a resolution condemning the attack",
+    "duplicate": false,
+    "note": "Category: double discriminator conflict — chamber (house/senate) AND outcome (passed/rejected) both differ."
+  },
+  {
+    "a": "The incumbent won reelection by a narrow margin",
+    "b": "The incumbent lost reelection by a narrow margin",
+    "duplicate": false,
+    "note": "Category: opposite polarity — 'won'/'lost' election-outcome discriminator, otherwise identical wording."
+  },
+  {
+    "a": "Consumer confidence ticked up in the latest survey",
+    "b": "Consumer confidence ticked down in the latest survey",
+    "duplicate": false,
+    "note": "Category: opposite polarity — 'up'/'down' discriminator. Deliberately short/common words to test whether the discriminator veto still fires when the differing term is a single short function-adjacent word."
+  },
+  {
+    "a": "The wildfire season started in April 2023",
+    "b": "The wildfire season started in April 2024",
+    "duplicate": false,
+    "note": "Category: different years, otherwise identical wording. Exercises the year branch of extractFigures() plus the figure-conflict veto (content near-identical, figures disjoint, no shared figure)."
+  },
+  {
+    "a": "The mayor proposed cutting the police budget by ten percent",
+    "b": "Cutting the police budget by ten percent was the mayor's proposal",
+    "duplicate": true,
+    "note": "Category: paraphrase, clause reorder."
+  },
+  {
+    "a": "Turnout was 42 percent among registered voters",
+    "b": "Among registered voters, turnout reached 42 percent",
+    "duplicate": true,
+    "reason": "word_overlap",
+    "note": "Category: paraphrase with a shared percentage figure."
+  },
+  {
+    "a": "Two hikers were rescued from the mountain trail after a storm",
+    "b": "After a storm, two hikers were rescued from the mountain trail",
+    "duplicate": true,
+    "reason": "exact_key",
+    "note": "Category: paraphrase, clause reorder, non-political domain."
+  },
+  {
+    "a": "The city increased property taxes by 3 percent",
+    "b": "The city decreased property taxes by 3 percent",
+    "duplicate": false,
+    "note": "Category: opposite polarity, same magnitude (3 percent) — 'increased'/'decreased' direction discriminator is the only thing separating these."
+  },
+  {
+    "a": "The survey found 62 percent support for the measure",
+    "b": "The company reported 62 percent revenue growth",
+    "duplicate": false,
+    "note": "Category: same figure (62 percent), different topic (public opinion vs. corporate earnings). KNOWN REMAINING FAILURE MODE candidate — see DEDUP-TUNING.md for whether the shared_figure path's lack of a content-similarity gate lets this slip through."
+  },
+  {
+    "a": "The airport unveiled a new international terminal",
+    "b": "The state fair announced record attendance this year",
+    "duplicate": false,
+    "note": "Category: unrelated claims, zero word overlap."
+  }
+]

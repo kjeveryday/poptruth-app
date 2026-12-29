@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PopTruth controls</title>
+<link rel="stylesheet" href="control.css">
+</head>
+<body>
+
+<!-- Operator page. Plain HTML/CSS/JS, no build step, no dependencies. Nothing on the
+     broadcast depends on this page being open — closing it changes nothing on air. -->
+
+<header class="top">
+  <div class="top-id">
+    <h1>PopTruth <span>controls</span></h1>
+    <div class="meta">
+      session <code id="sessionId">…</code> · overlay <code id="overlayUrl">…</code> ·
+      media time <code id="mediaTs">0:00</code>
+    </div>
+  </div>
+  <!-- Lives in the header, whose height does not change, so it appearing never moves the
+       eject buttons under the cursor. -->
+  <div class="undo" id="undoBar" hidden>
+    <span id="undoLabel"></span>
+    <button class="btn" data-act="undo" type="button">Undo <kbd>Z</kbd> <span id="undoLeft"></span></button>
+  </div>
+  <div class="conn" id="conn" data-state="connecting" role="status">
+    <i class="conn-dot"></i><span id="connText">Connecting…</span>
+  </div>
+</header>
+
+<section class="eject" aria-label="Pull from screen">
+  <button class="btn btn-pull btn-xl" data-act="pull-newest" type="button">
+    Pull newest <kbd>X</kbd>
+    <small>first item below: the hold, then queued, then on screen</small>
+  </button>
+  <button class="btn btn-pull btn-xl" data-act="pull-all" type="button">
+    Pull all <kbd>Shift</kbd><kbd>X</kbd>
+    <small>everything on screen, queued and in the hold</small>
+  </button>
+  <button class="btn btn-pin btn-xl" data-act="pin-newest" type="button">
+    Pin newest <kbd>P</kbd>
+    <small>keep the newest card on screen up while you talk (press again to release)</small>
+  </button>
+</section>
+
+<!-- Health, always visible, below the eject buttons so a chip changing never moves them.
+     Quiet when fine; amber or red when the operator should look. Filled by control.js. -->
+<section class="health" id="health" aria-label="Health" aria-live="off">
+  <div class="chip" id="hAir" data-level="ok" hidden></div>
+  <div class="chip" id="hLabels" data-level="ok" hidden></div>
+  <div class="chip" id="hTokens" data-level="ok" hidden></div>
+  <div id="hSources" class="chips-inline"></div>
+</section>
+
+<main class="grid">
+  <div class="col col-items">
+
+    <section aria-labelledby="h-hold">
+      <h2 id="h-hold">In the hold <em>goes on to air by itself when the timer ends — pull to stop it</em></h2>
+      <div class="list" id="heldList"></div>
+      <p class="empty" id="heldEmpty">Nothing waiting.</p>
+    </section>
+
+    <section aria-labelledby="h-queued">
+      <h2 id="h-queued">Queued <em>cleared, waiting for the delayed video to reach it — pull now and the audience never sees it</em></h2>
+      <div class="list" id="queuedList"></div>
+      <p class="empty" id="queuedEmpty">Nothing queued.</p>
+    </section>
+
+    <section aria-labelledby="h-screen">
+      <h2 id="h-screen">On screen now</h2>
+      <div class="list" id="screenList"></div>
+      <p class="empty" id="screenEmpty">Nothing on screen.</p>
+    </section>
+
+    <section aria-labelledby="h-pulled">
+      <h2 id="h-pulled">Pulled <em>add a reason if you like — it is optional and can wait</em></h2>
+      <div class="list" id="pulledList"></div>
+      <p class="empty" id="pulledEmpty">Nothing pulled yet.</p>
+    </section>
+
+    <details class="recent" id="recentBox">
+      <summary>Aired earlier, now off screen <span id="recentCount"></span></summary>
+      <p class="hint">Still pullable (this removes it from the scoreboard) and still correctable.</p>
+      <div class="list" id="recentList"></div>
+    </details>
+  </div>
+
+  <div class="col col-side">
+
+    <section aria-labelledby="h-tracks">
+      <h2 id="h-tracks">Tracks</h2>
+      <div class="tracks" id="trackList"></div>
+      <div class="row">
+        <button class="btn btn-kill" data-act="kill-all" type="button">Kill all <kbd>Shift</kbd><kbd>K</kbd></button>
+        <button class="btn" data-act="revive-all" type="button">Revive all <kbd>Shift</kbd><kbd>R</kbd></button>
+      </div>
+      <p class="hint">Killing clears that track off screen. Undo brings the track back, not the cards it cleared.</p>
+    </section>
+
+    <!-- Shown when the control server serves the Sources page. The eject button for a source:
+         blocks a domain for the rest of this session only, and records it. -->
+    <section aria-labelledby="h-block" id="blockBox" hidden>
+      <h2 id="h-block">Block a source now <em>for the rest of this session</em></h2>
+      <form id="blockForm" class="block-form" autocomplete="off">
+        <input id="blockDomain" type="text" spellcheck="false" placeholder="example.com, or paste a link" aria-label="Domain to block">
+        <input id="blockNote" type="text" maxlength="200" placeholder="why (optional)" aria-label="Why (optional)">
+        <button class="btn btn-block" type="submit">Block now</button>
+      </form>
+      <p class="hint">Takes effect on the next search, for every claim. Sources already on a card stay on it — pull the card if it matters. The blocklist file is not changed: <a href="/sources/" target="_blank" rel="noopener">confirm or discard it on the Sources page</a> after the show.</p>
+      <ul class="blocked" id="blockList"></ul>
+    </section>
+
+    <section aria-labelledby="h-scene">
+      <h2 id="h-scene">Scene</h2>
+      <div class="row" id="sceneList">
+        <button class="btn btn-chip" data-act="scene" data-scene="starting" aria-pressed="false" type="button">Starting soon</button>
+        <button class="btn btn-chip" data-act="scene" data-scene="live" aria-pressed="true" type="button">Live</button>
+        <button class="btn btn-chip" data-act="scene" data-scene="brb" aria-pressed="false" type="button">Be right back</button>
+        <button class="btn btn-chip" data-act="scene" data-scene="recap" aria-pressed="false" type="button">Recap</button>
+      </div>
+      <p class="hint">A slate covers the stream. Checking carries on and everything is recorded, but cards that come due while a slate is up are not shown. The recap comes up by itself when the session ends.</p>
+    </section>
+
+    <section aria-labelledby="h-speakers">
+      <h2 id="h-speakers">Who is who</h2>
+      <div class="alert" id="labelsAlert" hidden role="alert">
+        <span id="labelsAlertText"></span>
+        <button class="btn" data-act="confirm-labels" type="button">Names are right</button>
+      </div>
+      <p class="hint">Speakers are matched to the roster by who talked first, then corrected from what they say (their own name, or the moderator introducing or naming them). A name marked <em>matched by order only</em> has nothing yet to back it up, so that voice's cards air with no name. Confirm the name, or put the voice on the right person, and the cards on screen are relabelled; nothing waits for you.</p>
+      <div class="voices" id="voiceList"></div>
+      <div class="swaps" id="swapList"></div>
+      <p class="empty" id="voiceEmpty">No one has spoken yet.</p>
+    </section>
+
+    <section aria-labelledby="h-correct">
+      <h2 id="h-correct">Issue a correction</h2>
+      <form id="correctForm" autocomplete="off">
+        <label for="corrTarget">Verdict to correct</label>
+        <select id="corrTarget" required></select>
+        <p class="hint" id="corrCurrent"></p>
+
+        <fieldset>
+          <legend>It should read</legend>
+          <div class="verdict-choice" id="corrVerdicts"></div>
+        </fieldset>
+
+        <label for="corrWhy">Why (one line, shown on the card)</label>
+        <input id="corrWhy" type="text" maxlength="300" placeholder="e.g. The CBO table was misread; the figure is 3.1%">
+
+        <label for="corrSrc0">Source link (at least one)</label>
+        <div id="corrSources">
+          <input class="corr-src" id="corrSrc0" type="url" inputmode="url" placeholder="https://…">
+        </div>
+        <button class="btn btn-quiet" type="button" data-act="add-source">+ another source</button>
+
+        <p class="form-error" id="corrError" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Send correction</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="keys">
+  <strong>Keys</strong>
+  <span><kbd>X</kbd> pull newest (top of the lists)</span>
+  <span><kbd>Shift</kbd><kbd>X</kbd> pull all</span>
+  <span><kbd>P</kbd> pin / release newest on screen</span>
+  <span><kbd>1</kbd>–<kbd>9</kbd> pull that numbered item (hold, queued, on screen)</span>
+  <span><kbd>Z</kbd> undo pin / kill</span>
+  <span><kbd>Shift</kbd><kbd>K</kbd> kill all</span>
+  <span><kbd>Shift</kbd><kbd>R</kbd> revive all</span>
+  <span><kbd>Esc</kbd> leave a text field</span>
+  <span class="keys-note">Pulling never asks first. Keys are off while you are typing in a box.</span>
+  <button class="btn btn-quiet btn-reset" id="resetBtn" data-act="reset" type="button">Reset session</button>
+</footer>
+
+<script src="control.js"></script>
+</body>
+</html>

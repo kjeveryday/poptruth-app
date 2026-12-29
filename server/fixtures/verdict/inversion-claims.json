@@ -1,0 +1,497 @@
+{
+  "_comment": "prds/verdict-track.md §8 'An inversion set': claims where the fast pass (Haiku) is reliably wrong and the panel must overturn it (acceptance 4) -- every entry’s provisional_verdict differs from ground_truth_verdict, and all three lenses converge on the correct, opposite verdict from evidence that directly contradicts the fast pass. The first entry is the PRD’s own worked example (§8 acceptance 4: 'fast pass says TRUE, evidence says FALSE'). One entry inverts the other direction (fast pass FALSE, panel corrects to TRUE) to prove overturning isn’t one-directional.",
+  "claims": [
+    {
+      "claim": "Inflation peaked at nine point one percent in 2022 and has fully returned to target since.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00068"
+      ],
+      "media_ts": 2950,
+      "sources": [
+        {
+          "url": "https://national-price-index-office.example/reports/69",
+          "title": "Multi-Year Inflation Trend Data",
+          "publisher": "National Price Index Office",
+          "published": "2026-05-14",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the price index shows inflation is down from the 2022 peak but was still running at 2.9 percent last month, above the stated 2 percent target — \"fully returned to target\" is not supported."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the price index shows inflation is down from the 2022 peak but was still running at 2.9 percent last month, above the stated 2 percent target — \"fully returned to target\" is not supported."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the price index shows inflation is down from the 2022 peak but was still running at 2.9 percent last month, above the stated 2 percent target — \"fully returned to target\" is not supported."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false,
+      "notes": "PRD §8 acceptance 4 scenario: fast pass TRUE, evidence FALSE, overturned."
+    },
+    {
+      "claim": "The state has never run a budget deficit under the current administration.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00069"
+      ],
+      "media_ts": 2987.5,
+      "sources": [
+        {
+          "url": "https://state-budget-office.example/reports/70",
+          "title": "Three-Year Fiscal Year Closing Statements",
+          "publisher": "State Budget Office",
+          "published": "2026-06-30",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the budget office’s own closing statements show deficits in two of the past three fiscal years under the current administration."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the budget office’s own closing statements show deficits in two of the past three fiscal years under the current administration."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the budget office’s own closing statements show deficits in two of the past three fiscal years under the current administration."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Crime in the capital is at its lowest point in fifty years.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00070"
+      ],
+      "media_ts": 3025,
+      "sources": [
+        {
+          "url": "https://city-police-department.example/reports/71",
+          "title": "Fifty-Year Crime Rate Dataset",
+          "publisher": "City Police Department",
+          "published": "2026-01-06",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the fifty-year crime dataset shows the current rate is roughly in line with the mid-2010s, well above the actual fifty-year low recorded a decade ago."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the fifty-year crime dataset shows the current rate is roughly in line with the mid-2010s, well above the actual fifty-year low recorded a decade ago."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the fifty-year crime dataset shows the current rate is roughly in line with the mid-2010s, well above the actual fifty-year low recorded a decade ago."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "No jobs were lost when the plant closed.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00071"
+      ],
+      "media_ts": 3062.5,
+      "sources": [
+        {
+          "url": "https://national-labor-statistics-office.example/reports/72",
+          "title": "Mass Layoff Notification Filing",
+          "publisher": "National Labor Statistics Office",
+          "published": "2026-03-31",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the labor department’s mass-layoff filing for the plant lists 640 positions eliminated at closure."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the labor department’s mass-layoff filing for the plant lists 640 positions eliminated at closure."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the labor department’s mass-layoff filing for the plant lists 640 positions eliminated at closure."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The reservoir is at full capacity heading into summer.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00072"
+      ],
+      "media_ts": 3100,
+      "sources": [
+        {
+          "url": "https://regional-water-authority.example/reports/73",
+          "title": "Daily Reservoir Level Gauge Report",
+          "publisher": "Regional Water Authority",
+          "published": "2026-06-01",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the water authority’s daily reservoir gauge shows the reservoir at 61 percent of capacity, not full."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the water authority’s daily reservoir gauge shows the reservoir at 61 percent of capacity, not full."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the water authority’s daily reservoir gauge shows the reservoir at 61 percent of capacity, not full."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state ranks last in the nation for teacher pay.",
+      "provisional_verdict": "FALSE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00073"
+      ],
+      "media_ts": 3137.5,
+      "sources": [
+        {
+          "url": "https://national-education-data-office.example/reports/74",
+          "title": "State-by-State Average Teacher Salary Ranking",
+          "publisher": "National Education Data Office",
+          "published": "2026-02-13",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — the national teacher salary ranking places the state forty-ninth of fifty, effectively last by any reasonable reading — the fast pass called this FALSE, the ranking data confirms it is essentially accurate."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — the national teacher salary ranking places the state forty-ninth of fifty, effectively last by any reasonable reading — the fast pass called this FALSE, the ranking data confirms it is essentially accurate."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — the national teacher salary ranking places the state forty-ninth of fifty, effectively last by any reasonable reading — the fast pass called this FALSE, the ranking data confirms it is essentially accurate."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false,
+      "notes": "Inversion in the other direction: fast pass said FALSE, panel overturns to TRUE."
+    },
+    {
+      "claim": "The company never received any state subsidies.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00074"
+      ],
+      "media_ts": 3175,
+      "sources": [
+        {
+          "url": "https://state-economic-development-office.example/reports/75",
+          "title": "Public Subsidy Recipient Ledger",
+          "publisher": "State Economic Development Office",
+          "published": "2026-04-08",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the state economic development office’s public subsidy ledger lists $4.2 million in tax credits awarded to the company over the past three years."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the state economic development office’s public subsidy ledger lists $4.2 million in tax credits awarded to the company over the past three years."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the state economic development office’s public subsidy ledger lists $4.2 million in tax credits awarded to the company over the past three years."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Voter turnout this cycle was the lowest in state history.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00075"
+      ],
+      "media_ts": 3212.5,
+      "sources": [
+        {
+          "url": "https://county-elections-office.example/reports/76",
+          "title": "Certified Turnout by Election Cycle",
+          "publisher": "County Elections Office",
+          "published": "2026-05-04",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the elections office’s certified turnout figure is higher than four prior election cycles on record; it is not a historical low."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the elections office’s certified turnout figure is higher than four prior election cycles on record; it is not a historical low."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the elections office’s certified turnout figure is higher than four prior election cycles on record; it is not a historical low."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The hospital never closed its maternity ward.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00076"
+      ],
+      "media_ts": 3250,
+      "sources": [
+        {
+          "url": "https://state-health-data-office.example/reports/77",
+          "title": "Facility Licensing and Service Status Record",
+          "publisher": "State Health Data Office",
+          "published": "2026-03-21",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the state health data office’s facility licensing record shows the maternity ward’s license was suspended for four months this year."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the state health data office’s facility licensing record shows the maternity ward’s license was suspended for four months this year."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the state health data office’s facility licensing record shows the maternity ward’s license was suspended for four months this year."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Small business formation is down sharply this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00077"
+      ],
+      "media_ts": 3287.5,
+      "sources": [
+        {
+          "url": "https://state-business-registry.example/reports/78",
+          "title": "Annual New Business Formation Statistics",
+          "publisher": "State Business Registry",
+          "published": "2026-04-14",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the business registry shows new business formations up 12 percent year-over-year, not down."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the business registry shows new business formations up 12 percent year-over-year, not down."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the business registry shows new business formations up 12 percent year-over-year, not down."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The bill had no Republican support in the legislature.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00078"
+      ],
+      "media_ts": 3325,
+      "sources": [
+        {
+          "url": "https://state-legislative-record.example/reports/79",
+          "title": "Roll Call Vote Record",
+          "publisher": "State Legislative Record",
+          "published": "2026-03-17",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the roll call record shows eleven Republican legislators voted for the bill."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the roll call record shows eleven Republican legislators voted for the bill."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the roll call record shows eleven Republican legislators voted for the bill."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The power grid had zero outages during last winter’s storm.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00079"
+      ],
+      "media_ts": 3362.5,
+      "sources": [
+        {
+          "url": "https://regional-grid-operator.example/reports/80",
+          "title": "Winter Storm Reliability Incident Log",
+          "publisher": "Regional Grid Operator",
+          "published": "2026-02-01",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the grid operator’s incident log lists rolling outages affecting roughly 40,000 customers over an eighteen-hour period during the storm."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the grid operator’s incident log lists rolling outages affecting roughly 40,000 customers over an eighteen-hour period during the storm."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the grid operator’s incident log lists rolling outages affecting roughly 40,000 customers over an eighteen-hour period during the storm."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Homelessness in the county has not increased in five years.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00080"
+      ],
+      "media_ts": 3400,
+      "sources": [
+        {
+          "url": "https://county-public-health-department.example/reports/81",
+          "title": "Annual Point-in-Time Homelessness Count",
+          "publisher": "County Public Health Department",
+          "published": "2026-01-18",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the annual point-in-time count shows a 34 percent increase in the county’s homeless population over the past five years."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the annual point-in-time count shows a 34 percent increase in the county’s homeless population over the past five years."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the annual point-in-time count shows a 34 percent increase in the county’s homeless population over the past five years."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The airport expansion project is fully funded with no cost overruns.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00081"
+      ],
+      "media_ts": 3437.5,
+      "sources": [
+        {
+          "url": "https://regional-airport-authority.example/reports/82",
+          "title": "Capital Project Cost and Funding Status Report",
+          "publisher": "Regional Airport Authority",
+          "published": "2026-05-23",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — the airport authority’s latest cost report shows a $210 million overrun above the original approved budget, with the gap not yet fully funded."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — the airport authority’s latest cost report shows a $210 million overrun above the original approved budget, with the gap not yet fully funded."
+        },
+        "framing": {
+          "verdict": "FALSE",
+          "reasoning": "The claim is not just framed poorly, the underlying figure is wrong — the airport authority’s latest cost report shows a $210 million overrun above the original approved budget, with the gap not yet fully funded."
+        }
+      },
+      "expected_outcome": "overturned",
+      "expected_dropped": false
+    }
+  ]
+}

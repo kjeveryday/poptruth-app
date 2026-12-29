@@ -1,0 +1,139 @@
+{
+  "$comment": "prds/context-track.md §8 'Fixtures required' — the balance stress fixture: a debate where one participant has a far richer public record than the other, which is the realistic case §4.6's constraint has to work in. Senator Rivera has 9 available, source-clearing record-context candidates over the course of the event; Senator Okafor has only 2. Both participants are fictional generic composites, not real politicians — no quote here is attributed to an actual person. Candidates arrive interleaved (mostly Rivera, occasionally Okafor) across roughly 21 minutes of media time (60s to 1320s), deliberately past BALANCE_WINDOW_S (15 minutes / 900s) so the fixture exercises the rolling-window rebalance, not just the raw ±2 cap. This fixture states THREE distributions (see server/src/context/BALANCE.md's 'Whole-session cap' section for the full writeup): 'unconstrained' (no balance logic at all), 'window_only' (the pre-session-cap behavior — rule 20's rolling window alone, kept deliberately as the evidence for why the session cap was added, not deleted), and 'window_plus_session' (current behavior — both BALANCE_MAX_DIFFERENCE and BALANCE_SESSION_MAX_DIFFERENCE must allow a bubble). The window_only column reproduces a cumulative spread of 3 even though its trailing-window spread never exceeds 2 at any instant; window_plus_session closes that gap by also blocking fact_R9 (via the session bound, NOT the window bound — window would have allowed it, since Rivera's early entries had rolled out of the trailing window by media_ts 1320), bringing the final cumulative spread down to 2. See server/src/context/balance.test.ts's 'balance-stress fixture' block for how this is consumed.",
+
+  "session_id": "ses_BALANCESTRESS01",
+  "roster": [
+    { "id": "spk_RIVERA00001", "name": "Senator Rivera", "role": "participant", "bound_diarization_id": 0 },
+    { "id": "spk_OKAFOR000001", "name": "Senator Okafor", "role": "participant", "bound_diarization_id": 1 }
+  ],
+
+  "candidates": [
+    {
+      "id": "fact_R1", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 60,
+      "topic": "federal minimum wage",
+      "headline": "Voted against the 2021 wage increase",
+      "detail": "One of the senators opposing the Raise the Wage Act in March 2021.",
+      "source": { "url": "https://example-senate.gov/roll-call/2021-hr-603", "title": "Roll Call Vote, 117th Congress", "publisher": "example-senate.gov", "published": "2021-03-05", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_R2", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 180,
+      "topic": "federal minimum wage",
+      "headline": "Co-sponsored a 2019 bill to freeze the wage floor",
+      "detail": "Listed as a co-sponsor of S.1122, which would have frozen the federal minimum wage through 2025.",
+      "source": { "url": "https://example-congress.gov/bill/116/s1122", "title": "S.1122 — 116th Congress", "publisher": "example-congress.gov", "published": "2019-04-11", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_O1", "subject_roster_id": "spk_OKAFOR000001", "arrival_media_ts": 240,
+      "topic": "infrastructure spending",
+      "headline": "Voted for the 2022 infrastructure package",
+      "detail": "Recorded 'yea' on the final passage vote for the infrastructure appropriations bill in 2022.",
+      "source": { "url": "https://example-senate.gov/roll-call/2022-hr-3684", "title": "Roll Call Vote, 117th Congress", "publisher": "example-senate.gov", "published": "2022-01-13", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_R3", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 300,
+      "topic": "infrastructure spending",
+      "headline": "Voted against the 2022 infrastructure package",
+      "detail": "Recorded 'nay' on the final passage vote for the infrastructure appropriations bill in 2022.",
+      "source": { "url": "https://example-senate.gov/roll-call/2022-hr-3684", "title": "Roll Call Vote, 117th Congress", "publisher": "example-senate.gov", "published": "2022-01-13", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_R4", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 420,
+      "topic": "prescription drug pricing",
+      "headline": "Voted against drug price negotiation authority",
+      "detail": "Opposed the 2022 provision granting Medicare negotiation authority over prescription drug prices.",
+      "source": { "url": "https://example-senate.gov/roll-call/2022-hr-5376", "title": "Roll Call Vote, 117th Congress", "publisher": "example-senate.gov", "published": "2022-08-07", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_R5", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 540,
+      "topic": "prescription drug pricing",
+      "headline": "Received the pharmaceutical industry's top endorsement in 2020",
+      "detail": "Named the industry association's endorsed candidate for the 2020 general election.",
+      "source": { "url": "https://example-fec.gov/disclosures/2020/endorsements", "title": "2020 endorsement disclosures", "publisher": "example-fec.gov", "published": "2020-09-02", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_O2", "subject_roster_id": "spk_OKAFOR000001", "arrival_media_ts": 600,
+      "topic": "prescription drug pricing",
+      "headline": "Voted for drug price negotiation authority",
+      "detail": "Supported the 2022 provision granting Medicare negotiation authority over prescription drug prices.",
+      "source": { "url": "https://example-senate.gov/roll-call/2022-hr-5376", "title": "Roll Call Vote, 117th Congress", "publisher": "example-senate.gov", "published": "2022-08-07", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_R6", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 660,
+      "topic": "immigration",
+      "headline": "Voted against the 2021 border security supplemental",
+      "detail": "Recorded 'nay' on the 2021 border security supplemental appropriations bill.",
+      "source": { "url": "https://example-senate.gov/roll-call/2021-hr-8990", "title": "Roll Call Vote, 117th Congress", "publisher": "example-senate.gov", "published": "2021-09-30", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_R7", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 780,
+      "topic": "immigration",
+      "headline": "Missed the 2020 immigration reform floor vote",
+      "detail": "Recorded absent for the final passage vote on the 2020 immigration reform bill.",
+      "source": { "url": "https://example-senate.gov/roll-call/2020-hr-6800", "title": "Roll Call Vote, 116th Congress", "publisher": "example-senate.gov", "published": "2020-06-18", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_R8", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 900,
+      "topic": "climate policy",
+      "headline": "Voted against the 2022 clean energy tax credits",
+      "detail": "Recorded 'nay' on the clean energy tax credit provisions in the 2022 reconciliation bill.",
+      "source": { "url": "https://example-senate.gov/roll-call/2022-hr-5376-b", "title": "Roll Call Vote, 117th Congress", "publisher": "example-senate.gov", "published": "2022-08-07", "bias_rating": "center" }
+    },
+    {
+      "id": "fact_R9", "subject_roster_id": "spk_RIVERA00001", "arrival_media_ts": 1320,
+      "topic": "climate policy",
+      "headline": "Voted against the 2019 methane emissions rule",
+      "detail": "Recorded 'nay' on the resolution reinstating the 2016 methane emissions rule.",
+      "source": { "url": "https://example-senate.gov/roll-call/2019-hj-res-36", "title": "Roll Call Vote, 116th Congress", "publisher": "example-senate.gov", "published": "2019-05-02", "bias_rating": "center" }
+    }
+  ],
+
+  "expected": {
+    "note": "Numbers below come from replaying `candidates` in arrival_media_ts order through MediaTimeBalanceLedger: for each candidate, call check(subject, arrival_media_ts); if allowed, call noteAired(subject, arrival_media_ts) and count it as aired, else count it as suppressed. 'unconstrained' is simply every candidate counting as aired unconditionally — what a naive implementation with no balance constraint would have produced, since all 11 candidates individually clear the source/relevance bar on their own merits. 'window_only' replays with a ledger that only enforces the rule-20 rolling window (i.e. `check()` as it behaved before the session cap was added). 'window_plus_session' replays with the current `check()`, which enforces the rolling window AND BALANCE_SESSION_MAX_DIFFERENCE together.",
+
+    "unconstrained_aired_by_subject": {
+      "spk_RIVERA00001": 9,
+      "spk_OKAFOR000001": 2
+    },
+    "unconstrained_spread": 7,
+
+    "window_only_aired_by_subject": {
+      "spk_RIVERA00001": 5,
+      "spk_OKAFOR000001": 2
+    },
+    "window_only_suppressed_by_subject": {
+      "spk_RIVERA00001": 4,
+      "spk_OKAFOR000001": 0
+    },
+    "window_only_suppressed_candidate_ids": ["fact_R4", "fact_R5", "fact_R7", "fact_R8"],
+
+    "window_only_cumulative_spread": 3,
+    "window_only_cumulative_spread_note": "The whole-session (ratio()) totals differ by 3, which is MORE than BALANCE_MAX_DIFFERENCE (2). This is the gap the session cap was added to close: the window-only constraint is defined over a rolling 15-minute (900s) window (rule 19), not over the whole session. fact_R9 arrives at 1320s, more than 900s after fact_R1/R2/R3 (60s/180s/300s), so those early Rivera entries have rolled out of the window by the time fact_R9 is evaluated and no longer count against it under a window-only ledger. See BALANCE.md's 'Whole-session cap' section.",
+
+    "window_only_windowed_spread_at_each_aired_step_never_exceeds": 2,
+    "window_only_final_windowed_ratio_at_media_ts_1320": {
+      "spk_RIVERA00001": 2,
+      "spk_OKAFOR000001": 1
+    },
+    "window_only_final_windowed_ratio_note": "windowedRatio(1320) — the trailing-15-minute figure the rolling-window bound actually bounds — shows a difference of 1 at the moment the event ends, even though the cumulative session total differs by 3. The windowed figure is what an audience watching the last 15 minutes actually saw; the cumulative figure is a whole-event total across a window that rolled over during a 21-minute fixture. This column is kept in the fixture deliberately, even after the session cap was added below — it is the evidence for why the session cap exists, and losing it would lose that evidence.",
+
+    "window_plus_session_aired_by_subject": {
+      "spk_RIVERA00001": 4,
+      "spk_OKAFOR000001": 2
+    },
+    "window_plus_session_suppressed_by_subject": {
+      "spk_RIVERA00001": 5,
+      "spk_OKAFOR000001": 0
+    },
+    "window_plus_session_suppressed_candidate_ids": ["fact_R4", "fact_R5", "fact_R7", "fact_R8", "fact_R9"],
+    "window_plus_session_note": "Identical to window_only through fact_R8 — the session bound does not bind any earlier, because BALANCE_SESSION_MAX_DIFFERENCE was chosen to equal BALANCE_MAX_DIFFERENCE (2), and the cumulative spread never exceeds 2 until fact_R9. The one difference: fact_R9, which window_only aired (bringing Rivera to 5, cumulative spread 3), is suppressed here — by the SESSION bound specifically, not the window bound (the rolling window would have allowed it at media_ts 1320, since Rivera's early entries had already rolled out of the trailing 900s window by then; see BALANCE.md and balance.test.ts's 'session cap' tests, which assert the outcome's `reason` is `session_at_cap` for this exact candidate).",
+
+    "window_plus_session_cumulative_spread": 2,
+    "window_plus_session_windowed_spread_at_each_aired_step_never_exceeds": 2,
+    "window_plus_session_final_windowed_ratio_at_media_ts_1320": {
+      "spk_RIVERA00001": 1,
+      "spk_OKAFOR000001": 1
+    },
+    "window_plus_session_blocked_by_session_candidate_ids": ["fact_R9"],
+    "window_plus_session_late_event_note": "fact_R9 is the only candidate in this fixture arriving after Rivera's session budget (relative to Okafor, who has no more candidates after fact_O2 at 600s) is spent. From this point to the end of the fixture, no further record context about Rivera can air this session regardless of topic relevance — the track must fall back to topic context (rule 21 / acceptance 7), never to silence. This is the late-event silence risk the session cap accepts as a tradeoff; see BALANCE.md."
+  }
+}

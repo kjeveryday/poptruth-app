@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PopTruth — sources</title>
+<link rel="stylesheet" href="/sources/sources.css">
+</head>
+<body>
+
+<!-- The owner's page for the source lists. Plain HTML/CSS/JS, no build step. It edits
+     docs/source-blocklist.* and docs/source-allowlist.* directly; nothing it saves reaches a
+     running session, which keeps the lists it loaded at start. -->
+
+<header class="top">
+  <h1>PopTruth <span>sources</span></h1>
+  <nav><a href="/" id="operatorLink">Operator page</a></nav>
+  <p class="inforce" id="inForce">Loading…</p>
+</header>
+
+<section class="files" id="files"></section>
+
+<section id="changeBox" aria-labelledby="h-change">
+  <h2 id="h-change">Change a list <em>one domain per save · the version, date and changelog are written for you · nothing is committed</em></h2>
+  <form id="changeForm" autocomplete="off">
+    <div class="proposal-chip" id="proposalChip" hidden>
+      Confirming the live block of <code id="proposalDomain"></code>
+      <button type="button" class="btn btn-quiet" id="proposalCancel">not this</button>
+    </div>
+    <div class="form-grid">
+      <label>List
+        <select id="fList">
+          <option value="blocklist">Blocklist</option>
+          <option value="allowlist">Allowlist (approved sources)</option>
+        </select>
+      </label>
+      <label>Change
+        <select id="fOp">
+          <option value="add">Add</option>
+          <option value="remove">Remove</option>
+          <option value="move">Move to another category / tier</option>
+        </select>
+      </label>
+      <label>Domain
+        <input id="fDomain" type="text" placeholder="example.com" spellcheck="false" required>
+      </label>
+      <label id="fCatWrap">Category (the criterion)
+        <select id="fCategory"></select>
+      </label>
+      <label id="fTierWrap" hidden>Tier (the criterion)
+        <select id="fTier"></select>
+      </label>
+    </div>
+    <p class="criterion" id="fCriterion"></p>
+    <label class="wide">Reason (one line, recorded in the changelog: how it meets, or no longer meets, that criterion)
+      <input id="fReason" type="text" maxlength="300" required placeholder="e.g. Its site publishes hosted opinion at news URLs; seen as a receipt in run six">
+    </label>
+    <div class="row">
+      <button class="btn btn-primary" type="submit" id="fSave">Save to the file</button>
+      <span class="form-error" id="fError" role="alert"></span>
+    </div>
+  </form>
+
+  <div class="result" id="result" hidden>
+    <p class="result-head" id="resultHead"></p>
+    <p class="result-summary" id="resultSummary"></p>
+    <p class="hint">Takes effect at the <strong>next</strong> session start. To commit it, from the repo root:</p>
+    <div class="cmd"><code id="resultCmd"></code><button type="button" class="btn btn-quiet" id="copyCmd">Copy</button></div>
+    <pre class="diff" id="resultDiff"></pre>
+  </div>
+</section>
+
+<section aria-labelledby="h-proposals">
+  <h2 id="h-proposals">Live blocks to decide <em>the operator blocked these during a show; confirm each into the blocklist with a category and reason, or discard it</em></h2>
+  <table class="grid" id="proposalTable">
+    <thead><tr><th>Domain</th><th>Blocked</th><th>Note</th><th>Status</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="empty" id="proposalEmpty">No live blocks recorded.</p>
+</section>
+
+<section aria-labelledby="h-review">
+  <h2 id="h-review">Review a run <em>every domain retrieval returned, what the policy did with it then, and what each mode would do with the lists as they are now</em></h2>
+  <div class="row">
+    <label>Record <select id="rRecord"></select></label>
+    <label>Filter <input id="rFilter" type="search" placeholder="domain" spellcheck="false"></label>
+    <label class="check"><input type="checkbox" id="rRejected"> only rejected or marked</label>
+  </div>
+  <p class="hint" id="rSummary"></p>
+  <div class="scroll">
+    <table class="grid" id="reviewTable">
+      <thead>
+        <tr class="group"><th></th><th colspan="5">In that run</th><th colspan="4">Now, under the current files</th><th></th></tr>
+        <tr>
+          <th>Domain</th>
+          <th title="Times a retriever returned it">Ret.</th>
+          <th title="Kept as a source / admitted but cut by the cap or date / rejected">Kept · cut · rej.</th>
+          <th>Why rejected or marked</th>
+          <th title="Appearances among verdict sources">Verdicts</th>
+          <th title="Sources that carried the verified quote">Receipts</th>
+          <th>Blocklist</th>
+          <th>Allowlist</th>
+          <th title="Blocklist mode: admitted URLs / URLs seen">Blocklist mode</th>
+          <th title="Allowlist mode: admitted URLs / URLs seen">Allowlist mode</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="empty" id="reviewEmpty">Choose a record.</p>
+</section>
+
+<section aria-labelledby="h-lists">
+  <h2 id="h-lists">The lists as they are on disk</h2>
+  <div class="row"><label>Filter <input id="lFilter" type="search" placeholder="domain" spellcheck="false"></label></div>
+  <details id="blBox">
+    <summary id="blSummary">Blocklist</summary>
+    <table class="grid" id="blTable"><thead><tr><th>Domain</th><th>Category</th><th></th></tr></thead><tbody></tbody></table>
+  </details>
+  <details id="alBox">
+    <summary id="alSummary">Allowlist</summary>
+    <table class="grid" id="alTable"><thead><tr><th>Domain</th><th>Tier</th><th>Note</th><th></th></tr></thead><tbody></tbody></table>
+  </details>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/sources/sources.js"></script>
+</body>
+</html>

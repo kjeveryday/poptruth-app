@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PopTruth — Debate log</title>
+<!--
+  The log page (Direction A, "Pop!"). One file serves three situations, decided by log.js:
+    /log/          the operator's view: everything immediately, plus review marks
+    /log/public/   the public view: held back to match the delayed broadcast
+    an export      this same page with its data, CSS and JS inlined (export.ts)
+  The three tags below are replaced verbatim by the export script — keep them exactly
+  as they are, one per line, the two scripts adjacent.
+
+  No inline style and no inline handler anywhere in this file: the server's CSP forbids both.
+  The sprite is the glyph set from design/concepts/A-HANDOFF.md section 10; log.js draws a glyph
+  with <use href="#pt-..."> and never writes markup from data.
+-->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/log/log.css">
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<symbol id="pt-verdict-true" viewBox="0 0 48 48"><circle class="shape" cx="24" cy="24" r="22.5" fill="currentColor"/><path class="glyph g" pathLength="1" d="M13.5 25.5l8 8L35 15.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--on-v,#fff)" stroke-width="5.6"/></symbol>
+<symbol id="pt-verdict-subtrue" viewBox="0 0 48 48"><circle class="shape" cx="24" cy="24" r="19.8" fill="none" stroke="currentColor" stroke-width="5"/><path class="glyph g" pathLength="1" d="M14.5 25.5l7 7L34 17" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="5.2"/></symbol>
+<symbol id="pt-verdict-mislead" viewBox="0 0 48 48"><path class="shape" d="M24 6L43 40H5Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="glyph g" pathLength="1" d="M24 18v11" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--on-v,#1b1530)" stroke-width="4.6"/><circle class="dot" cx="24" cy="35" r="2.8" fill="var(--on-v,#1b1530)"/></symbol>
+<symbol id="pt-verdict-false" viewBox="0 0 48 48"><path class="shape" d="M16 2.500h16L45.500 16v16L32 45.500H16L2.500 32V16z" fill="currentColor"/><path class="glyph g" pathLength="1" d="M17 17l14 14M31 17L17 31" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--on-v,#fff)" stroke-width="5.2"/></symbol>
+<symbol id="pt-verdict-split" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19.8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 4.200a19.800 19.800 0 0 0 0 39.600z" fill="currentColor"/></symbol>
+<symbol id="pt-pin" viewBox="0 0 48 48"><path d="M30 4l14 14-5 2-7 7 1 9-3.500 3.500L19 27 8 40l-1-1 13-11-9.500-9.500L14 15l9 1 7-7z" fill="currentColor"/></symbol>
+<symbol id="pt-chat" viewBox="0 0 48 48"><path d="M6 8h36v26H22l-10 8v-8H6z" fill="currentColor"/><path d="M17 17h14M17 25h8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--on-v,#fff)" stroke-width="3.500"/></symbol>
+<symbol id="pt-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4.500"/><path d="M24 13v12l8 5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="4.500"/></symbol>
+<symbol id="pt-eye" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13" fill="none" stroke="currentColor" stroke-width="5"/><path d="M31 31l12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="5.500"/></symbol>
+<symbol id="pt-rate" viewBox="0 0 48 48"><path d="M6 40V26M17 40V14M28 40V22M39 40V8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="6"/></symbol>
+<symbol id="pt-quote" viewBox="0 0 48 48"><path d="M6 28c0-9 4-15 12-17l1.500 3.500C15 16 13.500 19 13.500 22H19v16H6zM26 28c0-9 4-15 12-17l1.500 3.500C35 16 33.500 19 33.500 22H39v16H26z" fill="currentColor"/></symbol>
+<symbol id="pt-arrow" viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="5"/></symbol>
+<symbol id="pt-neq" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="currentColor"/><path d="M13 19h22M13 29h22M29 11L19 37" fill="none" stroke="var(--on-v,#fff)" stroke-width="4.6" stroke-linecap="round"/></symbol>
+<symbol id="pt-pull" viewBox="0 0 48 48"><rect x="5" y="11" width="24" height="26" rx="5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M22 24h21M36 16.500l8 7.500-8 7.500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/></symbol>
+<symbol id="pt-redo" viewBox="0 0 48 48"><path d="M10 24a14 14 0 1 1 4.200 10M8 41v-8h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/></symbol>
+<symbol id="pt-stale" viewBox="0 0 48 48"><path d="M12 6h24M12 42h24M14 6c0 10 10 12 10 18S14 32 14 42M34 6c0 10-10 12-10 18s10 8 10 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></symbol>
+<symbol id="pt-info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M24 22v11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="24" cy="15" r="2.800" fill="currentColor"/></symbol>
+<symbol id="pt-help" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M17.500 19a6.500 6.500 0 1 1 9.500 5.800c-2 1.200-3 2.400-3 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.500"/><circle cx="24" cy="36" r="2.800" fill="currentColor"/></symbol>
+<symbol id="pt-gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="7.500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.500"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.600 10.600l5 5M32.400 32.400l5 5M10.600 37.400l5-5M32.400 15.600l5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.500"/></symbol>
+<symbol id="pt-person" viewBox="0 0 48 48"><circle cx="24" cy="15" r="8" fill="currentColor"/><path d="M8 43c0-9 7-14 16-14s16 5 16 14z" fill="currentColor"/></symbol>
+<symbol id="pt-bus" viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="29" rx="7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.500"/><path d="M8 22h32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="16" cy="42" r="3" fill="currentColor"/><circle cx="32" cy="42" r="3" fill="currentColor"/></symbol>
+<symbol id="pt-anchor" viewBox="0 0 48 48"><circle cx="24" cy="10" r="4.500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M24 15v26M15 22h18M8 29c1 8 8 12 16 12s15-4 16-12M5 31l3-3 3 3M37 31l3-3 3 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.200"/></symbol>
+<symbol id="pt-claims" viewBox="0 0 48 48"><path d="M6 8h36v26H22l-10 8v-8H6z" fill="currentColor"/></symbol>
+<symbol id="pt-hatch" viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.500"/><path d="M12 28L28 12M12 38L38 12M22 40L40 22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></symbol>
+<symbol id="pt-filter" viewBox="0 0 48 48"><path d="M6 10h36L28 26v13l-8 4V26z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.200"/></symbol>
+<symbol id="pt-meter-1" viewBox="0 0 48 48"><rect x="6" y="30" width="10" height="12" rx="3" fill="currentColor"/><rect x="20" y="20" width="10" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/><rect x="34" y="10" width="10" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/></symbol>
+<symbol id="pt-meter-2" viewBox="0 0 48 48"><rect x="6" y="30" width="10" height="12" rx="3" fill="currentColor"/><rect x="20" y="20" width="10" height="22" rx="3" fill="currentColor"/><rect x="34" y="10" width="10" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/></symbol>
+<symbol id="pt-meter-3" viewBox="0 0 48 48"><rect x="6" y="30" width="10" height="12" rx="3" fill="currentColor"/><rect x="20" y="20" width="10" height="22" rx="3" fill="currentColor"/><rect x="34" y="10" width="10" height="32" rx="3" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#log">Skip to the transcript</a>
+
+<header class="top"><div class="in">
+  <div class="logo"><svg class="logo-svg" viewBox="0 0 330 96" role="img" aria-label="PopTruth" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="3" width="324" height="90" rx="30" fill="#fff8e6" stroke="#1c1233" stroke-width="5"/>
+<polygon points="54.0,10.0 61.2,21.0 73.0,15.1 73.8,28.2 86.9,29.0 81.0,40.8 92.0,48.0 81.0,55.2 86.9,67.0 73.8,67.8 73.0,80.9 61.2,75.0 54.0,86.0 46.8,75.0 35.0,80.9 34.2,67.8 21.1,67.0 27.0,55.2 16.0,48.0 27.0,40.8 21.1,29.0 34.2,28.2 35.0,15.1 46.8,21.0" fill="#ffd43b" stroke="#1c1233" stroke-width="5" stroke-linejoin="round"/>
+<path d="M38 49l11 11 21-24" fill="none" stroke="#1c1233" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="63" font-family="'Arial Rounded MT Bold','Avenir Next','Trebuchet MS','Segoe UI',system-ui,sans-serif" font-weight="900" font-size="50" textLength="208" lengthAdjust="spacingAndGlyphs"><tspan fill="#1c1233">Pop</tspan><tspan fill="#5b3df5">Truth</tspan></text></svg></div>
+  <h1 id="title">PopTruth log</h1>
+  <span id="live" class="live" data-state="connecting"><i></i><span id="live-text">Connecting</span></span>
+</div></header>
+
+<div class="strip">
+  <p id="title-m" class="title-m"></p>
+  <p id="status" class="status" role="status"></p>
+  <nav class="top-nav" aria-label="Pages">
+    <a id="nav-log" href="#" hidden>Log</a>
+    <a id="nav-method" href="/log/methodology.html">How this works &amp; corrections</a>
+    <a id="nav-mode" href="/log/public/" hidden>Public view</a>
+  </nav>
+</div>
+
+<main id="main">
+  <div id="view-log" class="wrap">
+    <section class="col" aria-label="Debate log">
+      <section id="accuracy" class="accuracy" aria-label="Review accuracy" hidden></section>
+      <div id="tbar-col"></div>
+      <ol id="log" class="log" aria-label="Transcript"></ol>
+      <p id="empty" class="empty" hidden></p>
+      <button id="new-pill" class="new-pill" type="button" hidden>New below</button>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-label="Summary">
+        <div class="ph"><svg class="ic" aria-hidden="true" focusable="false"><use href="#pt-verdict-true"/></svg><span id="sum-help"></span></div>
+        <div id="summary" class="sum"></div>
+      </section>
+
+      <section class="panel fpanel" aria-label="Filters and search">
+        <div class="ph"><svg class="ic" aria-hidden="true" focusable="false"><use href="#pt-filter"/></svg></div>
+        <div id="tbar-side">
+          <div id="tbar" class="tbar">
+            <div id="toggles" class="fg" role="group" aria-label="Filters"></div>
+            <p id="fstatus" class="fstatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <form id="controls" class="finder" role="search">
+          <input id="q" class="search" type="search" placeholder="Search the transcript" aria-label="Search the transcript" autocomplete="off" spellcheck="false">
+          <div class="jump">
+            <input id="jump" class="search" type="text" placeholder="mm:ss or #card" aria-label="Jump to a time (mm:ss) or a card number (#14)" autocomplete="off" spellcheck="false">
+            <button id="jump-go" type="button" aria-label="Go"><svg class="ic" aria-hidden="true" focusable="false"><use href="#pt-arrow"/></svg></button>
+          </div>
+          <label class="field" id="session-field" hidden>
+            <span>Session</span>
+            <select id="f-session"></select>
+          </label>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <div id="view-method" hidden></div>
+</main>
+
+<div id="help" class="helpbox" role="dialog" aria-label="Keyboard shortcuts" hidden>
+  <h2>Review keys</h2>
+  <dl>
+    <dt>j / k</dt><dd>next / previous rated claim</dd>
+    <dt>y / n</dt><dd>mark the highlighted question right / wrong, then move on</dd>
+    <dt>s</dt><dd>skip the highlighted question</dd>
+    <dt>a</dt><dd>everything left on this claim is right</dd>
+    <dt>Backspace</dt><dd>step back and clear</dd>
+    <dt>e</dt><dd>write a note (Esc to leave)</dd>
+    <dt>/</dt><dd>search</dd>
+    <dt>g</dt><dd>jump to a time or a card</dd>
+    <dt>?</dt><dd>this help</dd>
+  </dl>
+  <button id="help-close" type="button">Close</button>
+</div>
+
+<footer class="foot">
+  <p id="foot-note"></p>
+</footer>
+
+<script src="/log/log-core.js"></script>
+<script src="/log/log.js"></script>
+</body>
+</html>

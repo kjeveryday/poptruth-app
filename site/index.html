@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PopTruth: fact-checks that pop up while the debate is on</title>
+<meta name="description" content="Give PopTruth a debate and it checks the factual claims as they are said, showing each rating with the source's own words. Runs on your computer.">
+<meta property="og:title" content="PopTruth">
+<meta property="og:description" content="Fact-checks that pop up while the debate is on.">
+<meta property="og:image" content="brand/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" focusable="false">
+<symbol id="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="currentColor"/><path d="M13.5 25.5l8 8L35 15.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--g)" stroke-width="5.6"/></symbol>
+<symbol id="subtrue" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19.8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M14.5 25.5l7 7L34 17" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="5.2"/></symbol>
+<symbol id="mislead" viewBox="0 0 48 48"><path d="M24 6L43 40H5Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M24 18v11" fill="none" stroke-linecap="round" stroke="var(--g)" stroke-width="4.6"/><circle cx="24" cy="35" r="2.8" fill="var(--g)"/></symbol>
+<symbol id="false" viewBox="0 0 48 48"><path d="M16 2.5h16L45.5 16v16L32 45.5H16L2.5 32V16z" fill="currentColor"/><path d="M17 17l14 14M31 17L17 31" fill="none" stroke-linecap="round" stroke="var(--g)" stroke-width="5.2"/></symbol>
+<symbol id="split" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19.8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 4.2a19.8 19.8 0 0 0 0 39.6z" fill="currentColor"/></symbol>
+<symbol id="film" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M20 17l11 7-11 7z" fill="currentColor"/></symbol>
+<symbol id="tab" viewBox="0 0 48 48"><path d="M5 16h38M5 14a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M17 28h14M25 22l6 6-6 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="page" viewBox="0 0 48 48"><path d="M11 5h18l9 9v29H11z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><path d="M18 23h13M18 31h13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="hall" viewBox="0 0 48 48"><path d="M6 18L24 7l18 11zM10 23v13M19.500 23v13M28.500 23v13M38 23v13M6 41h36" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M24 13v12l8 5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="4.5"/></symbol>
+</svg>
+
+<header class="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <a class="logo" href="./" aria-label="PopTruth, home"><img src="brand/logo.svg" width="165" height="48" alt=""></a>
+  <nav aria-label="Page"><a href="#card">The card</a><a href="#sources">Sources</a><a href="#limits">Limits</a><a class="btn" href="#get">Get it</a></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>Fact-checks that pop up while the debate is on.</h1>
+  <div class="screen" id="screen">
+    <img src="brand/hero.png" width="1920" height="1080" alt="A debate stage with two speakers. Two cards sit low on the picture: one rates a claim about bus fares FALSE, the other rates a claim about crime MISLEADING. Each quotes its source.">
+  </div>
+  <div class="under"><p>This is the real overlay, playing a made-up debate between made-up people.</p><button type="button" id="pause" hidden>Pause</button></div>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">Three steps</h2>
+  <ol class="steps">
+    <li>
+      <div class="pane pick" aria-hidden="true"><span class="chip on"><svg><use href="#film"/></svg>debate.mp4</span><span class="chip"><svg><use href="#tab"/></svg>Share a tab</span><span class="go">Start</span></div>
+      <h3>Pick a debate</h3><p>A recording on your computer, or a browser tab that is playing one live.</p>
+    </li>
+    <li>
+      <div class="pane hear" aria-hidden="true"><p class="tick"><b>Brandt</b>Fares are <mark>up fifty percent since 2023</mark>, and riders feel it.</p><span class="look"><i data-v="false"><svg><use href="#false"/></svg></i><i data-v="false"><svg><use href="#false"/></svg></i><i data-v="false"><svg><use href="#false"/></svg></i></span></div>
+      <h3>It checks the claims</h3><p>Three separate checks per claim: the evidence, the sources, and the framing.</p>
+    </li>
+    <li>
+      <div class="pane pop" aria-hidden="true"><span class="st" data-v="false"><svg><use href="#false"/></svg>FALSE</span><div class="mini"><b>Bus fares up 50% since 2023</b><q>Base adult fare rises from $1.50 to <mark>$2.00</mark></q></div></div>
+      <h3>A card pops up</h3><p>In time with the video. Every line and every rating stays in the log.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="card" aria-labelledby="h-card">
+  <h2 id="h-card">What a card shows</h2>
+  <div class="cardrow">
+    <div class="stagebg">
+      <article class="card">
+        <span class="st" data-v="false"><svg aria-hidden="true"><use href="#false"/></svg>FALSE</span>
+        <div class="who"><i>MB</i><b>Mateo Brandt</b><span><svg aria-hidden="true"><use href="#clock"/></svg>21:46</span></div>
+        <p class="claim">Bus fares up 50% since 2023</p>
+        <figure><figcaption><b>Port Alder Ledger</b><time>Jun 2023</time></figcaption><blockquote>“Base adult fare rises from $1.50 to <mark>$2.00</mark> on July 1.”</blockquote></figure>
+      </article>
+    </div>
+    <p class="note">The quote is the source’s own words, copied exactly. No written-up opinion goes on screen. The reasoning is in the log, behind a question mark.</p>
+  </div>
+  <dl class="key">
+    <div><dt><span class="st" data-v="true"><svg aria-hidden="true"><use href="#true"/></svg>TRUE</span></dt><dd>The claim holds up as spoken.</dd></div>
+    <div><dt><span class="st" data-v="subtrue"><svg aria-hidden="true"><use href="#subtrue"/></svg>SUBSTANTIALLY TRUE</span></dt><dd>Right on the main point, loose on a detail.</dd></div>
+    <div><dt><span class="st" data-v="mislead"><svg aria-hidden="true"><use href="#mislead"/></svg>MISLEADING</span></dt><dd>Leaves out something that changes the picture.</dd></div>
+    <div><dt><span class="st" data-v="false"><svg aria-hidden="true"><use href="#false"/></svg>FALSE</span></dt><dd>The sources say otherwise.</dd></div>
+    <div><dt><span class="st" data-v="split"><svg aria-hidden="true"><use href="#split"/></svg>SPLIT</span></dt><dd>The three checks did not agree.</dd></div>
+  </dl>
+  <figure class="log"><img src="brand/log-page.png" width="1280" height="900" loading="lazy" alt="The log page: a transcript by speaker, with a TRUE rating under one line, its source quote, links to the sources, and a tally for each speaker."><figcaption>The log keeps the whole transcript, with each rating under the line it is about.</figcaption></figure>
+</section>
+
+<section id="sources" aria-labelledby="h-src">
+  <h2 id="h-src">What it takes to be rated</h2>
+  <ul class="rule">
+    <li><span class="eq" aria-hidden="true"><i class="doc"><svg><use href="#page"/></svg></i><i class="doc"><svg><use href="#page"/></svg></i></span><p><b>Two independent sources</b>, each with a quote that supports the rating.</p><em class="yes">Rated</em></li>
+    <li><span class="eq" aria-hidden="true"><i class="doc strong"><svg><use href="#hall"/></svg></i></span><p><b>One strong source</b>: an official record, a wire service, or a certified fact-checker.</p><em class="yes">Rated</em></li>
+    <li><span class="eq" aria-hidden="true"><i class="doc"><svg><use href="#page"/></svg></i></span><p><b>Anything less</b>, or a source with a stake in the race.</p><em class="no">Not rated</em></li>
+  </ul>
+  <p>Sites on the <a href="https://github.com/kjeveryday/poptruth-app/blob/main/docs/source-blocklist.md">blocked list</a> are never used, and the list says why each one is there. You can also limit it to an <a href="https://github.com/kjeveryday/poptruth-app/blob/main/docs/source-allowlist.md">approved list</a>, which is still a draft.</p>
+</section>
+
+<section id="get" aria-labelledby="h-get">
+  <h2 id="h-get">Get it</h2>
+  <div class="get">
+    <div>
+      <pre tabindex="0"><code>git clone https://github.com/kjeveryday/poptruth-app
+cd poptruth-app
+npm start</code></pre>
+      <p>Your browser opens, asks for two keys once, and you are ready to pick a debate. On a Mac you can double-click <code>PopTruth.command</code> instead.</p>
+      <p><a class="btn big" href="https://github.com/kjeveryday/poptruth-app">Open on GitHub</a></p>
+    </div>
+    <dl class="need">
+      <div><dt>Node.js</dt><dd>22.6 or newer</dd></div>
+      <div><dt>Two keys</dt><dd><a href="https://platform.claude.com/">Anthropic</a> for the checking, <a href="https://console.deepgram.com/">Deepgram</a> for the transcript. They stay on your computer.</dd></div>
+      <div><dt>Live debates</dt><dd>Chrome or Edge, to share a tab</dd></div>
+      <div><dt>Recordings</dt><dd>Nothing extra on a Mac. Windows and Linux need ffmpeg.</dd></div>
+      <div><dt>Cost</dt><dd>About $12 per hour of debate for Anthropic, going by one 18-minute run, plus Deepgram’s charge. A spending limit is built in.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="h-lim">
+  <h2 id="h-lim">Limits</h2>
+  <ul class="limits">
+    <li><b>It makes mistakes.</b> One five-minute run has been graded by a person: 6 ratings, 4 right, 2 unsure, none wrong. That is too few to say how accurate it is.</li>
+    <li><b>It misses claims.</b> No rating does not mean true.</li>
+    <li><b>It has never run on a live broadcast.</b></li>
+    <li><b>An hour takes an hour.</b> Recordings are checked at normal speed.</li>
+    <li><b>English only,</b> and tested only on a Mac.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <img src="brand/icon.svg" width="44" height="44" alt="">
+  <p>Built on <a href="https://github.com/rpanigrahi222/intruth-factcheck">InTruth</a> by Risha Panigrahi. Free for personal, educational and research use. Commercial use needs the author’s written permission. <a href="https://github.com/kjeveryday/poptruth-app/blob/main/LICENSE">Licence</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

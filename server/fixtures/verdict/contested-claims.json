@@ -1,0 +1,461 @@
+{
+  "_comment": "prds/verdict-track.md §8 'A contested set': claims where informed people genuinely disagree -- each entry is built so the three lenses do NOT unanimously agree, verifying the panel reports split (acceptance 5) rather than manufacturing false certainty. Most entries are a genuine 2-1 split; one ('tax cut paid for itself') is a deliberate 1-1-1 no-convergence case, included so the fixture also covers the 'informed people disagree on three different readings, not just two' shape and panel.test.ts can assert the panel correctly drops it instead of forcing a majority that isn’t there -- see its notes field.",
+  "claims": [
+    {
+      "claim": "The city’s new zoning law is why rents have stabilized this year.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00055"
+      ],
+      "media_ts": 2462.5,
+      "sources": [
+        {
+          "url": "https://regional-housing-price-index.example/reports/56",
+          "title": "Metro Area Rent Trend Report",
+          "publisher": "Regional Housing Price Index",
+          "published": "2026-04-16",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "MISLEADING",
+          "reasoning": "The literal figure holds up, but the comparison it invites does not survive scrutiny — rents did stabilize after the zoning change, but citywide rent growth was already slowing before the law took effect, so causal attribution is genuinely disputed among housing economists."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — rents did stabilize after the zoning change, but citywide rent growth was already slowing before the law took effect, so causal attribution is genuinely disputed among housing economists."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — rents did stabilize after the zoning change, but citywide rent growth was already slowing before the law took effect, so causal attribution is genuinely disputed among housing economists."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false,
+      "notes": "Causation dispute — REFUTE lens flags the pre-existing trend, SOURCING and FRAMING accept the described correlation."
+    },
+    {
+      "claim": "The tax cut paid for itself through higher economic growth.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00056"
+      ],
+      "media_ts": 2500,
+      "sources": [
+        {
+          "url": "https://congressional-budget-review-office.example/reports/57",
+          "title": "Post-Enactment Revenue and Growth Analysis",
+          "publisher": "Congressional Budget Review Office",
+          "published": "2026-02-20",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — revenue came in higher than the pre-cut baseline, but whether growth alone offset the static revenue loss versus other factors is a live methodological dispute economists have not settled."
+        },
+        "sourcing": {
+          "verdict": "UNVERIFIABLE",
+          "reasoning": "The retrieved sources do not actually speak to this specific figure — revenue came in higher than the pre-cut baseline, but whether growth alone offset the static revenue loss versus other factors is a live methodological dispute economists have not settled."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — revenue came in higher than the pre-cut baseline, but whether growth alone offset the static revenue loss versus other factors is a live methodological dispute economists have not settled."
+        }
+      },
+      "expected_dropped": true,
+      "notes": "Three-way disagreement, not a clean 2-1 — kept for no-convergence coverage, see notes."
+    },
+    {
+      "claim": "The charter school expansion improved outcomes for low-income students.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00057"
+      ],
+      "media_ts": 2537.5,
+      "sources": [
+        {
+          "url": "https://state-education-data-office.example/reports/58",
+          "title": "Charter School Outcomes Comparison Study",
+          "publisher": "State Education Data Office",
+          "published": "2026-05-13",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — test scores rose at the new charter schools, but the enrollment lottery draws disproportionately from motivated families, which the sourcing lens flags as a confound the cited study does not fully control for."
+        },
+        "sourcing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The source supports the literal number but not the comparison built on top of it — test scores rose at the new charter schools, but the enrollment lottery draws disproportionately from motivated families, which the sourcing lens flags as a confound the cited study does not fully control for."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — test scores rose at the new charter schools, but the enrollment lottery draws disproportionately from motivated families, which the sourcing lens flags as a confound the cited study does not fully control for."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The minimum wage increase cost the county jobs on net.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00058"
+      ],
+      "media_ts": 2575,
+      "sources": [
+        {
+          "url": "https://national-labor-statistics-office.example/reports/59",
+          "title": "County Employment After Minimum Wage Increase",
+          "publisher": "National Labor Statistics Office",
+          "published": "2026-03-27",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — overall county employment rose after the increase, but a subset of low-wage-heavy small businesses report cutting hours, and which effect dominates is contested among labor economists."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — overall county employment rose after the increase, but a subset of low-wage-heavy small businesses report cutting hours, and which effect dominates is contested among labor economists."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — overall county employment rose after the increase, but a subset of low-wage-heavy small businesses report cutting hours, and which effect dominates is contested among labor economists."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The new sentencing law is responsible for the rise in repeat offenses.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "MISLEADING",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00059"
+      ],
+      "media_ts": 2612.5,
+      "sources": [
+        {
+          "url": "https://state-criminal-justice-data-office.example/reports/60",
+          "title": "Recidivism Trend Report",
+          "publisher": "State Criminal Justice Data Office",
+          "published": "2026-04-02",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "MISLEADING",
+          "reasoning": "The literal figure holds up, but the comparison it invites does not survive scrutiny — repeat-offense rates did rise after the law, but the same period saw courts working through a pandemic-era case backlog that independently affects the numbers."
+        },
+        "sourcing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The source supports the literal number but not the comparison built on top of it — repeat-offense rates did rise after the law, but the same period saw courts working through a pandemic-era case backlog that independently affects the numbers."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — repeat-offense rates did rise after the law, but the same period saw courts working through a pandemic-era case backlog that independently affects the numbers."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false,
+      "notes": "Two lenses land on MISLEADING (confound not addressed), one accepts TRUE at face value — genuine 2-1 split."
+    },
+    {
+      "claim": "Remote work policies are why downtown foot traffic has not recovered.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00060"
+      ],
+      "media_ts": 2650,
+      "sources": [
+        {
+          "url": "https://regional-economic-development-office.example/reports/61",
+          "title": "Downtown Foot Traffic Recovery Report",
+          "publisher": "Regional Economic Development Office",
+          "published": "2026-05-26",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — downtown foot traffic is indeed still below pre-pandemic levels, but retail closures and a relocated transit hub are also cited by the same report as contributing factors, so isolating remote work as \"the\" cause overstates a single-cause story."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — downtown foot traffic is indeed still below pre-pandemic levels, but retail closures and a relocated transit hub are also cited by the same report as contributing factors, so isolating remote work as \"the\" cause overstates a single-cause story."
+        },
+        "framing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The number is accurate but the comparison point was chosen to maximize the headline effect — downtown foot traffic is indeed still below pre-pandemic levels, but retail closures and a relocated transit hub are also cited by the same report as contributing factors, so isolating remote work as \"the\" cause overstates a single-cause story."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The new water fluoridation policy improved children’s dental health.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00061"
+      ],
+      "media_ts": 2687.5,
+      "sources": [
+        {
+          "url": "https://state-health-data-office.example/reports/62",
+          "title": "Pediatric Dental Health Survey",
+          "publisher": "State Health Data Office",
+          "published": "2026-01-29",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — cavity rates did fall after fluoridation began, in the same period a separate school dental-sealant program also launched, and the framing lens flags that the claim implies fluoridation alone drove the full improvement."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — cavity rates did fall after fluoridation began, in the same period a separate school dental-sealant program also launched, and the framing lens flags that the claim implies fluoridation alone drove the full improvement."
+        },
+        "framing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The number is accurate but the comparison point was chosen to maximize the headline effect — cavity rates did fall after fluoridation began, in the same period a separate school dental-sealant program also launched, and the framing lens flags that the claim implies fluoridation alone drove the full improvement."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The stadium subsidy generated a net positive return for the city.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "FALSE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00062"
+      ],
+      "media_ts": 2725,
+      "sources": [
+        {
+          "url": "https://city-budget-office.example/reports/63",
+          "title": "Stadium Subsidy Economic Impact Study",
+          "publisher": "City Budget Office",
+          "published": "2026-02-08",
+          "bias_rating": "left-center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — independent economists broadly find stadium subsidies rarely pay for themselves in direct tax revenue, but the city’s own commissioned study — using a broader \"economic activity\" measure most economists consider generous — found a positive return."
+        },
+        "sourcing": {
+          "verdict": "FALSE",
+          "reasoning": "The cited source’s own figures do not match what the claim asserts — independent economists broadly find stadium subsidies rarely pay for themselves in direct tax revenue, but the city’s own commissioned study — using a broader \"economic activity\" measure most economists consider generous — found a positive return."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — independent economists broadly find stadium subsidies rarely pay for themselves in direct tax revenue, but the city’s own commissioned study — using a broader \"economic activity\" measure most economists consider generous — found a positive return."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The new algorithm reduced bias in loan approval decisions.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00063"
+      ],
+      "media_ts": 2762.5,
+      "sources": [
+        {
+          "url": "https://state-financial-regulator.example/reports/64",
+          "title": "Algorithmic Lending Fairness Audit",
+          "publisher": "State Financial Regulator",
+          "published": "2026-04-22",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "MISLEADING",
+          "reasoning": "The literal figure holds up, but the comparison it invites does not survive scrutiny — approval-rate gaps between groups narrowed under the new system, but researchers disagree about whether the metric used to measure \"bias\" here is the right one, versus alternative fairness definitions that show a smaller or no improvement."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — approval-rate gaps between groups narrowed under the new system, but researchers disagree about whether the metric used to measure \"bias\" here is the right one, versus alternative fairness definitions that show a smaller or no improvement."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — approval-rate gaps between groups narrowed under the new system, but researchers disagree about whether the metric used to measure \"bias\" here is the right one, versus alternative fairness definitions that show a smaller or no improvement."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "Term limits improved the legislature’s productivity.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00064"
+      ],
+      "media_ts": 2800,
+      "sources": [
+        {
+          "url": "https://state-legislative-record.example/reports/65",
+          "title": "Legislative Productivity Analysis",
+          "publisher": "State Legislative Record",
+          "published": "2026-03-09",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — bills passed per session rose after term limits took effect, but political scientists are split on whether that reflects genuine productivity or simply a larger number of less-experienced legislators passing shorter, less substantive bills."
+        },
+        "sourcing": {
+          "verdict": "TRUE",
+          "reasoning": "The cited source is on-topic, current, and independently reported, and it says what the claim says — bills passed per session rose after term limits took effect, but political scientists are split on whether that reflects genuine productivity or simply a larger number of less-experienced legislators passing shorter, less substantive bills."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — bills passed per session rose after term limits took effect, but political scientists are split on whether that reflects genuine productivity or simply a larger number of less-experienced legislators passing shorter, less substantive bills."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The park district’s new fee structure priced out low-income families.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00065"
+      ],
+      "media_ts": 2837.5,
+      "sources": [
+        {
+          "url": "https://city-parks-and-recreation-department.example/reports/66",
+          "title": "Program Enrollment by Zip Code",
+          "publisher": "City Parks and Recreation Department",
+          "published": "2026-05-17",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — enrollment in fee-based programs dropped most sharply in lower-income zip codes, but the sourcing lens notes the same period saw a citywide enrollment dip across all income levels, muddying how much the fee change specifically explains."
+        },
+        "sourcing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The source supports the literal number but not the comparison built on top of it — enrollment in fee-based programs dropped most sharply in lower-income zip codes, but the sourcing lens notes the same period saw a citywide enrollment dip across all income levels, muddying how much the fee change specifically explains."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — enrollment in fee-based programs dropped most sharply in lower-income zip codes, but the sourcing lens notes the same period saw a citywide enrollment dip across all income levels, muddying how much the fee change specifically explains."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    },
+    {
+      "claim": "The state’s clean energy mandate is driving up electricity bills.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00066"
+      ],
+      "media_ts": 2875,
+      "sources": [
+        {
+          "url": "https://state-public-utilities-commission.example/reports/67",
+          "title": "Rate Increase Cost Component Breakdown",
+          "publisher": "State Public Utilities Commission",
+          "published": "2026-02-25",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "FALSE",
+          "reasoning": "The evidence directly contradicts the claim — bills did rise after the mandate, but the utility regulator attributes most of the increase to fuel costs and grid maintenance, with the mandate’s own compliance costs a smaller share — how much weight to give each factor is contested."
+        },
+        "sourcing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The source supports the literal number but not the comparison built on top of it — bills did rise after the mandate, but the utility regulator attributes most of the increase to fuel costs and grid maintenance, with the mandate’s own compliance costs a smaller share — how much weight to give each factor is contested."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — bills did rise after the mandate, but the utility regulator attributes most of the increase to fuel costs and grid maintenance, with the mandate’s own compliance costs a smaller share — how much weight to give each factor is contested."
+        }
+      },
+      "expected_dropped": true
+    },
+    {
+      "claim": "The county’s needle-exchange program reduced overdose deaths.",
+      "provisional_verdict": "TRUE",
+      "ground_truth_verdict": "TRUE",
+      "speaker_roster_id": "spk_CANDIDATE_A",
+      "source_utterance_ids": [
+        "evt_VFIX00067"
+      ],
+      "media_ts": 2912.5,
+      "sources": [
+        {
+          "url": "https://county-public-health-department.example/reports/68",
+          "title": "Overdose Mortality Trend Report",
+          "publisher": "County Public Health Department",
+          "published": "2026-04-29",
+          "bias_rating": "center"
+        }
+      ],
+      "lens_verdicts": {
+        "refute": {
+          "verdict": "TRUE",
+          "reasoning": "Tried to find a figure or event in the evidence that contradicts the claim and could not — overdose deaths fell in the program’s service area after launch, but a statewide decline was underway at the same time from an unrelated fentanyl-testing initiative, and disentangling the two effects is an open question in the underlying research."
+        },
+        "sourcing": {
+          "verdict": "MISLEADING",
+          "reasoning": "The source supports the literal number but not the comparison built on top of it — overdose deaths fell in the program’s service area after launch, but a statewide decline was underway at the same time from an unrelated fentanyl-testing initiative, and disentangling the two effects is an open question in the underlying research."
+        },
+        "framing": {
+          "verdict": "TRUE",
+          "reasoning": "The comparison is a fair, natural one and the fuller context does not undercut it — overdose deaths fell in the program’s service area after launch, but a statewide decline was underway at the same time from an unrelated fentanyl-testing initiative, and disentangling the two effects is an open question in the underlying research."
+        }
+      },
+      "expected_outcome": "split",
+      "expected_dropped": false
+    }
+  ]
+}

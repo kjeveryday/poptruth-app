@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PopTruth</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="/logo.svg" alt="PopTruth" width="198" height="58">
+  <button id="open-keys" class="btn small" type="button">Keys</button>
+</header>
+<p id="banner" class="banner" role="alert" hidden></p>
+
+<main id="view-keys" hidden>
+  <form id="keys-form" class="panel narrow" autocomplete="off">
+    <h1>Your keys</h1>
+    <p class="hint">Saved only on this computer, in the <code>.env</code> file. They are sent only to the service each one belongs to.</p>
+    <label for="k-anthropic">Anthropic <span class="saved" data-key="anthropic" hidden>saved</span></label>
+    <input id="k-anthropic" name="anthropic" type="password" autocomplete="off" spellcheck="false" aria-describedby="e-anthropic">
+    <p class="hint">Checks the claims. <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">Get a key</a></p>
+    <p class="err" id="e-anthropic" role="alert"></p>
+    <div id="workspace-row" hidden>
+      <label for="k-workspace">Anthropic workspace ID</label>
+      <input id="k-workspace" name="workspace" type="text" autocomplete="off" spellcheck="false" placeholder="wrkspc_…">
+    </div>
+    <label for="k-deepgram">Deepgram <span class="saved" data-key="deepgram" hidden>saved</span></label>
+    <input id="k-deepgram" name="deepgram" type="password" autocomplete="off" spellcheck="false" aria-describedby="e-deepgram">
+    <p class="hint">Writes down what is said. <a href="https://console.deepgram.com/" target="_blank" rel="noreferrer">Get a key</a></p>
+    <p class="err" id="e-deepgram" role="alert"></p>
+    <details>
+      <summary>Optional keys</summary>
+      <label for="k-serper">Serper <span class="saved" data-key="serper" hidden>saved</span></label>
+      <input id="k-serper" name="serper" type="password" autocomplete="off" spellcheck="false">
+      <p class="hint">A different web search.</p>
+      <p class="err" id="e-serper" role="alert"></p>
+      <label for="k-google">Google Fact Check <span class="saved" data-key="google" hidden>saved</span></label>
+      <input id="k-google" name="google" type="password" autocomplete="off" spellcheck="false">
+      <p class="hint">Finds claims that fact-checkers have already rated.</p>
+      <p class="err" id="e-google" role="alert"></p>
+    </details>
+    <div class="row">
+      <button id="save-keys" class="btn primary" type="submit">Save</button>
+      <button id="close-keys" class="btn" type="button" hidden>Back</button>
+    </div>
+  </form>
+</main>
+
+<main id="view-setup" hidden>
+  <form id="setup-form" class="panel" autocomplete="off">
+    <h1>Pick a debate</h1>
+    <div class="choices">
+      <section class="choice" id="drop">
+        <h2>A recording</h2>
+        <label class="btn" for="file">Choose a file</label>
+        <input id="file" class="visually-hidden" type="file" accept="video/*,audio/*,.mkv">
+        <div id="upload" hidden><progress id="upload-bar" max="100" value="0" aria-label="Copying the recording"></progress><span id="upload-text"></span></div>
+        <ul id="media" class="media"></ul>
+      </section>
+      <section class="choice" id="tab-choice">
+        <h2>Live, in a browser tab</h2>
+        <button id="pick-tab" class="btn" type="button" aria-pressed="false">Use a browser tab</button>
+        <p class="hint" id="tab-hint">When you press Start, choose the tab that is playing the debate and turn on <b>Also share tab audio</b>.</p>
+      </section>
+    </div>
+    <div class="fields">
+      <div><label for="title">Title</label><input id="title" type="text" maxlength="120" placeholder="Debate"></div>
+      <div><label for="date">When it took place</label><input id="date" type="date"></div>
+      <div><label for="moderator">Moderator</label><input id="moderator" type="text" maxlength="80" placeholder="Optional"></div>
+    </div>
+    <fieldset>
+      <legend>Who is debating</legend>
+      <div id="people" class="fields"></div>
+      <button id="add-person" class="btn small" type="button">Add a person</button>
+      <p class="hint">Optional. Without names, cards appear with no name on them.</p>
+    </fieldset>
+    <details>
+      <summary>More options</summary>
+      <label for="limit">Stop checking after about</label>
+      <div class="money"><span aria-hidden="true">$</span><input id="limit" type="number" min="0.5" max="500" step="0.5" value="20" aria-label="Spend limit in dollars"></div>
+      <label class="tick"><input id="approved" type="checkbox"> Use approved sources only</label>
+      <p class="hint">The approved list is a draft, and using only it means far fewer ratings. Off: any site that is not on the blocked list.</p>
+      <div id="outlets-row" hidden>
+        <label for="outlets">Local news sites to approve too</label>
+        <input id="outlets" type="text" placeholder="example.com, example.org">
+      </div>
+    </details>
+    <p id="setup-error" class="err" role="alert"></p>
+    <div class="row">
+      <button id="start" class="btn primary big" type="submit" disabled>Start</button>
+      <span id="estimate" class="hint"></span>
+    </div>
+  </form>
+  <section id="past" class="panel" hidden>
+    <h2>Past debates</h2>
+    <ul id="runs" class="runs"></ul>
+  </section>
+</main>
+
+<main id="view-watch" class="watch" hidden>
+  <div class="bar">
+    <h1 id="w-title"></h1>
+    <span id="w-phase" class="pill" role="status"></span>
+    <span class="grow"></span>
+    <button id="sound" class="btn small" type="button" hidden>Sound on</button>
+    <button id="reshare" class="btn small primary" type="button" hidden>Share the tab again</button>
+    <a id="open-controls" class="btn small" target="_blank" rel="noreferrer">Controls</a>
+    <a id="open-log" class="btn small" target="_blank" rel="noreferrer">Log</a>
+    <button id="stop" class="btn small stop" type="button">Stop</button>
+  </div>
+  <ul id="notices" class="notices" aria-live="polite"></ul>
+  <div id="stage" class="stage">
+    <video id="video" playsinline></video>
+    <iframe id="cards" title="Fact-check cards" width="1920" height="1080" tabindex="-1"></iframe>
+    <p id="wait" class="wait"></p>
+  </div>
+  <dl class="counts">
+    <div><dt>Lines heard</dt><dd id="c-lines">0</dd></div>
+    <div><dt>Rated</dt><dd id="c-rated">0</dd></div>
+    <div><dt>Checked, not rated</dt><dd id="c-unrated">0</dd></div>
+    <div><dt>Spent, estimated</dt><dd id="c-spend">$0.00</dd></div>
+  </dl>
+</main>
+
+<main id="view-done" hidden>
+  <section class="panel narrow">
+    <h1 id="d-title"></h1>
+    <p id="d-text"></p>
+    <div class="row">
+      <a id="d-log" class="btn primary" target="_blank" rel="noreferrer">Open the log</a>
+      <a id="d-save" class="btn">Save the log</a>
+      <button id="d-again" class="btn" type="button">Another debate</button>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

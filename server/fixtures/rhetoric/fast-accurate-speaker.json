@@ -1,0 +1,24 @@
+{
+  "_comment": "prds/rhetoric-track.md §8 'Fixtures required': a fast-but-accurate speaker fixture — high claim rate, low unsupported ratio — to confirm gish gallop does NOT fire (acceptance 6, rule 20). This is the load-bearing negative case for the meter: a speaker who talks fast but checks out must never be flagged. gish-gallop.test.ts feeds `samples` into RollingGishGallopMeter.record() in order, then calls evaluate(speaker_roster_id, evaluate_at_media_ts) and asserts the result matches `expected`.",
+  "window_s": 180,
+  "speaker_roster_id": "spk_fast_accurate_01",
+  "evaluate_at_media_ts": 1800,
+  "expected": {
+    "fires": false,
+    "reason": "claims_per_minute (4.0) clears the 3.0 threshold on its own, but unsupported_ratio (0.083) stays well under 0.5 — rate without the accuracy signal is an energetic speaker, not a gish gallop (rule 20)."
+  },
+  "samples": [
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1635, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1650, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1665, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1680, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1695, "unsupported": true },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1710, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1725, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1740, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1755, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1770, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1785, "unsupported": false },
+    { "speaker_roster_id": "spk_fast_accurate_01", "media_ts": 1800, "unsupported": false }
+  ]
+}

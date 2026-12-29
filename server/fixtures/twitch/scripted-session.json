@@ -1,0 +1,73 @@
+{
+  "_comment": "prds/twitch-channel.md §8 fixture requirement: a session with known claim timings, for verifying scheduler accuracy including a claim whose verdict lands too late to poll. `session_start_wall_ms` is the session's wall-clock start; each claim gives `claim_media_ts` (seconds into the broadcast the claim was actually spoken) and `verdict_lag_s` (how long after that media_ts the verdict track's wall clock produced a verdict for it — the pipeline's own processing time, separate from the broadcast delay). `expect.audience_hears_at_ms` is `session_start_wall_ms + claim_media_ts*1000 + config.broadcast_delay_s*1000` (scheduler.ts's audienceHearsAtMs — the test recomputes and cross-checks rather than trusting this file blindly). `expect.pollable` is whether audience_hears_at is still in the future by strictly more than config.poll_duration_s at the moment the verdict arrives (session_start_wall_ms + claim_media_ts*1000 + verdict_lag_s*1000). claim_on_time models the PRD's own '~30s of headroom' case. claim_boundary_not_pollable sits at exactly poll_duration_s of headroom (25000ms) to exercise the strict-greater-than rule. claim_moderately_late and claim_clearly_passed are both 'verdict arrived too late' per §4.1 rule 3 / §5 — one with a few seconds of negative-tension headroom still ahead, one with audience_hears_at already in the past relative to the verdict's own arrival.",
+  "session_start_wall_ms": 1700000000000,
+  "config": {
+    "broadcast_delay_s": 45,
+    "poll_duration_s": 25,
+    "reveal_gap_s": 3,
+    "min_poll_interval_s": 120,
+    "poll_min_confidence": 0.80
+  },
+  "claims": [
+    {
+      "id": "claim_on_time",
+      "claim_media_ts": 100,
+      "verdict_lag_s": 15,
+      "verdict": "FALSE",
+      "confidence": 0.9,
+      "claim_text": "inflation peaked at nine point one percent in twenty twenty two",
+      "expect": {
+        "verdict_arrives_at_ms": 1700000115000,
+        "audience_hears_at_ms": 1700000145000,
+        "headroom_ms": 30000,
+        "pollable": true,
+        "reason": null
+      }
+    },
+    {
+      "id": "claim_boundary_not_pollable",
+      "claim_media_ts": 400,
+      "verdict_lag_s": 20,
+      "verdict": "TRUE",
+      "confidence": 0.9,
+      "claim_text": "the unemployment rate fell below four percent last quarter",
+      "expect": {
+        "verdict_arrives_at_ms": 1700000420000,
+        "audience_hears_at_ms": 1700000445000,
+        "headroom_ms": 25000,
+        "pollable": false,
+        "reason": "already_heard"
+      }
+    },
+    {
+      "id": "claim_moderately_late",
+      "claim_media_ts": 200,
+      "verdict_lag_s": 42,
+      "verdict": "MISLEADING",
+      "confidence": 0.88,
+      "claim_text": "the bill passed with overwhelming bipartisan support",
+      "expect": {
+        "verdict_arrives_at_ms": 1700000242000,
+        "audience_hears_at_ms": 1700000245000,
+        "headroom_ms": 3000,
+        "pollable": false,
+        "reason": "already_heard"
+      }
+    },
+    {
+      "id": "claim_clearly_passed",
+      "claim_media_ts": 300,
+      "verdict_lag_s": 50,
+      "verdict": "FALSE",
+      "confidence": 0.93,
+      "claim_text": "the state has never received federal disaster funding",
+      "expect": {
+        "verdict_arrives_at_ms": 1700000350000,
+        "audience_hears_at_ms": 1700000345000,
+        "headroom_ms": -5000,
+        "pollable": false,
+        "reason": "already_heard"
+      }
+    }
+  ]
+}

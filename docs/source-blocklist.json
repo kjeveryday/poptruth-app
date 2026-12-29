@@ -1,0 +1,515 @@
+{
+  "version": "1.2.0",
+  "effective": "2026-10-14",
+  "criteria_doc": "docs/source-blocklist.md",
+  "note": "1.0.0 was ported verbatim from BLOCKED_DOMAINS in service-worker-ex.js, categorisation only. 1.1.0 adds the reference_mirror category (8 domains), four party congressional/senatorial committees under party_or_campaign, and the interested_class rule. See the changelog in docs/source-blocklist.md. 1.2.0 adds the cable_news_channel category (7 domains, a stopgap that is removed in the release that makes the approved-sources list the default) and the generated_reference category (1 domain).",
+  "categories": [
+    "advocacy",
+    "cable_news_channel",
+    "conspiracy_or_fabrication",
+    "document_scraper",
+    "generated_reference",
+    "health_misinformation",
+    "hyperpartisan_commentary",
+    "party_or_campaign",
+    "reference_mirror",
+    "seo_artifact",
+    "state_controlled",
+    "user_generated"
+  ],
+  "domains": [
+    {
+      "domain": "reddit.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "facebook.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "twitter.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "x.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "tiktok.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "instagram.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "pinterest.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "quora.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "yelp.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "tripadvisor.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "youtube.com",
+      "category": "user_generated"
+    },
+    {
+      "domain": "democrats.org",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "dnc.org",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "afscme.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "americanprogress.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "dailykos.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "mediamatters.org",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "motherjones.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "moveon.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "huffpost.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "thenation.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "jacobinmag.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "truthout.org",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "commondreams.org",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "alternet.org",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "rawstory.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "palmerreport.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "occupydemocrats.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "crooksandliars.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "bipartisanreport.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "wonkette.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "republicans.org",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "gop.com",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "ntu.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "heritage.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "breitbart.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "newsmax.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "thefederalist.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "nationalreview.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "dailywire.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "townhall.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "westernjournal.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "lifesitenews.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "oann.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "theblaze.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "americanthinker.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "dailycaller.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "thepostmillennial.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "redstate.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "pjmedia.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "bizpacreview.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "americangreatness.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "gellerreport.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "thepoliticalinsider.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "twitchy.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "wnd.com",
+      "category": "hyperpartisan_commentary"
+    },
+    {
+      "domain": "gov.il",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "rt.com",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "sputniknews.com",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "xinhua.net",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "globaltimes.cn",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "presstv.ir",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "almayadeen.net",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "idf.il",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "cgtn.com",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "tass.com",
+      "category": "state_controlled"
+    },
+    {
+      "domain": "mintpressnews.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "thegrayzone.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "strategic-culture.org",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "southfront.org",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "veteranstoday.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "infowars.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "naturalnews.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "zerohedge.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "thegatewaypundit.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "beforeitsnews.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "activistpost.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "newspunch.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "neonnettle.com",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "worldtruth.tv",
+      "category": "conspiracy_or_fabrication"
+    },
+    {
+      "domain": "mercola.com",
+      "category": "health_misinformation"
+    },
+    {
+      "domain": "greenmedinfo.com",
+      "category": "health_misinformation"
+    },
+    {
+      "domain": "childrenshealthdefense.org",
+      "category": "health_misinformation"
+    },
+    {
+      "domain": "ajc.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "cair.com",
+      "category": "advocacy"
+    },
+    {
+      "domain": "adl.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "aclu.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "democrats-appropriations.house.gov",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "waysandmeans.house.gov",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "bostonkravmaga.com",
+      "category": "seo_artifact"
+    },
+    {
+      "domain": "israelpolicyforum.org",
+      "category": "advocacy"
+    },
+    {
+      "domain": "dokumen.pub",
+      "category": "document_scraper"
+    },
+    {
+      "domain": "dokumen.tips",
+      "category": "document_scraper"
+    },
+    {
+      "domain": "slideshare.net",
+      "category": "document_scraper"
+    },
+    {
+      "domain": "pdfdrive.com",
+      "category": "document_scraper"
+    },
+    {
+      "domain": "pdfcoffee.com",
+      "category": "document_scraper"
+    },
+    {
+      "domain": "issuu.com",
+      "category": "document_scraper"
+    },
+    {
+      "domain": "wikiwand.com",
+      "category": "reference_mirror"
+    },
+    {
+      "domain": "notablewiki.org",
+      "category": "reference_mirror"
+    },
+    {
+      "domain": "wikimili.com",
+      "category": "reference_mirror"
+    },
+    {
+      "domain": "alchetron.com",
+      "category": "reference_mirror"
+    },
+    {
+      "domain": "wiki2.org",
+      "category": "reference_mirror"
+    },
+    {
+      "domain": "wikizero.com",
+      "category": "reference_mirror"
+    },
+    {
+      "domain": "explained.today",
+      "category": "reference_mirror"
+    },
+    {
+      "domain": "thereaderwiki.com",
+      "category": "reference_mirror"
+    },
+    {
+      "domain": "dccc.org",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "nrcc.org",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "dscc.org",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "nrsc.org",
+      "category": "party_or_campaign"
+    },
+    {
+      "domain": "foxnews.com",
+      "category": "cable_news_channel"
+    },
+    {
+      "domain": "foxbusiness.com",
+      "category": "cable_news_channel"
+    },
+    {
+      "domain": "cnn.com",
+      "category": "cable_news_channel"
+    },
+    {
+      "domain": "msnbc.com",
+      "category": "cable_news_channel"
+    },
+    {
+      "domain": "ms.now",
+      "category": "cable_news_channel"
+    },
+    {
+      "domain": "cnbc.com",
+      "category": "cable_news_channel"
+    },
+    {
+      "domain": "newsnationnow.com",
+      "category": "cable_news_channel"
+    },
+    {
+      "domain": "grokipedia.com",
+      "category": "generated_reference"
+    }
+  ],
+  "interested_class": {
+    "criterion": "A site that exists to advocate for a candidate, a party or a cause in the race or election being covered: a campaign's own site, a party committee, a political action committee, or an organisation that endorses candidates or fundraises in electoral politics. Applied to every party and every cause alike. Such a source may be shown, but is never the sole basis of a receipt.",
+    "candidate_office_words": [
+      "senate",
+      "congress",
+      "house",
+      "governor",
+      "president",
+      "mayor",
+      "assembly",
+      "council",
+      "sheriff",
+      "judge",
+      "attorneygeneral"
+    ],
+    "candidate_joiners": [
+      "for",
+      "4"
+    ],
+    "committee_tokens": [
+      "pac",
+      "superpac"
+    ],
+    "min_prefix_letters": 4
+  }
+}
